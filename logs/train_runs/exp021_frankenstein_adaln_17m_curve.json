@@ -1,0 +1,91 @@
+{
+  "exp_id": "exp021_frankenstein_adaln_17m",
+  "trainable_params": 18932691,
+  "params_M": 18.933,
+  "batch_size": 160,
+  "seq_len": 6,
+  "total_steps": 4510,
+  "steps_per_sec": 3.19,
+  "frames_seen_millions": 4.33,
+  "compile_sec": 79.2,
+  "total_train_sec": 1501.18,
+  "peak_vram_gib": 9.468,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 79.2,
+      "val_loss_total": 3.97181,
+      "val_tok_l1_h1": 0.59403,
+      "val_eff_rank": 102.571,
+      "val_mean_std": 0.050361,
+      "val_delta_r2_k1": -189.1153,
+      "val_delta_r2_k5": -364.7325
+    },
+    {
+      "step": 766,
+      "elapsed_sec": 321.4,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 1.20155,
+      "val_tok_l1_h1": 0.13155,
+      "val_eff_rank": 179.798,
+      "val_mean_std": 0.603086,
+      "val_delta_r2_k1": 0.6299,
+      "val_delta_r2_k5": 0.3876
+    },
+    {
+      "step": 1531,
+      "elapsed_sec": 562.6,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 1.01813,
+      "val_tok_l1_h1": 0.09087,
+      "val_eff_rank": 192.004,
+      "val_mean_std": 0.640884,
+      "val_delta_r2_k1": 0.7426,
+      "val_delta_r2_k5": 0.5781
+    },
+    {
+      "step": 2296,
+      "elapsed_sec": 803.8,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 0.94757,
+      "val_tok_l1_h1": 0.07541,
+      "val_eff_rank": 200.262,
+      "val_mean_std": 0.65523,
+      "val_delta_r2_k1": 0.7492,
+      "val_delta_r2_k5": 0.6006
+    },
+    {
+      "step": 3061,
+      "elapsed_sec": 1045.0,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 0.90483,
+      "val_tok_l1_h1": 0.0641,
+      "val_eff_rank": 204.933,
+      "val_mean_std": 0.671454,
+      "val_delta_r2_k1": 0.7514,
+      "val_delta_r2_k5": 0.6222
+    },
+    {
+      "step": 3825,
+      "elapsed_sec": 1285.9,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 0.87302,
+      "val_tok_l1_h1": 0.05797,
+      "val_eff_rank": 207.112,
+      "val_mean_std": 0.67618,
+      "val_delta_r2_k1": 0.7691,
+      "val_delta_r2_k5": 0.6427
+    },
+    {
+      "step": 4510,
+      "elapsed_sec": 1501.2,
+      "steps_per_sec": 3.19,
+      "val_loss_total": 0.86166,
+      "val_tok_l1_h1": 0.05569,
+      "val_eff_rank": 208.266,
+      "val_mean_std": 0.676061,
+      "val_delta_r2_k1": 0.7735,
+      "val_delta_r2_k5": 0.6455
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs003a_tc_sigreg_ema",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "regularizer_tc_sigreg",
+  "params_M": 17.599,
+  "steps_per_sec": 2.91,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs003a_tc_sigreg_ema",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "regularizer_tc_sigreg",
+    "params_M": 17.599,
+    "steps_per_sec": 2.91,
+    "eff_rank": 135.04,
+    "hud_vitals_r2": 0.535,
+    "hud_inv_r2": 0.5387,
+    "imag_probe_k1": 0.406,
+    "imag_probe_k5": 0.2655,
+    "imag_probe_k15": 0.2561,
+    "recall1_k5": 0.0596,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Temporally Centered Epps-Pulley SIGReg (W=4, M=1024, 17 knots) + BatchNorm Pooler (with EMA)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 135.04,
+      "effective_rank_ratio": 0.3517,
+      "eigen_effective_rank": 42.939,
+      "mean_std": 0.826164,
+      "min_std": 0.743875,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.119934,
+      "off_diag_corr_rms": 0.1748
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.535,
+      "inventory_r2": 0.5387,
+      "pos_r2": 0.0256,
+      "facing_acc": 0.6772,
+      "visible_bal_acc": 0.5923,
+      "probe_composite": 0.5829
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.3605,
+        "delta_latent_r2": 0.5951,
+        "latent_r2_ood": 0.3799,
+        "delta_latent_r2_ood": 0.6171,
+        "centered_cosine": 0.693
+      },
+      "k5": {
+        "latent_r2": -1.0,
+        "delta_latent_r2": -0.543,
+        "latent_r2_ood": -1.0,
+        "delta_latent_r2_ood": -0.1055,
+        "centered_cosine": 0.2663
+      },
+      "k15": {
+        "latent_r2": -1.0,
+        "delta_latent_r2": -0.6832,
+        "latent_r2_ood": -1.0,
+        "delta_latent_r2_ood": -0.1906,
+        "centered_cosine": 0.0998
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.1355,
+        "inventory_r2": 0.3383,
+        "pos_r2": 0.0102,
+        "facing_acc": 0.655,
+        "visible_bal_acc": 0.5848,
+        "probe_composite": 0.406,
+        "delta_pos_r2": 0.4809
+      },
+      "k5": {
+        "vitals_r2": -1.0,
+        "inventory_r2": -0.5884,
+        "pos_r2": -0.1368,
+        "facing_acc": 0.613,
+        "visible_bal_acc": 0.5614,
+        "probe_composite": 0.2655,
+        "delta_pos_r2": 0.5293
+      },
+      "k15": {
+        "vitals_r2": -1.0,
+        "inventory_r2": -0.6788,
+        "pos_r2": -0.2115,
+        "facing_acc": 0.6033,
+        "visible_bal_acc": 0.5264,
+        "probe_composite": 0.2561,
+        "delta_pos_r2": 0.6892
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.3564,
+      "recall5_k1": 0.7266,
+      "recall1_k5": 0.0596,
+      "recall5_k5": 0.2178,
+      "recall1_k15": 0.0098,
+      "recall5_k15": 0.0605
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.4062,
+      "recall5_k1": 0.7637,
+      "recall1_k5": 0.0586,
+      "recall5_k5": 0.2031,
+      "recall1_k15": 0.0078,
+      "recall5_k15": 0.0605
+    }
+  },
+  "l1_wall_clock_sec": 60.54,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 73.06
+}

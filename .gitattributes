@@ -1,0 +1,5 @@
+# Preserve LF line endings across Windows + WSL2 (critical for SHA256-locked eval/ manifest!)
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.jpg binary

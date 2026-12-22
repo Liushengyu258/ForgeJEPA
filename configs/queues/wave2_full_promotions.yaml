@@ -1,0 +1,22 @@
+# Wave-2 Promoted Single-Axis Winners — Full 25-Minute Pretraining + L1/L2/L3 Dev20 Crafter Evaluation
+# Anchor: Frozen 25-minute Baseline `logs/baseline_frozen_reference.json` (`exp000_baseline_10m`)
+
+mode: "full"
+max_minutes: 25.0
+skip_l2_l3: false
+csv_path: "logs/experiments.csv"
+anchor_report: "logs/baseline_frozen_reference.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "exp001_hud_multiscale_vit_25m"
+    config: "configs/wave2/exp001_hud_multiscale_vit.yaml"
+    hypothesis: "25m Full Run of Axis-1 Perception Winner: Lossless 4x4 HUD sub-patch unshuffle + 16x16 MaxPool sprite skip + V-JEPA 2.1 deep skip."
+
+  - exp_id: "exp003c_stateless_tc_vicreg_25m"
+    config: "configs/wave2/exp003c_stateless_tc_vicreg.yaml"
+    hypothesis: "25m Full Run of Axis-2 Anti-Collapse Winner: Stateless TC-VICReg + SACReg spatial patch decorrelation without BatchNorm rollout drift."
+
+  - exp_id: "exp010_mid_hjepa_25m"
+    config: "configs/wave2/exp010_mid_hjepa.yaml"
+    hypothesis: "25m Full Run of Axis-5 Hierarchy Winner: H-JEPA stride-4 macro-jump + Mid-JEPA geodesic midpoint waypoint bridge."

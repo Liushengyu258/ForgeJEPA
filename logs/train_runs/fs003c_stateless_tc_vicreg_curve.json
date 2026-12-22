@@ -1,0 +1,47 @@
+{
+  "exp_id": "fs003c_stateless_tc_vicreg",
+  "trainable_params": 10568352,
+  "params_M": 10.568,
+  "batch_size": 192,
+  "seq_len": 6,
+  "total_steps": 1147,
+  "steps_per_sec": 4.58,
+  "frames_seen_millions": 1.32,
+  "compile_sec": 49.13,
+  "total_train_sec": 301.56,
+  "peak_vram_gib": 7.917,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 49.1,
+      "val_loss_total": 2.50579,
+      "val_tok_l1_h1": 0.57292,
+      "val_eff_rank": 105.728,
+      "val_mean_std": 0.05229,
+      "val_delta_r2_k1": -116.4795,
+      "val_delta_r2_k5": -251.5001
+    },
+    {
+      "step": 1100,
+      "elapsed_sec": 291.3,
+      "steps_per_sec": 4.58,
+      "val_loss_total": 0.66986,
+      "val_tok_l1_h1": 0.09776,
+      "val_eff_rank": 224.433,
+      "val_mean_std": 0.719257,
+      "val_delta_r2_k1": 0.6645,
+      "val_delta_r2_k5": 0.4085
+    },
+    {
+      "step": 1147,
+      "elapsed_sec": 301.6,
+      "steps_per_sec": 4.58,
+      "val_loss_total": 0.66647,
+      "val_tok_l1_h1": 0.09704,
+      "val_eff_rank": 224.457,
+      "val_mean_std": 0.723454,
+      "val_delta_r2_k1": 0.6686,
+      "val_delta_r2_k5": 0.4097
+    }
+  ]
+}

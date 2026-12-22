@@ -1,0 +1,50 @@
+# Wave-1 Single-Axis 5-Minute Fast Screen Queue (Phase 4)
+# Runs matched 5.0m control anchor first, then 7 literature-grounded single-axis modules.
+
+mode: "fastscreen"
+max_minutes: 5.0
+skip_l2_l3: true
+csv_path: "logs/fastscreen_experiments.csv"
+anchor_report: "logs/referee_reports/fs000_baseline_5m.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "fs000_baseline_5m"
+    config: "configs/baseline_10m.yaml"
+    hypothesis: "5.0-minute matched control anchor of frozen 10.568M Baseline (ConvStem-ViT + AdaLN + EMA + VICReg)."
+
+  - exp_id: "fs003a_tc_sigreg_ema"
+    config: "configs/wave1/exp003a_tc_sigreg_ema.yaml"
+    hypothesis: "TC-SIGReg (2607.26924) + BatchNorm pooler stops static terrain from stealing variance, improving HUD & dynamic probes."
+
+  - exp_id: "fs003b_tc_sigreg_noema"
+    config: "configs/wave1/exp003b_tc_sigreg_noema.yaml"
+    hypothesis: "EMA-free heuristics-free TC-LeWM (2603.19312 + 2607.26924) prevents collapse without EMA or stop-grad."
+
+  - exp_id: "fs005_avl_idm"
+    config: "configs/wave1/exp005_avl_idm.yaml"
+    hypothesis: "AVL zero-subtracted transition-attributed IDM (2610.03587 + 2612.28528) prevents causal action collapse and boosts delta_pos_r2."
+
+  - exp_id: "fs008a_ssm_memory"
+    config: "configs/wave1/exp008a_ssm_memory.yaml"
+    hypothesis: "Selective Diagonal Action-Gated SSM (2410.08893 + 2403.04253) over context_len=8 unlocks spatial odometry (pos_r2) and memory."
+
+  - exp_id: "fs008b_lememoire"
+    config: "configs/wave1/exp008b_lememoire.yaml"
+    hypothesis: "LeMemoire surprise-augmented sliding transition memory (2611.38780) retrieves out-of-view landmarks and dynamics."
+
+  - exp_id: "fs006_lind_inertial"
+    config: "configs/wave1/exp006_lind_inertial.yaml"
+    hypothesis: "LiND linear-nonlinear subspace split (2611.40543, LinReg) + 49k Inertial Residual Mixer (2612.26477) sharpens multi-step rollouts."
+
+  - exp_id: "fs007_fast_prefix_drift"
+    config: "configs/wave1/exp007_fast_prefix_drift.yaml"
+    hypothesis: "Fast-LeWM parallel action-prefix prediction (2606.26217) + Drift-JEPA recovery (2612.22331) suppresses k=15 rollout drift."
+
+  - exp_id: "fs008c_ssm_fast"
+    config: "configs/wave1/exp008a_ssm_memory.yaml"
+    hypothesis: "EMERALD-style no-grad prefix ViT + full-BPTT Selective SSM Memory restores step throughput while keeping 8-step spatial memory."
+
+  - exp_id: "fs013_quasimetric_iqe"
+    config: "configs/wave1/exp013_quasimetric_iqe.yaml"
+    hypothesis: "Asymmetric Interval Quasimetric Embedding (2602.12245 + QRL) breaks symmetric shell saturation for irreversible Crafter dynamics."

@@ -1,0 +1,23 @@
+# Phase 4 Item 13 — Orthogonal Compositional Stacking ("Frankenstein Model" Ladder <= 20.0M)
+# Combines all 6 25-minute validated single-axis winners across Perception, Anti-Collapse, Causal Action Grounding,
+# Rollout Dynamics/Drift, Quasimetric Tech-Tree Geometry, and Macro/Midpoint Hierarchy.
+
+mode: "full"
+max_minutes: 25.0
+skip_l2_l3: false
+csv_path: "logs/experiments.csv"
+anchor_report: "logs/baseline_frozen_reference.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "exp020_stack_5mod_11m"
+    config: "configs/stacking/exp020_stack_5mod_11m.yaml"
+    hypothesis: "Iso-backbone (~11.7M) composition of HUD-MultiScale-ViT + Stateless TC-VICReg + Drift-JEPA + AVL-IDM + Quasimetric-IQE + Mid-HJEPA tests pure modular synergy."
+
+  - exp_id: "exp021_frankenstein_adaln_17m"
+    config: "configs/stacking/exp021_frankenstein_adaln_17m.yaml"
+    hypothesis: "Full ~17.6M (<=20M) Heavy Frankenstein Stack with 6L-384d HUD-MultiScale-ViT + 4L AdaLN Predictor + all 5 orthogonal losses maximizes multi-axis performance."
+
+  - exp_id: "exp022_frankenstein_prefix_17m"
+    config: "configs/stacking/exp022_frankenstein_prefix_17m.yaml"
+    hypothesis: "Full ~17.8M (<=20M) Heavy Frankenstein Stack with Chunked-5 Fast-Prefix Predictor + Drift-JEPA tests high-throughput parallel rollout synergy."

@@ -1,0 +1,36 @@
+{
+  "exp_id": "fs008b_lememoire",
+  "trainable_params": 10967208,
+  "params_M": 10.967,
+  "batch_size": 128,
+  "seq_len": 13,
+  "total_steps": 506,
+  "steps_per_sec": 2.47,
+  "frames_seen_millions": 0.84,
+  "compile_sec": 95.21,
+  "total_train_sec": 302.19,
+  "peak_vram_gib": 10.21,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 95.2,
+      "val_loss_total": 2.18645,
+      "val_tok_l1_h1": 0.56459,
+      "val_eff_rank": 101.706,
+      "val_mean_std": 0.040675,
+      "val_delta_r2_k1": -183.9255,
+      "val_delta_r2_k5": -564.4939
+    },
+    {
+      "step": 506,
+      "elapsed_sec": 302.2,
+      "steps_per_sec": 2.47,
+      "val_loss_total": 0.72935,
+      "val_tok_l1_h1": 0.11633,
+      "val_eff_rank": 207.498,
+      "val_mean_std": 0.628319,
+      "val_delta_r2_k1": -0.4698,
+      "val_delta_r2_k5": -0.0485
+    }
+  ]
+}

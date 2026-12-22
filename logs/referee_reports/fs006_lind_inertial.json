@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs006_lind_inertial",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "dynamics_lind_inertial",
+  "params_M": 17.72,
+  "steps_per_sec": 2.57,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs006_lind_inertial",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "dynamics_lind_inertial",
+    "params_M": 17.72,
+    "steps_per_sec": 2.57,
+    "eff_rank": 319.436,
+    "hud_vitals_r2": 0.3907,
+    "hud_inv_r2": 0.4233,
+    "imag_probe_k1": 0.4841,
+    "imag_probe_k5": 0.3873,
+    "imag_probe_k15": 0.2684,
+    "recall1_k5": 0.0254,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "LiND-JEPA Action-Bilinear Linear Subspace (d_lin=64, LinReg) + 49k Cross-Token Inertial Residual Mixer"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 319.436,
+      "effective_rank_ratio": 0.8319,
+      "eigen_effective_rank": 211.579,
+      "mean_std": 0.79981,
+      "min_std": 0.730786,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.045636,
+      "off_diag_corr_rms": 0.0563
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.3907,
+      "inventory_r2": 0.4233,
+      "pos_r2": 0.045,
+      "facing_acc": 0.688,
+      "visible_bal_acc": 0.6024,
+      "probe_composite": 0.5155
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.5104,
+        "delta_latent_r2": 0.3197,
+        "latent_r2_ood": 0.5024,
+        "delta_latent_r2_ood": 0.3138,
+        "centered_cosine": 0.7335
+      },
+      "k5": {
+        "latent_r2": -0.0244,
+        "delta_latent_r2": 0.1845,
+        "latent_r2_ood": -0.0315,
+        "delta_latent_r2_ood": 0.2012,
+        "centered_cosine": 0.3808
+      },
+      "k15": {
+        "latent_r2": -0.3768,
+        "delta_latent_r2": 0.1629,
+        "latent_r2_ood": -0.3829,
+        "delta_latent_r2_ood": 0.1779,
+        "centered_cosine": 0.1569
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.374,
+        "inventory_r2": 0.3498,
+        "pos_r2": 0.0484,
+        "facing_acc": 0.6636,
+        "visible_bal_acc": 0.5931,
+        "probe_composite": 0.4841,
+        "delta_pos_r2": 0.4353
+      },
+      "k5": {
+        "vitals_r2": 0.2225,
+        "inventory_r2": 0.2039,
+        "pos_r2": 0.0299,
+        "facing_acc": 0.6265,
+        "visible_bal_acc": 0.5647,
+        "probe_composite": 0.3873,
+        "delta_pos_r2": 0.6571
+      },
+      "k15": {
+        "vitals_r2": 0.0205,
+        "inventory_r2": 0.0219,
+        "pos_r2": 0.0054,
+        "facing_acc": 0.6086,
+        "visible_bal_acc": 0.5229,
+        "probe_composite": 0.2684,
+        "delta_pos_r2": 0.7917
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.2373,
+      "recall5_k1": 0.7871,
+      "recall1_k5": 0.0254,
+      "recall5_k5": 0.1689,
+      "recall1_k15": 0.0127,
+      "recall5_k15": 0.0781
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.2598,
+      "recall5_k1": 0.8027,
+      "recall1_k5": 0.0234,
+      "recall5_k5": 0.1758,
+      "recall1_k15": 0.0117,
+      "recall5_k15": 0.0547
+    }
+  },
+  "l1_wall_clock_sec": 67.53,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 79.88
+}

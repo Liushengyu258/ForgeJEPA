@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs008b_lememoire",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "memory_lememoire",
+  "params_M": 17.842,
+  "steps_per_sec": 2.47,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs008b_lememoire",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "memory_lememoire",
+    "params_M": 17.842,
+    "steps_per_sec": 2.47,
+    "eff_rank": 317.809,
+    "hud_vitals_r2": 0.3978,
+    "hud_inv_r2": 0.4792,
+    "imag_probe_k1": 0.3848,
+    "imag_probe_k5": 0.3348,
+    "imag_probe_k15": 0.2549,
+    "recall1_k5": 0.0107,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "LeMemoire Surprise-Augmented Sliding-Window Transition Memory (W=24, 16-d bottleneck, zero-init gate, context_len=8)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 317.809,
+      "effective_rank_ratio": 0.8276,
+      "eigen_effective_rank": 234.152,
+      "mean_std": 0.627962,
+      "min_std": 0.583274,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.020176,
+      "off_diag_corr_rms": 0.0511
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.3978,
+      "inventory_r2": 0.4792,
+      "pos_r2": 0.0433,
+      "facing_acc": 0.6799,
+      "visible_bal_acc": 0.5974,
+      "probe_composite": 0.5286
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.0817,
+        "delta_latent_r2": -0.4842,
+        "latent_r2_ood": 0.0944,
+        "delta_latent_r2_ood": -0.428,
+        "centered_cosine": 0.532
+      },
+      "k5": {
+        "latent_r2": -0.3134,
+        "delta_latent_r2": -0.037,
+        "latent_r2_ood": -0.2807,
+        "delta_latent_r2_ood": -0.0183,
+        "centered_cosine": 0.2699
+      },
+      "k15": {
+        "latent_r2": -0.666,
+        "delta_latent_r2": 0.0094,
+        "latent_r2_ood": -0.6276,
+        "delta_latent_r2_ood": 0.0293,
+        "centered_cosine": 0.0211
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.1423,
+        "inventory_r2": 0.288,
+        "pos_r2": 0.0326,
+        "facing_acc": 0.6333,
+        "visible_bal_acc": 0.5589,
+        "probe_composite": 0.3848,
+        "delta_pos_r2": 0.3291
+      },
+      "k5": {
+        "vitals_r2": 0.0782,
+        "inventory_r2": 0.1919,
+        "pos_r2": 0.0451,
+        "facing_acc": 0.6155,
+        "visible_bal_acc": 0.5475,
+        "probe_composite": 0.3348,
+        "delta_pos_r2": 0.4925
+      },
+      "k15": {
+        "vitals_r2": -0.0063,
+        "inventory_r2": 0.0103,
+        "pos_r2": 0.0388,
+        "facing_acc": 0.5876,
+        "visible_bal_acc": 0.5269,
+        "probe_composite": 0.2549,
+        "delta_pos_r2": 0.6534
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.0566,
+      "recall5_k1": 0.4834,
+      "recall1_k5": 0.0107,
+      "recall5_k5": 0.0713,
+      "recall1_k15": 0.0029,
+      "recall5_k15": 0.0186
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.0605,
+      "recall5_k1": 0.4922,
+      "recall1_k5": 0.0156,
+      "recall5_k5": 0.0977,
+      "recall1_k15": 0.0,
+      "recall5_k15": 0.0059
+    }
+  },
+  "l1_wall_clock_sec": 127.27,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 139.69
+}

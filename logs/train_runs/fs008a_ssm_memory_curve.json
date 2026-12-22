@@ -1,0 +1,36 @@
+{
+  "exp_id": "fs008a_ssm_memory",
+  "trainable_params": 11382584,
+  "params_M": 11.383,
+  "batch_size": 128,
+  "seq_len": 13,
+  "total_steps": 593,
+  "steps_per_sec": 2.59,
+  "frames_seen_millions": 0.99,
+  "compile_sec": 71.21,
+  "total_train_sec": 301.88,
+  "peak_vram_gib": 10.194,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 71.2,
+      "val_loss_total": 2.19058,
+      "val_tok_l1_h1": 0.56453,
+      "val_eff_rank": 101.568,
+      "val_mean_std": 0.041009,
+      "val_delta_r2_k1": -187.0694,
+      "val_delta_r2_k5": -580.5549
+    },
+    {
+      "step": 593,
+      "elapsed_sec": 301.9,
+      "steps_per_sec": 2.59,
+      "val_loss_total": 0.73761,
+      "val_tok_l1_h1": 0.11694,
+      "val_eff_rank": 210.427,
+      "val_mean_std": 0.638009,
+      "val_delta_r2_k1": -0.0223,
+      "val_delta_r2_k5": 0.1655
+    }
+  ]
+}

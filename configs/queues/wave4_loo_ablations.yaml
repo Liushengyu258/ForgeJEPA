@@ -1,0 +1,38 @@
+# Phase 5 Item 14 — Controlled Leave-One-Out (LOO) Ablation Suite (8.0m Pretrain + Full L1/L2/L3 Crafter Dev20)
+# Evaluates exact marginal contribution of all 6 stacked components in `exp020_stack_5mod_11m` against matched 8.0m full-stack anchor.
+
+mode: "full"
+max_minutes: 8.0
+skip_l2_l3: false
+csv_path: "logs/ablation_experiments.csv"
+anchor_report: "logs/referee_reports/loo0_full_stack_8m.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "loo0_full_stack_8m"
+    config: "configs/stacking/exp020_stack_5mod_11m.yaml"
+    hypothesis: "Matched 8.0-minute + L1/L2/L3 Dev20 control anchor of the 6-component stacked winner exp020_stack_5mod_11m."
+
+  - exp_id: "loo1_no_hud_vit_8m"
+    config: "configs/ablation/loo1_no_hud_vit.yaml"
+    hypothesis: "LOO-1: Removing HUD-MultiScale-ViT tests marginal contribution of lossless 4x4 HUD sub-patches & V-JEPA 2.1 deep skip."
+
+  - exp_id: "loo2_no_tc_vicreg_8m"
+    config: "configs/ablation/loo2_no_tc_vicreg.yaml"
+    hypothesis: "LOO-2: Removing Stateless TC-VICReg + SACReg tests marginal contribution of temporal-velocity & patch decorrelation."
+
+  - exp_id: "loo3_no_drift_8m"
+    config: "configs/ablation/loo3_no_drift.yaml"
+    hypothesis: "LOO-3: Removing Drift-JEPA tests whether its extra predictor forward pass helps or hurts under fixed wall-clock budget."
+
+  - exp_id: "loo4_no_avl_idm_8m"
+    config: "configs/ablation/loo4_no_avl_idm.yaml"
+    hypothesis: "LOO-4: Removing AVL Zero-Subtracted IDM tests marginal contribution of causal action grounding."
+
+  - exp_id: "loo5_no_quasimetric_8m"
+    config: "configs/ablation/loo5_no_quasimetric.yaml"
+    hypothesis: "LOO-5: Removing Asymmetric Quasimetric IQE tests marginal contribution of directed tech-tree reachability."
+
+  - exp_id: "loo6_no_mid_hjepa_8m"
+    config: "configs/ablation/loo6_no_mid_hjepa.yaml"
+    hypothesis: "LOO-6: Removing Mid-JEPA + H-JEPA tests marginal contribution of stride-4 macro-jump & geodesic midpoint bridge."

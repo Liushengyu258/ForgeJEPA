@@ -1,0 +1,66 @@
+exp_id: "exp008a_ssm_memory"
+parent_id: "exp000_baseline_10m"
+axis: "memory_ssm"
+notes: "Selective Diagonal Action-Gated SSM Memory (half-lives 2..256, zero-init gate, context_len=8)"
+
+seed: 42
+
+model:
+  use_ema: true
+  detach_prefix_encoder: true
+  encoder:
+    type: "conv_vit"
+    embed_dim: 320
+    summary_dim: 384
+    depth: 5
+    num_heads: 5
+    mlp_ratio: 3.10
+    stem_channels: [64, 160]
+    pool_bottleneck: 16
+  predictor:
+    type: "adaln_transformer"
+    token_dim: 320
+    pred_dim: 256
+    depth: 3
+    num_heads: 4
+    mlp_ratio: 3.0
+    num_tokens: 64
+    num_actions: 17
+  regularizer:
+    type: "vicreg"
+    var_weight: 1.0
+    cov_weight: 0.25
+    target_std: 0.75
+    token_var_weight: 0.5
+  memory:
+    type: "gated_ssm"
+    token_dim: 320
+    num_tokens: 64
+    mem_dim: 384
+    num_actions: 17
+    spatial_bottleneck: 8
+  stochastic:
+    type: "deterministic"
+  auxiliary:
+    type: "none"
+  loss:
+    token_loss_weight: 1.0
+    summary_loss_weight: 1.0
+    rollout_step_decay: 0.90
+
+train:
+  dataset_path: "data/crafter_350k"
+  batch_size: 160
+  context_len: 8
+  rollout_horizon: 5
+  lr: 0.0004
+  min_lr: 0.00004
+  warmup_fraction: 0.05
+  weight_decay: 0.02
+  grad_clip: 3.0
+  ema_start: 0.990
+  ema_end: 0.9985
+  compile: true
+  max_minutes: 25.0
+  log_every_steps: 250
+  val_check_every_sec: 240.0

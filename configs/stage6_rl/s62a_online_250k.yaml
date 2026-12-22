@@ -1,0 +1,55 @@
+exp_id: "s62a_online_250k_s42"
+notes: "Stage 6.2A: 250k-step Online Closed-Loop Core-JEPA-RL (32x32 stoch + unbiased reward/cont heads + Core-JEPA visual warm-start, 16 parallel envs)"
+seed: 42
+pretrained_core_jepa: "checkpoints/exp030_core_jepa_9m_s42.pt"
+
+model:
+  num_actions: 17
+  latent_dim: 384
+  deter_dim: 512
+  stoch_groups: 32
+  stoch_classes: 32
+  hidden_dim: 512
+  unimix: 0.01
+  free_bits: 1.0
+  kl_dyn_weight: 0.5
+  kl_rep_weight: 0.1
+  latent_pred_weight: 20.0
+  reward_weight: 1.0
+  cont_weight: 1.0
+  core_reg_weight: 0.25
+  core_aux_weight: 0.35
+  ensemble_heads: 4
+
+train:
+  mode: "online"
+  num_envs: 16
+  lane_capacity: 24576
+  prefill_offline_dataset: null
+  prefill_random_steps: 8192
+  total_env_steps: 250000
+  env_steps_per_grad: 16
+  train_seed_base: 20000
+  train_encoder: true
+  encoder_lr: 0.00003
+  wm_lr: 0.0003
+  ac_lr: 0.00008
+  weight_decay: 0.0001
+  batch_size: 32
+  seq_len: 16
+  imag_batch_size: 512
+  imag_horizon: 15
+  gamma: 0.997
+  lambda: 0.95
+  entropy_weight: 0.0003
+  intrinsic_weight: 0.0
+  bc_kl_weight: 0.0
+  recent_bias: 0.25
+  wm_warmup_steps: 200
+  grad_clip: 100.0
+  encoder_ema: 0.995
+  critic_ema: 0.98
+  compile: true
+  log_every_env_steps: 10000
+  eval_every_env_steps: 50000
+  run_test_seeds: true

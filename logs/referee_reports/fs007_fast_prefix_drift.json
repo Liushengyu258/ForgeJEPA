@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs007_fast_prefix_drift",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "dynamics_fast_prefix_drift",
+  "params_M": 18.291,
+  "steps_per_sec": 7.04,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs007_fast_prefix_drift",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "dynamics_fast_prefix_drift",
+    "params_M": 18.291,
+    "steps_per_sec": 7.04,
+    "eff_rank": 363.717,
+    "hud_vitals_r2": 0.5816,
+    "hud_inv_r2": 0.5371,
+    "imag_probe_k1": 0.5956,
+    "imag_probe_k5": 0.5641,
+    "imag_probe_k15": 0.483,
+    "recall1_k5": 0.1475,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Fast-LeWM Parallel Action-Prefix Predictor (3L causal prefix + 2L parallel spatial) + Drift-JEPA Self-Recovery"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 363.717,
+      "effective_rank_ratio": 0.9472,
+      "eigen_effective_rank": 321.972,
+      "mean_std": 0.703257,
+      "min_std": 0.673671,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.014888,
+      "off_diag_corr_rms": 0.0301
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.5816,
+      "inventory_r2": 0.5371,
+      "pos_r2": 0.0202,
+      "facing_acc": 0.6763,
+      "visible_bal_acc": 0.6086,
+      "probe_composite": 0.5995
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.8047,
+        "delta_latent_r2": 0.7277,
+        "latent_r2_ood": 0.7947,
+        "delta_latent_r2_ood": 0.7308,
+        "centered_cosine": 0.8952
+      },
+      "k5": {
+        "latent_r2": 0.3038,
+        "delta_latent_r2": 0.4629,
+        "latent_r2_ood": 0.2849,
+        "delta_latent_r2_ood": 0.4676,
+        "centered_cosine": 0.5623
+      },
+      "k15": {
+        "latent_r2": -0.2775,
+        "delta_latent_r2": 0.2393,
+        "latent_r2_ood": -0.2717,
+        "delta_latent_r2_ood": 0.2514,
+        "centered_cosine": 0.2265
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.5729,
+        "inventory_r2": 0.5408,
+        "pos_r2": 0.016,
+        "facing_acc": 0.6711,
+        "visible_bal_acc": 0.6035,
+        "probe_composite": 0.5956,
+        "delta_pos_r2": 0.1555
+      },
+      "k5": {
+        "vitals_r2": 0.5254,
+        "inventory_r2": 0.5112,
+        "pos_r2": -0.002,
+        "facing_acc": 0.6438,
+        "visible_bal_acc": 0.5886,
+        "probe_composite": 0.5641,
+        "delta_pos_r2": 0.2128
+      },
+      "k15": {
+        "vitals_r2": 0.3782,
+        "inventory_r2": 0.4239,
+        "pos_r2": -0.0115,
+        "facing_acc": 0.6047,
+        "visible_bal_acc": 0.5617,
+        "probe_composite": 0.483,
+        "delta_pos_r2": 0.1028
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.4639,
+      "recall5_k1": 0.8887,
+      "recall1_k5": 0.1475,
+      "recall5_k5": 0.5195,
+      "recall1_k15": 0.0029,
+      "recall5_k15": 0.0322
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.502,
+      "recall5_k1": 0.9121,
+      "recall1_k5": 0.123,
+      "recall5_k5": 0.5039,
+      "recall1_k15": 0.0,
+      "recall5_k15": 0.0156
+    }
+  },
+  "l1_wall_clock_sec": 58.37,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 71.72
+}

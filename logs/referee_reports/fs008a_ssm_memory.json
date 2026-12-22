@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs008a_ssm_memory",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "memory_ssm",
+  "params_M": 18.258,
+  "steps_per_sec": 2.59,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs008a_ssm_memory",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "memory_ssm",
+    "params_M": 18.258,
+    "steps_per_sec": 2.59,
+    "eff_rank": 325.232,
+    "hud_vitals_r2": 0.3901,
+    "hud_inv_r2": 0.4789,
+    "imag_probe_k1": 0.4909,
+    "imag_probe_k5": 0.449,
+    "imag_probe_k15": 0.3726,
+    "recall1_k5": 0.0166,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Selective Diagonal Action-Gated SSM Memory (half-lives 2..256, zero-init gate, context_len=8)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 325.232,
+      "effective_rank_ratio": 0.847,
+      "eigen_effective_rank": 248.627,
+      "mean_std": 0.640002,
+      "min_std": 0.59739,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.01933,
+      "off_diag_corr_rms": 0.0471
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.3901,
+      "inventory_r2": 0.4789,
+      "pos_r2": 0.0398,
+      "facing_acc": 0.6841,
+      "visible_bal_acc": 0.6005,
+      "probe_composite": 0.5279
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.3277,
+        "delta_latent_r2": -0.0064,
+        "latent_r2_ood": 0.3194,
+        "delta_latent_r2_ood": 0.0081,
+        "centered_cosine": 0.6125
+      },
+      "k5": {
+        "latent_r2": -0.0493,
+        "delta_latent_r2": 0.1883,
+        "latent_r2_ood": -0.0365,
+        "delta_latent_r2_ood": 0.1943,
+        "centered_cosine": 0.3181
+      },
+      "k15": {
+        "latent_r2": -0.2416,
+        "delta_latent_r2": 0.2678,
+        "latent_r2_ood": -0.2255,
+        "delta_latent_r2_ood": 0.2763,
+        "centered_cosine": 0.128
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.3421,
+        "inventory_r2": 0.4437,
+        "pos_r2": 0.0264,
+        "facing_acc": 0.6433,
+        "visible_bal_acc": 0.5826,
+        "probe_composite": 0.4909,
+        "delta_pos_r2": 0.3472
+      },
+      "k5": {
+        "vitals_r2": 0.2884,
+        "inventory_r2": 0.3785,
+        "pos_r2": 0.0194,
+        "facing_acc": 0.6201,
+        "visible_bal_acc": 0.5641,
+        "probe_composite": 0.449,
+        "delta_pos_r2": 0.4383
+      },
+      "k15": {
+        "vitals_r2": 0.1652,
+        "inventory_r2": 0.2721,
+        "pos_r2": 0.0123,
+        "facing_acc": 0.5938,
+        "visible_bal_acc": 0.533,
+        "probe_composite": 0.3726,
+        "delta_pos_r2": 0.6133
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.0557,
+      "recall5_k1": 0.5752,
+      "recall1_k5": 0.0166,
+      "recall5_k5": 0.1416,
+      "recall1_k15": 0.0049,
+      "recall5_k15": 0.04
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.0645,
+      "recall5_k1": 0.5781,
+      "recall1_k5": 0.0195,
+      "recall5_k5": 0.1309,
+      "recall1_k15": 0.0,
+      "recall5_k15": 0.0371
+    }
+  },
+  "l1_wall_clock_sec": 111.63,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 123.16
+}

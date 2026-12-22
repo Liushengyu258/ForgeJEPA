@@ -1,0 +1,22 @@
+# Wave-1 Promoted Single-Axis Winners — Full 25-Minute Pretraining + L1/L2/L3 Dev20 Crafter Evaluation
+# Anchor: Frozen 25-minute Baseline `logs/baseline_frozen_reference.json` (`exp000_baseline_10m`)
+
+mode: "full"
+max_minutes: 25.0
+skip_l2_l3: false
+csv_path: "logs/experiments.csv"
+anchor_report: "logs/baseline_frozen_reference.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "exp005_avl_idm_25m"
+    config: "configs/wave1/exp005_avl_idm.yaml"
+    hypothesis: "25m Full Run of AVL Zero-Subtracted IDM: grounds causal action consequences into z_t without adding any inference cost."
+
+  - exp_id: "exp007_fast_prefix_drift_25m"
+    config: "configs/wave1/exp007_fast_prefix_drift.yaml"
+    hypothesis: "25m Full Run of Fast-LeWM Action-Prefix Parallel Predictor + Drift-JEPA Recovery: eliminates autoregressive error compounding."
+
+  - exp_id: "exp013_quasimetric_iqe_25m"
+    config: "configs/wave1/exp013_quasimetric_iqe.yaml"
+    hypothesis: "25m Full Run of Asymmetric Interval Quasimetric Embedding (IQE): shapes directed irreversible Crafter tech-tree geometry."

@@ -1,0 +1,83 @@
+# Frozen Dataset & Referee Configuration (Read-Only after Phase 1 Lock)
+
+dataset:
+  path: "data/crafter_350k"
+  smoke_path: "data/crafter_smoke_15k"
+  target_frames: 350000
+  image_shape: [64, 64, 3]
+  num_actions: 17
+  # Episode-level deterministic split ratios (NEVER split by random frames)
+  splits:
+    train_ratio: 0.80
+    val_id_ratio: 0.10
+    # val_ood reserves episodes generated with distinct seed offset & expert/ood skill distribution
+    val_ood_ratio: 0.10
+  # Mixture of behavior policies for broad state-action & full tech-tree coverage
+  skill_mixture:
+    random_explorer:
+      episode_share: 0.15
+      epsilon: 1.00
+    novice_survival:
+      episode_share: 0.25
+      epsilon: 0.30
+    midgame_crafter:
+      episode_share: 0.30
+      epsilon: 0.20
+    expert_techtree:
+      episode_share: 0.30
+      epsilon: 0.12
+
+referee:
+  # L1: Representation Health, Retrieval & Multi-Step Imagination Probes
+  l1:
+    rollout_horizons: [1, 5, 15]
+    probe_train_samples: 16384
+    probe_eval_samples: 4096
+    probe_ridge_alphas: [0.01, 0.1, 1.0, 10.0, 100.0]
+    retrieval_episodes: 64
+    min_effective_rank_warn: 16.0
+    inventory_keys:
+      - health
+      - food
+      - drink
+      - energy
+      - sapling
+      - wood
+      - stone
+      - coal
+      - iron
+      - diamond
+      - wood_pickaxe
+      - stone_pickaxe
+      - iron_pickaxe
+      - wood_sword
+      - stone_sword
+      - iron_sword
+
+  # L2: Fixed-Budget TD-MPC2 Style Latent Policy + Q-Value Adapter
+  l2:
+    train_steps: 3000
+    batch_size: 256
+    horizon: 5
+    gamma: 0.99
+    lr: 0.0003
+    hidden_dim: 512
+    bc_prior_weight: 0.25
+    mppi:
+      horizon: 5
+      num_samples: 64
+      num_elites: 12
+      iterations: 2
+      temperature: 0.5
+      policy_prior_fraction: 0.5
+
+  # L3: Real Crafter Environment Rollout Evaluation
+  l3:
+    max_episode_steps: 10000
+    # Strict separation: Dev seeds for daily search, Held-out Test seeds for milestone promotion & final fusion
+    dev_seeds:
+      start: 10000
+      count: 20
+    test_seeds:
+      start: 90000
+      count: 50

@@ -1,0 +1,67 @@
+exp_id: "exp014_reward_epistemic"
+parent_id: "exp000_baseline_10m"
+axis: "control_reward_done_epistemic"
+notes: "Dreamer-CDP (2603.07083) Symlog Reward + Continuation (1-done) + SIGReg-VFE (2607.13612) 4-Head Epistemic Future Shaping (strictly reward & done only, zero info_gt)"
+
+seed: 42
+
+model:
+  use_ema: true
+  encoder:
+    type: "conv_vit"
+    embed_dim: 320
+    summary_dim: 384
+    depth: 5
+    num_heads: 5
+    mlp_ratio: 3.25
+    stem_channels: [64, 160]
+    pool_bottleneck: 16
+  predictor:
+    type: "adaln_transformer"
+    token_dim: 320
+    pred_dim: 256
+    depth: 3
+    num_heads: 4
+    mlp_ratio: 3.0
+    num_tokens: 64
+    num_actions: 17
+  regularizer:
+    type: "vicreg"
+    var_weight: 1.0
+    cov_weight: 0.25
+    target_std: 0.75
+    token_var_weight: 0.5
+  memory:
+    type: "identity"
+  stochastic:
+    type: "deterministic"
+  auxiliary:
+    type: "reward_epistemic"
+    latent_dim: 384
+    hidden_dim: 192
+    ensemble_heads: 4
+    num_actions: 17
+    reward_weight: 0.80
+    cont_weight: 0.30
+    epistemic_weight: 0.25
+  loss:
+    token_loss_weight: 1.0
+    summary_loss_weight: 1.0
+    rollout_step_decay: 0.90
+
+train:
+  dataset_path: "data/crafter_350k"
+  batch_size: 192
+  context_len: 1
+  rollout_horizon: 5
+  lr: 0.0004
+  min_lr: 0.00004
+  warmup_fraction: 0.05
+  weight_decay: 0.02
+  grad_clip: 3.0
+  ema_start: 0.990
+  ema_end: 0.9985
+  compile: true
+  max_minutes: 25.0
+  log_every_steps: 250
+  val_check_every_sec: 240.0

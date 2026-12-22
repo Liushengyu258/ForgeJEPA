@@ -1,0 +1,2 @@
+exp_id,parent_id,axis,params_M,steps_per_sec,eff_rank,hud_vitals_r2,hud_inv_r2,imag_probe_k1,imag_probe_k5,imag_probe_k15,recall1_k5,crafter_dev,crafter_test,verdict,notes
+phase1_smoke_verify,none,infra_test,0.876,100.0,28.246,0.4697,0.5242,0.1395,0.1496,0.1416,0.002,1.3664,,EVALUATED,Phase 1 infrastructure smoke test (untrained random ConvJEPA)

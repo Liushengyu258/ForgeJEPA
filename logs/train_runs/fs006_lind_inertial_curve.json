@@ -1,0 +1,36 @@
+{
+  "exp_id": "fs006_lind_inertial",
+  "trainable_params": 10742288,
+  "params_M": 10.742,
+  "batch_size": 160,
+  "seq_len": 7,
+  "total_steps": 610,
+  "steps_per_sec": 2.57,
+  "frames_seen_millions": 0.68,
+  "compile_sec": 62.38,
+  "total_train_sec": 301.19,
+  "peak_vram_gib": 11.016,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 62.4,
+      "val_loss_total": 2.70487,
+      "val_tok_l1_h1": 0.65934,
+      "val_eff_rank": 94.065,
+      "val_mean_std": 0.04974,
+      "val_delta_r2_k1": -126.726,
+      "val_delta_r2_k5": -277.2574
+    },
+    {
+      "step": 610,
+      "elapsed_sec": 301.2,
+      "steps_per_sec": 2.57,
+      "val_loss_total": 0.72387,
+      "val_tok_l1_h1": 0.13458,
+      "val_eff_rank": 205.574,
+      "val_mean_std": 0.79857,
+      "val_delta_r2_k1": 0.3311,
+      "val_delta_r2_k5": 0.188
+    }
+  ]
+}

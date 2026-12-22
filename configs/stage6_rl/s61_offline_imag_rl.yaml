@@ -1,0 +1,51 @@
+exp_id: "s61_offline_imag_rl_s42"
+notes: "Stage 6.1: Pure Offline Imagination RL + Decoupled 512d Memory warm-started from Core-JEPA (zero online env steps)"
+seed: 42
+pretrained_core_jepa: "checkpoints/exp030_core_jepa_9m_s42.pt"
+
+model:
+  num_actions: 17
+  latent_dim: 384
+  deter_dim: 512
+  stoch_groups: 16
+  stoch_classes: 16
+  hidden_dim: 512
+  unimix: 0.01
+  free_bits: 1.0
+  kl_dyn_weight: 0.5
+  kl_rep_weight: 0.1
+  latent_pred_weight: 10.0
+  reward_weight: 1.5
+  cont_weight: 1.0
+  core_reg_weight: 0.20
+  core_aux_weight: 0.30
+  ensemble_heads: 4
+
+train:
+  mode: "offline"
+  num_envs: 16
+  lane_capacity: 22000
+  prefill_offline_dataset: "data/crafter_350k"
+  train_encoder: false
+  encoder_lr: 0.00002
+  wm_lr: 0.0003
+  ac_lr: 0.0001
+  weight_decay: 0.0001
+  batch_size: 24
+  seq_len: 32
+  imag_batch_size: 512
+  imag_horizon: 15
+  gamma: 0.997
+  lambda: 0.95
+  entropy_weight: 0.0003
+  intrinsic_weight: -0.05
+  bc_kl_weight: 0.04
+  wm_warmup_steps: 400
+  grad_clip: 100.0
+  encoder_ema: 0.995
+  critic_ema: 0.98
+  compile: true
+  max_minutes: 18.0
+  log_every_steps: 250
+  eval_every_grad_steps: 1200
+  run_test_seeds: true

@@ -1,0 +1,13 @@
+{
+  "tracked_files": {
+    "configs/data_and_eval.yaml": "2955aa0c2b85202c937907ffa79baa9687ff3b4e203300cd41c7d0701a1433e1",
+    "data/crafter_350k/metadata.json": "0eaa3686d67128dd74aaed2e7454fe1fc76e244d78854296bb4d6df75b636588",
+    "eval/__init__.py": "97e5cfb8e2fd1e833238ecb1962062e50340bbc38172851ad910fca51e8eb98b",
+    "eval/integrity.py": "8921de377c198c3ee826f22266c15e231697a6ec102b49d2ef52a879bc65f73f",
+    "eval/l1_representation.py": "504de4e59c14ce1c57f4a9444e768dde4ee86fd87a253a096bec0f99fc29648f",
+    "eval/l2_policy_value.py": "990d96fd782d696dca3226d2008eb7c80597a3209af1968f88950133902cebb7",
+    "eval/l3_crafter_rollout.py": "e17240faa79322f2a529625a74310384afc50a6635e78962161b43e2803704b6",
+    "eval/run_referee.py": "161da6172de1ad6207f766dc3028f0b1a0b0cc7c7cdc8bbfd98f23171cfbe706"
+  },
+  "version": "2.0"
+}

@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs011_categorical_cdp",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "stochastic_categorical_cdp",
+  "params_M": 18.456,
+  "steps_per_sec": 5.75,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs011_categorical_cdp",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "stochastic_categorical_cdp",
+    "params_M": 18.456,
+    "steps_per_sec": 5.75,
+    "eff_rank": 366.026,
+    "hud_vitals_r2": 0.4308,
+    "hud_inv_r2": 0.508,
+    "imag_probe_k1": 0.5449,
+    "imag_probe_k5": 0.5195,
+    "imag_probe_k15": 0.4395,
+    "recall1_k5": 0.1201,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Dreamer-CDP (2603.07083) + EMERALD continuous-deterministic + 16x16 Straight-Through Categorical hybrid latent (1% unimix, KL balance 0.5/0.1, Free Bits 1.0)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 366.026,
+      "effective_rank_ratio": 0.9532,
+      "eigen_effective_rank": 327.673,
+      "mean_std": 0.719227,
+      "min_std": 0.689418,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.014795,
+      "off_diag_corr_rms": 0.0286
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.4308,
+      "inventory_r2": 0.508,
+      "pos_r2": 0.009,
+      "facing_acc": 0.6797,
+      "visible_bal_acc": 0.6065,
+      "probe_composite": 0.5475
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.7882,
+        "delta_latent_r2": 0.7112,
+        "latent_r2_ood": 0.7768,
+        "delta_latent_r2_ood": 0.7073,
+        "centered_cosine": 0.8863
+      },
+      "k5": {
+        "latent_r2": 0.2549,
+        "delta_latent_r2": 0.4429,
+        "latent_r2_ood": 0.2441,
+        "delta_latent_r2_ood": 0.446,
+        "centered_cosine": 0.5323
+      },
+      "k15": {
+        "latent_r2": -0.0858,
+        "delta_latent_r2": 0.3651,
+        "latent_r2_ood": -0.0807,
+        "delta_latent_r2_ood": 0.3741,
+        "centered_cosine": 0.2288
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.4231,
+        "inventory_r2": 0.5107,
+        "pos_r2": 0.0105,
+        "facing_acc": 0.677,
+        "visible_bal_acc": 0.605,
+        "probe_composite": 0.5449,
+        "delta_pos_r2": 0.1935
+      },
+      "k5": {
+        "vitals_r2": 0.3854,
+        "inventory_r2": 0.4954,
+        "pos_r2": 0.0131,
+        "facing_acc": 0.6443,
+        "visible_bal_acc": 0.5947,
+        "probe_composite": 0.5195,
+        "delta_pos_r2": 0.2421
+      },
+      "k15": {
+        "vitals_r2": 0.243,
+        "inventory_r2": 0.399,
+        "pos_r2": 0.0221,
+        "facing_acc": 0.6218,
+        "visible_bal_acc": 0.5572,
+        "probe_composite": 0.4395,
+        "delta_pos_r2": 0.4025
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.4189,
+      "recall5_k1": 0.8789,
+      "recall1_k5": 0.1201,
+      "recall5_k5": 0.4648,
+      "recall1_k15": 0.0176,
+      "recall5_k15": 0.1191
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.4785,
+      "recall5_k1": 0.9023,
+      "recall1_k5": 0.0938,
+      "recall5_k5": 0.457,
+      "recall1_k15": 0.0215,
+      "recall5_k15": 0.1074
+    }
+  },
+  "l1_wall_clock_sec": 60.4,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 72.77
+}

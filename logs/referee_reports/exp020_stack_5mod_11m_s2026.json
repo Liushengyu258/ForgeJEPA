@@ -1,0 +1,199 @@
+{
+  "exp_id": "exp020_stack_5mod_11m_s2026",
+  "parent_id": "exp005_avl_idm_25m",
+  "axis": "compositional_stack_iso11m",
+  "params_M": 18.755,
+  "steps_per_sec": 4.22,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "exp020_stack_5mod_11m_s2026",
+    "parent_id": "exp005_avl_idm_25m",
+    "axis": "compositional_stack_iso11m",
+    "params_M": 18.755,
+    "steps_per_sec": 4.22,
+    "eff_rank": 339.218,
+    "hud_vitals_r2": 0.8614,
+    "hud_inv_r2": 0.7806,
+    "imag_probe_k1": 0.7472,
+    "imag_probe_k5": 0.7062,
+    "imag_probe_k15": 0.6112,
+    "recall1_k5": 0.4902,
+    "crafter_dev": 4.278,
+    "crafter_test": 3.9483,
+    "verdict": "EVALUATED",
+    "notes": "Iso-Backbone 6-Winner Stack (~11.7M): HUD-MultiScale-ViT + Stateless TC-VICReg + Drift-JEPA + Combo(AVL-IDM + Quasimetric-IQE + Mid-HJEPA)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 339.218,
+      "effective_rank_ratio": 0.8834,
+      "eigen_effective_rank": 280.581,
+      "mean_std": 0.709087,
+      "min_std": 0.673247,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.019476,
+      "off_diag_corr_rms": 0.0387
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.8614,
+      "inventory_r2": 0.7806,
+      "pos_r2": 0.016,
+      "facing_acc": 0.7439,
+      "visible_bal_acc": 0.6284,
+      "probe_composite": 0.7652
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.8842,
+        "delta_latent_r2": 0.81,
+        "latent_r2_ood": 0.885,
+        "delta_latent_r2_ood": 0.8208,
+        "centered_cosine": 0.9405
+      },
+      "k5": {
+        "latent_r2": 0.6018,
+        "delta_latent_r2": 0.656,
+        "latent_r2_ood": 0.588,
+        "delta_latent_r2_ood": 0.6549,
+        "centered_cosine": 0.7822
+      },
+      "k15": {
+        "latent_r2": 0.1832,
+        "delta_latent_r2": 0.4721,
+        "latent_r2_ood": 0.1659,
+        "delta_latent_r2_ood": 0.4651,
+        "centered_cosine": 0.5103
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.8315,
+        "inventory_r2": 0.7483,
+        "pos_r2": 0.0204,
+        "facing_acc": 0.7412,
+        "visible_bal_acc": 0.6269,
+        "probe_composite": 0.7472,
+        "delta_pos_r2": 0.7413
+      },
+      "k5": {
+        "vitals_r2": 0.7671,
+        "inventory_r2": 0.7125,
+        "pos_r2": 0.0199,
+        "facing_acc": 0.6997,
+        "visible_bal_acc": 0.6153,
+        "probe_composite": 0.7062,
+        "delta_pos_r2": 0.4984
+      },
+      "k15": {
+        "vitals_r2": 0.6124,
+        "inventory_r2": 0.5926,
+        "pos_r2": 0.006,
+        "facing_acc": 0.6487,
+        "visible_bal_acc": 0.5858,
+        "probe_composite": 0.6112,
+        "delta_pos_r2": 0.3236
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.6055,
+      "recall5_k1": 0.915,
+      "recall1_k5": 0.4902,
+      "recall5_k5": 0.7705,
+      "recall1_k15": 0.21,
+      "recall5_k15": 0.4863
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.6562,
+      "recall5_k1": 0.9453,
+      "recall1_k5": 0.5,
+      "recall5_k5": 0.7559,
+      "recall1_k15": 0.2109,
+      "recall5_k15": 0.4473
+    }
+  },
+  "l1_wall_clock_sec": 63.14,
+  "l2": {
+    "num_train_transitions": 278898,
+    "val_reward_mae": 0.05322,
+    "val_pos_reward_mae": 0.497,
+    "val_continuation_acc": 0.9954,
+    "val_policy_prior_top1": 0.4145,
+    "val_q_advantage_spread": 0.2929,
+    "wall_clock_sec": 54.08
+  },
+  "l3_dev": {
+    "num_episodes": 20,
+    "use_mppi": true,
+    "crafter_score": 4.278,
+    "mean_reward": 1.95,
+    "std_reward": 2.0069,
+    "mean_episode_length": 188.7,
+    "achievements_unlocked_types": 13,
+    "mean_achievements_per_episode": 2.85,
+    "wall_clock_sec": 100.46,
+    "unlock_rates_pct": {
+      "collect_coal": 5.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 35.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 45.0,
+      "collect_stone": 5.0,
+      "collect_wood": 55.0,
+      "defeat_skeleton": 5.0,
+      "defeat_zombie": 25.0,
+      "eat_cow": 10.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 0.0,
+      "make_stone_sword": 0.0,
+      "make_wood_pickaxe": 15.0,
+      "make_wood_sword": 10.0,
+      "place_furnace": 0.0,
+      "place_plant": 35.0,
+      "place_stone": 5.0,
+      "place_table": 35.0,
+      "wake_up": 0.0
+    }
+  },
+  "l3_test": {
+    "num_episodes": 50,
+    "use_mppi": true,
+    "crafter_score": 3.9483,
+    "mean_reward": 2.32,
+    "std_reward": 1.9214,
+    "mean_episode_length": 195.5,
+    "achievements_unlocked_types": 12,
+    "mean_achievements_per_episode": 3.22,
+    "wall_clock_sec": 264.86,
+    "unlock_rates_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 50.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 36.0,
+      "collect_stone": 4.0,
+      "collect_wood": 78.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 30.0,
+      "eat_cow": 10.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 0.0,
+      "make_stone_sword": 0.0,
+      "make_wood_pickaxe": 20.0,
+      "make_wood_sword": 18.0,
+      "place_furnace": 0.0,
+      "place_plant": 28.0,
+      "place_stone": 4.0,
+      "place_table": 42.0,
+      "wake_up": 2.0
+    }
+  },
+  "total_eval_wall_clock_sec": 493.62
+}

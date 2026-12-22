@@ -1,0 +1,74 @@
+{
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.12.16",
+  "cpu_count": 28,
+  "crafter": {
+    "obs_shape": [
+      64,
+      64,
+      3
+    ],
+    "num_actions": 17,
+    "action_names": [
+      "noop",
+      "move_left",
+      "move_right",
+      "move_up",
+      "move_down",
+      "do",
+      "sleep",
+      "place_stone",
+      "place_table",
+      "place_furnace",
+      "place_plant",
+      "make_wood_pickaxe",
+      "make_stone_pickaxe",
+      "make_iron_pickaxe",
+      "make_wood_sword",
+      "make_stone_sword",
+      "make_iron_sword"
+    ],
+    "num_achievements": 22,
+    "inventory_keys": [
+      "health",
+      "food",
+      "drink",
+      "energy",
+      "sapling",
+      "wood",
+      "stone",
+      "coal",
+      "iron",
+      "diamond",
+      "wood_pickaxe",
+      "stone_pickaxe",
+      "iron_pickaxe",
+      "wood_sword",
+      "stone_sword",
+      "iron_sword"
+    ],
+    "semantic_shape": [
+      64,
+      64
+    ],
+    "single_core_fps": 273.6
+  },
+  "gpu_and_compile": {
+    "torch_version": "2.16.0+cu132",
+    "cuda_version": "13.2",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+    "total_vram_gib": 16.0,
+    "bf16_supported": true,
+    "vram_350k_buffer_gib": 4.01,
+    "gpu_slice_ms_per_2048_frames": 1.188,
+    "gpu_slice_million_frames_per_sec": 1.72,
+    "benchmark_model_params_M": 14.75,
+    "batch_size": 256,
+    "eager_bf16_steps_per_sec": 6.39,
+    "compile_status": "ok",
+    "compiled_bf16_steps_per_sec": 8.74,
+    "compile_speedup_x": 1.37,
+    "est_steps_in_25min_compiled": 13105,
+    "peak_model_vram_gib": 2.24
+  }
+}

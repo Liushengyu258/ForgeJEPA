@@ -1,0 +1,41 @@
+# Phase 5 Item 16 — Final Multi-Seed (3 x 25 min) & Held-out 50-Test-Seed Showdown
+# Compares Unified Lean `Core-JEPA (9.642M trainable / 9.088M inference)` vs Stacked Frankenstein (`11.741M` & `18.933M`)
+# vs Frozen Baseline (`10.568M`) across 3 seeds (42, 137, 2026) with Held-out 50 Crafter Test Seeds (`90000..90049`).
+
+mode: "full"
+max_minutes: 25.0
+skip_l2_l3: false
+csv_path: "logs/experiments.csv"
+anchor_report: "logs/baseline_frozen_reference.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "exp030_core_jepa_9m_s42"
+    config: "configs/fusion/exp030_core_jepa_9m.yaml"
+    seed: 42
+    run_test_seeds: true
+    hypothesis: "Seed 42 (25m + Dev20 + Held-out Test50) of Unified Lean Core-JEPA (9.642M trainable / 9.088M inference <= 10M)."
+
+  - exp_id: "exp030_core_jepa_9m_s137"
+    config: "configs/fusion/exp030_core_jepa_9m.yaml"
+    seed: 137
+    run_test_seeds: true
+    hypothesis: "Seed 137 (25m + Dev20 + Held-out Test50) multi-seed verification of Unified Lean Core-JEPA."
+
+  - exp_id: "exp030_core_jepa_9m_s2026"
+    config: "configs/fusion/exp030_core_jepa_9m.yaml"
+    seed: 2026
+    run_test_seeds: true
+    hypothesis: "Seed 2026 (25m + Dev20 + Held-out Test50) multi-seed verification of Unified Lean Core-JEPA."
+
+  - exp_id: "exp020_stack_5mod_11m_s137"
+    config: "configs/stacking/exp020_stack_5mod_11m.yaml"
+    seed: 137
+    run_test_seeds: true
+    hypothesis: "Seed 137 (25m + Dev20 + Held-out Test50) multi-seed reference of Complex 6-Module Stacked Champion."
+
+  - exp_id: "exp020_stack_5mod_11m_s2026"
+    config: "configs/stacking/exp020_stack_5mod_11m.yaml"
+    seed: 2026
+    run_test_seeds: true
+    hypothesis: "Seed 2026 (25m + Dev20 + Held-out Test50) multi-seed reference of Complex 6-Module Stacked Champion."

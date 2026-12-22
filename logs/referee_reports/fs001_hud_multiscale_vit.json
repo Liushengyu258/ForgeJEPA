@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs001_hud_multiscale_vit",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "perception_hud_multiscale_vit",
+  "params_M": 17.567,
+  "steps_per_sec": 5.81,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs001_hud_multiscale_vit",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "perception_hud_multiscale_vit",
+    "params_M": 17.567,
+    "steps_per_sec": 5.81,
+    "eff_rank": 365.749,
+    "hud_vitals_r2": 0.5586,
+    "hud_inv_r2": 0.534,
+    "imag_probe_k1": 0.5899,
+    "imag_probe_k5": 0.5654,
+    "imag_probe_k15": 0.4931,
+    "recall1_k5": 0.1338,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Lossless bottom-band 4x4 HUD sub-patch unshuffle + 16x16 MaxPool sprite skip + V-JEPA 2.1 (2603.14482) mid-layer deep feature aggregation"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 365.749,
+      "effective_rank_ratio": 0.9525,
+      "eigen_effective_rank": 326.717,
+      "mean_std": 0.718386,
+      "min_std": 0.687657,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.014911,
+      "off_diag_corr_rms": 0.0289
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.5586,
+      "inventory_r2": 0.534,
+      "pos_r2": 0.0143,
+      "facing_acc": 0.6775,
+      "visible_bal_acc": 0.6007,
+      "probe_composite": 0.5906
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.8138,
+        "delta_latent_r2": 0.7394,
+        "latent_r2_ood": 0.8057,
+        "delta_latent_r2_ood": 0.7403,
+        "centered_cosine": 0.8998
+      },
+      "k5": {
+        "latent_r2": 0.2717,
+        "delta_latent_r2": 0.45,
+        "latent_r2_ood": 0.2663,
+        "delta_latent_r2_ood": 0.4583,
+        "centered_cosine": 0.5415
+      },
+      "k15": {
+        "latent_r2": -0.0804,
+        "delta_latent_r2": 0.3644,
+        "latent_r2_ood": -0.0724,
+        "delta_latent_r2_ood": 0.3743,
+        "centered_cosine": 0.2313
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.5552,
+        "inventory_r2": 0.5403,
+        "pos_r2": 0.0095,
+        "facing_acc": 0.6743,
+        "visible_bal_acc": 0.5985,
+        "probe_composite": 0.5899,
+        "delta_pos_r2": 0.2611
+      },
+      "k5": {
+        "vitals_r2": 0.5214,
+        "inventory_r2": 0.529,
+        "pos_r2": 0.0164,
+        "facing_acc": 0.6414,
+        "visible_bal_acc": 0.5818,
+        "probe_composite": 0.5654,
+        "delta_pos_r2": 0.2442
+      },
+      "k15": {
+        "vitals_r2": 0.3966,
+        "inventory_r2": 0.4348,
+        "pos_r2": 0.0185,
+        "facing_acc": 0.6228,
+        "visible_bal_acc": 0.5483,
+        "probe_composite": 0.4931,
+        "delta_pos_r2": 0.3633
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.4395,
+      "recall5_k1": 0.8828,
+      "recall1_k5": 0.1338,
+      "recall5_k5": 0.4736,
+      "recall1_k15": 0.0107,
+      "recall5_k15": 0.0889
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.459,
+      "recall5_k1": 0.9199,
+      "recall1_k5": 0.1152,
+      "recall5_k5": 0.4883,
+      "recall1_k15": 0.0098,
+      "recall5_k15": 0.0938
+    }
+  },
+  "l1_wall_clock_sec": 63.51,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 76.41
+}

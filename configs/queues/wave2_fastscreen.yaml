@@ -1,0 +1,36 @@
+# Wave-2 Controlled Single-Axis Fast Screens (5.0 min each + L1 Referee vs fs000_baseline_5m)
+# Covers the remaining orthogonal axes from papers/INNOVATION_ROADMAP.md & crafter_jepa.md Items 10-12:
+# Axis 1 (Perception), Axis 2 (Stateless TC-VICReg), Axis 4 (DeltaNet TTT Memory),
+# Axis 5A (Mid-JEPA + H-JEPA), Axis 5B (Categorical CDP Stochastic), Axis 6B (Reward + Done + Epistemic).
+
+mode: "fastscreen"
+max_minutes: 5.0
+skip_l2_l3: true
+csv_path: "logs/fastscreen_experiments.csv"
+anchor_report: "logs/referee_reports/fs000_baseline_5m.json"
+notebook_path: "logs/LAB_NOTEBOOK.md"
+
+experiments:
+  - exp_id: "fs001_hud_multiscale_vit"
+    config: "configs/wave2/exp001_hud_multiscale_vit.yaml"
+    hypothesis: "Lossless 4x4 HUD sub-patch unshuffle + 16x16 MaxPool sprite skip + V-JEPA 2.1 deep skip boosts HUD digit/inventory R2 and fine-sprite perception."
+
+  - exp_id: "fs003c_stateless_tc_vicreg"
+    config: "configs/wave2/exp003c_stateless_tc_vicreg.yaml"
+    hypothesis: "Stateless TC-VICReg + SACReg spatial patch decorrelation fixes BatchNorm rollout drift while preserving temporal-velocity dynamic variance."
+
+  - exp_id: "fs009_deltanet_ttt_memory"
+    config: "configs/wave2/exp009_deltanet_ttt_memory.yaml"
+    hypothesis: "DeltaNet/SReWAM fast-weight associative TTT memory (context_len=4, warm gate 0.08, detached prefix) unlocks spatial odometry without starving single-frame speed."
+
+  - exp_id: "fs010_mid_hjepa"
+    config: "configs/wave2/exp010_mid_hjepa.yaml"
+    hypothesis: "H-JEPA stride-4 macro-jump + Mid-JEPA temporal midpoint bridge sharpens k=5/k=15 multi-step rollout geometry at zero inference overhead."
+
+  - exp_id: "fs011_categorical_cdp"
+    config: "configs/wave2/exp011_categorical_cdp.yaml"
+    hypothesis: "Dreamer-CDP continuous-deterministic + 16x16 Straight-Through Categorical hybrid latent captures stochastic Crafter events without KL collapse."
+
+  - exp_id: "fs014_reward_epistemic"
+    config: "configs/wave2/exp014_reward_epistemic.yaml"
+    hypothesis: "Symlog Reward + Continuation (1-done) + 4-head Epistemic Ensemble aligns z_t with Crafter achievement unlock boundaries and survival dynamics."

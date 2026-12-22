@@ -1,0 +1,165 @@
+{
+  "exp_id": "exp010_mid_hjepa_25m",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "hierarchy_mid_hjepa",
+  "params_M": 18.199,
+  "steps_per_sec": 5.95,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "exp010_mid_hjepa_25m",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "hierarchy_mid_hjepa",
+    "params_M": 18.199,
+    "steps_per_sec": 5.95,
+    "eff_rank": 329.039,
+    "hud_vitals_r2": 0.7316,
+    "hud_inv_r2": 0.7284,
+    "imag_probe_k1": 0.6844,
+    "imag_probe_k5": 0.6587,
+    "imag_probe_k15": 0.5969,
+    "recall1_k5": 0.1953,
+    "crafter_dev": 2.6361,
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "H-JEPA (2610.06805) stride-4 macro-jump predictor + Mid-JEPA (2612.03235) geodesic midpoint waypoint bridge (zero extra ViT passes, zero inference cost)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 329.039,
+      "effective_rank_ratio": 0.8569,
+      "eigen_effective_rank": 263.54,
+      "mean_std": 0.705722,
+      "min_std": 0.664158,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.021313,
+      "off_diag_corr_rms": 0.0427
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.7316,
+      "inventory_r2": 0.7284,
+      "pos_r2": -0.0035,
+      "facing_acc": 0.6672,
+      "visible_bal_acc": 0.6136,
+      "probe_composite": 0.6911
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.9136,
+        "delta_latent_r2": 0.5923,
+        "latent_r2_ood": 0.916,
+        "delta_latent_r2_ood": 0.6183,
+        "centered_cosine": 0.9549
+      },
+      "k5": {
+        "latent_r2": 0.6366,
+        "delta_latent_r2": 0.5235,
+        "latent_r2_ood": 0.6513,
+        "delta_latent_r2_ood": 0.5556,
+        "centered_cosine": 0.8033
+      },
+      "k15": {
+        "latent_r2": 0.2107,
+        "delta_latent_r2": 0.4098,
+        "latent_r2_ood": 0.2263,
+        "delta_latent_r2_ood": 0.4238,
+        "centered_cosine": 0.5414
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.7128,
+        "inventory_r2": 0.721,
+        "pos_r2": -0.0036,
+        "facing_acc": 0.6729,
+        "visible_bal_acc": 0.6107,
+        "probe_composite": 0.6844,
+        "delta_pos_r2": 0.1653
+      },
+      "k5": {
+        "vitals_r2": 0.6642,
+        "inventory_r2": 0.702,
+        "pos_r2": -0.0036,
+        "facing_acc": 0.6545,
+        "visible_bal_acc": 0.6015,
+        "probe_composite": 0.6587,
+        "delta_pos_r2": 0.1925
+      },
+      "k15": {
+        "vitals_r2": 0.5554,
+        "inventory_r2": 0.6318,
+        "pos_r2": -0.0038,
+        "facing_acc": 0.6282,
+        "visible_bal_acc": 0.5767,
+        "probe_composite": 0.5969,
+        "delta_pos_r2": 0.2718
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.4141,
+      "recall5_k1": 0.8945,
+      "recall1_k5": 0.1953,
+      "recall5_k5": 0.5605,
+      "recall1_k15": 0.0518,
+      "recall5_k15": 0.2344
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.4277,
+      "recall5_k1": 0.9219,
+      "recall1_k5": 0.2148,
+      "recall5_k5": 0.5762,
+      "recall1_k15": 0.0547,
+      "recall5_k15": 0.248
+    }
+  },
+  "l1_wall_clock_sec": 59.87,
+  "l2": {
+    "num_train_transitions": 278898,
+    "val_reward_mae": 0.06042,
+    "val_pos_reward_mae": 0.5986,
+    "val_continuation_acc": 0.9954,
+    "val_policy_prior_top1": 0.2725,
+    "val_q_advantage_spread": 0.4163,
+    "wall_clock_sec": 51.0
+  },
+  "l3_dev": {
+    "num_episodes": 20,
+    "use_mppi": true,
+    "crafter_score": 2.6361,
+    "mean_reward": 2.6,
+    "std_reward": 1.5652,
+    "mean_episode_length": 180.3,
+    "achievements_unlocked_types": 8,
+    "mean_achievements_per_episode": 3.5,
+    "wall_clock_sec": 96.68,
+    "unlock_rates_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 45.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 85.0,
+      "collect_stone": 0.0,
+      "collect_wood": 65.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 15.0,
+      "eat_cow": 10.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 0.0,
+      "make_stone_sword": 0.0,
+      "make_wood_pickaxe": 0.0,
+      "make_wood_sword": 0.0,
+      "place_furnace": 0.0,
+      "place_plant": 85.0,
+      "place_stone": 0.0,
+      "place_table": 25.0,
+      "wake_up": 20.0
+    }
+  },
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 220.77
+}

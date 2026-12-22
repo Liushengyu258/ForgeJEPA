@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs013_quasimetric_iqe",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "control_quasimetric_iqe",
+  "params_M": 17.844,
+  "steps_per_sec": 2.91,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs013_quasimetric_iqe",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "control_quasimetric_iqe",
+    "params_M": 17.844,
+    "steps_per_sec": 2.91,
+    "eff_rank": 292.413,
+    "hud_vitals_r2": 0.6019,
+    "hud_inv_r2": 0.6597,
+    "imag_probe_k1": 0.618,
+    "imag_probe_k5": 0.5504,
+    "imag_probe_k15": 0.4274,
+    "recall1_k5": 0.0381,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "Asymmetric Interval Quasimetric Embedding (2602.12245 + QRL 2304.01203) shaping irreversible tech-tree directionality"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 292.413,
+      "effective_rank_ratio": 0.7615,
+      "eigen_effective_rank": 202.276,
+      "mean_std": 0.654128,
+      "min_std": 0.593983,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.025411,
+      "off_diag_corr_rms": 0.0595
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.6019,
+      "inventory_r2": 0.6597,
+      "pos_r2": 0.0278,
+      "facing_acc": 0.6946,
+      "visible_bal_acc": 0.6136,
+      "probe_composite": 0.6418
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.6319,
+        "delta_latent_r2": 0.3754,
+        "latent_r2_ood": 0.6264,
+        "delta_latent_r2_ood": 0.3864,
+        "centered_cosine": 0.791
+      },
+      "k5": {
+        "latent_r2": 0.1991,
+        "delta_latent_r2": 0.3053,
+        "latent_r2_ood": 0.1905,
+        "delta_latent_r2_ood": 0.3154,
+        "centered_cosine": 0.4882
+      },
+      "k15": {
+        "latent_r2": -0.0894,
+        "delta_latent_r2": 0.3088,
+        "latent_r2_ood": -0.0943,
+        "delta_latent_r2_ood": 0.3124,
+        "centered_cosine": 0.2487
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.5745,
+        "inventory_r2": 0.6236,
+        "pos_r2": 0.0217,
+        "facing_acc": 0.6775,
+        "visible_bal_acc": 0.6021,
+        "probe_composite": 0.618,
+        "delta_pos_r2": 0.4272
+      },
+      "k5": {
+        "vitals_r2": 0.4859,
+        "inventory_r2": 0.5162,
+        "pos_r2": 0.0271,
+        "facing_acc": 0.6379,
+        "visible_bal_acc": 0.5804,
+        "probe_composite": 0.5504,
+        "delta_pos_r2": 0.5123
+      },
+      "k15": {
+        "vitals_r2": 0.2818,
+        "inventory_r2": 0.3165,
+        "pos_r2": 0.0326,
+        "facing_acc": 0.6177,
+        "visible_bal_acc": 0.5467,
+        "probe_composite": 0.4274,
+        "delta_pos_r2": 0.6711
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.3037,
+      "recall5_k1": 0.8311,
+      "recall1_k5": 0.0381,
+      "recall5_k5": 0.2227,
+      "recall1_k15": 0.0059,
+      "recall5_k15": 0.0381
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.334,
+      "recall5_k1": 0.8496,
+      "recall1_k5": 0.0312,
+      "recall5_k5": 0.1953,
+      "recall1_k15": 0.0059,
+      "recall5_k15": 0.0449
+    }
+  },
+  "l1_wall_clock_sec": 58.64,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 70.27
+}

@@ -1,0 +1,36 @@
+{
+  "exp_id": "fastscreen_vicreg_3m",
+  "trainable_params": 10568352,
+  "params_M": 10.568,
+  "batch_size": 192,
+  "seq_len": 6,
+  "total_steps": 781,
+  "steps_per_sec": 5.79,
+  "frames_seen_millions": 0.9,
+  "compile_sec": 45.23,
+  "total_train_sec": 181.54,
+  "peak_vram_gib": 7.024,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 45.2,
+      "val_loss_total": 2.84435,
+      "val_tok_l1_h1": 0.55962,
+      "val_eff_rank": 107.486,
+      "val_mean_std": 0.048581,
+      "val_delta_r2_k1": -139.1947,
+      "val_delta_r2_k5": -290.4435
+    },
+    {
+      "step": 781,
+      "elapsed_sec": 181.5,
+      "steps_per_sec": 5.79,
+      "val_loss_total": 0.95421,
+      "val_tok_l1_h1": 0.10205,
+      "val_eff_rank": 225.93,
+      "val_mean_std": 0.545715,
+      "val_delta_r2_k1": 0.3864,
+      "val_delta_r2_k5": 0.3624
+    }
+  ]
+}

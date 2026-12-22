@@ -1,0 +1,80 @@
+exp_id: "loo6_no_mid_hjepa"
+parent_id: "exp020_stack_5mod_11m"
+axis: "ablation_loo_no_mid_hjepa"
+notes: "Leave-One-Out Ablation 6: Remove H-JEPA Macro-Jump + Mid-JEPA Midpoint Bridge from auxiliary combo"
+
+seed: 42
+
+model:
+  use_ema: true
+  encoder:
+    type: "hud_multiscale_vit"
+    embed_dim: 320
+    summary_dim: 384
+    depth: 5
+    num_heads: 5
+    mlp_ratio: 3.0
+    stem_channels: [64, 160]
+    hud_bottleneck: 64
+    pool_bottleneck: 16
+  predictor:
+    type: "adaln_transformer"
+    token_dim: 320
+    pred_dim: 256
+    depth: 3
+    num_heads: 4
+    mlp_ratio: 3.0
+    num_tokens: 64
+    num_actions: 17
+  regularizer:
+    type: "tc_vicreg"
+    var_weight: 1.0
+    cov_weight: 0.25
+    target_std: 0.75
+    vel_var_weight: 1.0
+    vel_corr_weight: 0.12
+    target_vel_std: 0.26
+    dynamic_fraction: 0.5
+    token_var_weight: 0.5
+    patch_decorr_weight: 0.15
+  memory:
+    type: "identity"
+  stochastic:
+    type: "deterministic"
+  auxiliary:
+    type: "combo"
+    items:
+      - type: "avl_idm"
+        latent_dim: 384
+        hidden_dim: 256
+        num_actions: 17
+        weight: 0.28
+        multistep_weight: 0.0
+        min_online_frames: 2
+      - type: "quasimetric_iqe"
+        latent_dim: 384
+        num_components: 16
+        comp_dim: 16
+        weight: 0.16
+  loss:
+    token_loss_weight: 1.0
+    summary_loss_weight: 1.0
+    rollout_step_decay: 0.90
+    drift_recovery_weight: 0.20
+
+train:
+  dataset_path: "data/crafter_350k"
+  batch_size: 192
+  context_len: 1
+  rollout_horizon: 5
+  lr: 0.0004
+  min_lr: 0.00004
+  warmup_fraction: 0.05
+  weight_decay: 0.02
+  grad_clip: 3.0
+  ema_start: 0.990
+  ema_end: 0.9985
+  compile: true
+  max_minutes: 8.0
+  log_every_steps: 250
+  val_check_every_sec: 240.0

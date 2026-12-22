@@ -1,0 +1,123 @@
+{
+  "exp_id": "fs010_mid_hjepa",
+  "parent_id": "exp000_baseline_10m",
+  "axis": "hierarchy_mid_hjepa",
+  "params_M": 18.199,
+  "steps_per_sec": 5.96,
+  "integrity": {
+    "verified": true,
+    "checked_files": 8
+  },
+  "summary": {
+    "exp_id": "fs010_mid_hjepa",
+    "parent_id": "exp000_baseline_10m",
+    "axis": "hierarchy_mid_hjepa",
+    "params_M": 18.199,
+    "steps_per_sec": 5.96,
+    "eff_rank": 254.857,
+    "hud_vitals_r2": 0.6186,
+    "hud_inv_r2": 0.6345,
+    "imag_probe_k1": 0.626,
+    "imag_probe_k5": 0.5791,
+    "imag_probe_k15": 0.4817,
+    "recall1_k5": 0.0908,
+    "crafter_dev": "",
+    "crafter_test": "",
+    "verdict": "EVALUATED",
+    "notes": "H-JEPA (2610.06805) stride-4 macro-jump predictor + Mid-JEPA (2612.03235) geodesic midpoint waypoint bridge (zero extra ViT passes, zero inference cost)"
+  },
+  "l1": {
+    "health": {
+      "latent_dim": 384,
+      "effective_rank": 254.857,
+      "effective_rank_ratio": 0.6637,
+      "eigen_effective_rank": 150.884,
+      "mean_std": 0.608329,
+      "min_std": 0.558741,
+      "dead_dims_fraction": 0.0,
+      "off_diag_cov_rms": 0.028239,
+      "off_diag_corr_rms": 0.0762
+    },
+    "perception_probe_k0": {
+      "vitals_r2": 0.6186,
+      "inventory_r2": 0.6345,
+      "pos_r2": 0.0129,
+      "facing_acc": 0.689,
+      "visible_bal_acc": 0.6104,
+      "probe_composite": 0.6385
+    },
+    "dynamics": {
+      "k1": {
+        "latent_r2": 0.8663,
+        "delta_latent_r2": 0.602,
+        "latent_r2_ood": 0.8577,
+        "delta_latent_r2_ood": 0.5943,
+        "centered_cosine": 0.9314
+      },
+      "k5": {
+        "latent_r2": 0.4718,
+        "delta_latent_r2": 0.456,
+        "latent_r2_ood": 0.452,
+        "delta_latent_r2_ood": 0.4589,
+        "centered_cosine": 0.7068
+      },
+      "k15": {
+        "latent_r2": 0.0604,
+        "delta_latent_r2": 0.3686,
+        "latent_r2_ood": 0.0575,
+        "delta_latent_r2_ood": 0.3824,
+        "centered_cosine": 0.4143
+      }
+    },
+    "imagination_probe": {
+      "k1": {
+        "vitals_r2": 0.5962,
+        "inventory_r2": 0.6208,
+        "pos_r2": 0.0116,
+        "facing_acc": 0.6841,
+        "visible_bal_acc": 0.6048,
+        "probe_composite": 0.626,
+        "delta_pos_r2": 0.247
+      },
+      "k5": {
+        "vitals_r2": 0.5187,
+        "inventory_r2": 0.5737,
+        "pos_r2": 0.0063,
+        "facing_acc": 0.6487,
+        "visible_bal_acc": 0.5893,
+        "probe_composite": 0.5791,
+        "delta_pos_r2": 0.3543
+      },
+      "k15": {
+        "vitals_r2": 0.3383,
+        "inventory_r2": 0.4556,
+        "pos_r2": -0.004,
+        "facing_acc": 0.6211,
+        "visible_bal_acc": 0.5554,
+        "probe_composite": 0.4817,
+        "delta_pos_r2": 0.4747
+      }
+    },
+    "retrieval_val_id": {
+      "recall1_k1": 0.3623,
+      "recall5_k1": 0.8564,
+      "recall1_k5": 0.0908,
+      "recall5_k5": 0.4229,
+      "recall1_k15": 0.0234,
+      "recall5_k15": 0.1152
+    },
+    "retrieval_val_ood": {
+      "recall1_k1": 0.3594,
+      "recall5_k1": 0.8691,
+      "recall1_k5": 0.0879,
+      "recall5_k5": 0.4082,
+      "recall1_k15": 0.0195,
+      "recall5_k15": 0.1172
+    }
+  },
+  "l1_wall_clock_sec": 58.67,
+  "l2": {},
+  "l3_dev": {},
+  "l3_test": {},
+  "total_eval_wall_clock_sec": 71.28
+}

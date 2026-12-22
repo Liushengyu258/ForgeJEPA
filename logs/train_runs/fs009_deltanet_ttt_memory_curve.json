@@ -1,0 +1,36 @@
+{
+  "exp_id": "fs009_deltanet_ttt_memory",
+  "trainable_params": 10958238,
+  "params_M": 10.958,
+  "batch_size": 160,
+  "seq_len": 9,
+  "total_steps": 1321,
+  "steps_per_sec": 5.67,
+  "frames_seen_millions": 1.9,
+  "compile_sec": 66.94,
+  "total_train_sec": 301.2,
+  "peak_vram_gib": 7.028,
+  "curve": [
+    {
+      "step": 1,
+      "elapsed_sec": 66.9,
+      "val_loss_total": 2.16362,
+      "val_tok_l1_h1": 0.5748,
+      "val_eff_rank": 106.424,
+      "val_mean_std": 0.049509,
+      "val_delta_r2_k1": -167.3378,
+      "val_delta_r2_k5": -369.5568
+    },
+    {
+      "step": 1321,
+      "elapsed_sec": 301.2,
+      "steps_per_sec": 5.67,
+      "val_loss_total": 0.57155,
+      "val_tok_l1_h1": 0.06009,
+      "val_eff_rank": 223.208,
+      "val_mean_std": 0.700153,
+      "val_delta_r2_k1": 0.6871,
+      "val_delta_r2_k5": 0.4505
+    }
+  ]
+}

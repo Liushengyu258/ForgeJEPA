@@ -1,0 +1,53 @@
+{
+  "s42_highlight": {
+    "seed": 90013,
+    "steps": 284,
+    "unlocked_count": 14,
+    "total_reward": 13.1,
+    "unlocked_list": [
+      "collect_sapling",
+      "collect_stone",
+      "collect_wood",
+      "defeat_skeleton",
+      "defeat_zombie",
+      "make_stone_pickaxe",
+      "make_stone_sword",
+      "make_wood_pickaxe",
+      "make_wood_sword",
+      "place_furnace",
+      "place_plant",
+      "place_stone",
+      "place_table",
+      "wake_up"
+    ]
+  },
+  "s2026_highlight": {
+    "seed": 90045,
+    "steps": 240,
+    "unlocked_count": 14,
+    "total_reward": 13.1,
+    "unlocked_list": [
+      "collect_sapling",
+      "collect_stone",
+      "collect_wood",
+      "defeat_skeleton",
+      "defeat_zombie",
+      "eat_cow",
+      "make_stone_pickaxe",
+      "make_wood_pickaxe",
+      "make_wood_sword",
+      "place_furnace",
+      "place_plant",
+      "place_stone",
+      "place_table",
+      "wake_up"
+    ]
+  },
+  "outputs": [
+    "/mnt/d/Code/JEPA/demos/core_jepa_rl_s42_demo.gif",
+    "/mnt/d/Code/JEPA/demos/core_jepa_rl_s2026_demo.gif",
+    "/mnt/d/Code/JEPA/demos/gameplay_storyboard.png",
+    "/mnt/d/Code/JEPA/demos/stage6_dashboard.png",
+    "/mnt/d/Code/JEPA/demos/latent_imagination_probe.png"
+  ]
+}

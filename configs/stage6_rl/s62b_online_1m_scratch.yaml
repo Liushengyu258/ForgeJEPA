@@ -1,0 +1,57 @@
+exp_id: "s62b_online_1m_scratch_s42"
+notes: "Stage 6.2B Pure From-Scratch 1,000,000-step Online Core-JEPA-RL (ZERO offline data, ZERO warm-start, 100% apples-to-apples DreamerV3/Dreamer-CDP benchmark)"
+seed: 42
+pretrained_core_jepa: null
+
+model:
+  num_actions: 17
+  latent_dim: 384
+  deter_dim: 512
+  stoch_groups: 32
+  stoch_classes: 32
+  hidden_dim: 512
+  unimix: 0.01
+  free_bits: 1.0
+  kl_dyn_weight: 0.5
+  kl_rep_weight: 0.1
+  latent_pred_weight: 20.0
+  reward_weight: 1.0
+  cont_weight: 1.0
+  core_reg_weight: 0.25
+  core_aux_weight: 0.35
+  ensemble_heads: 4
+
+train:
+  mode: "online"
+  num_envs: 16
+  lane_capacity: 32768
+  prefill_offline_dataset: null
+  prefill_random_steps: 8192
+  env_steps_offset: 0
+  total_env_steps: 1000000
+  env_steps_per_grad: 24
+  ac_updates_per_wm: 2
+  train_seed_base: 40000
+  train_encoder: true
+  encoder_lr: 0.00015
+  wm_lr: 0.0003
+  ac_lr: 0.00008
+  weight_decay: 0.0001
+  batch_size: 24
+  seq_len: 16
+  imag_batch_size: 512
+  imag_horizon: 15
+  gamma: 0.997
+  lambda: 0.95
+  entropy_weight: 0.0010
+  intrinsic_weight: 0.015
+  bc_kl_weight: 0.0
+  recent_bias: 0.25
+  wm_warmup_steps: 250
+  grad_clip: 100.0
+  encoder_ema: 0.995
+  critic_ema: 0.98
+  compile: true
+  log_every_env_steps: 25000
+  eval_every_env_steps: 100000
+  run_test_seeds: true
