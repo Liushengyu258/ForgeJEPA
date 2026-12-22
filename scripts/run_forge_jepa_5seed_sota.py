@@ -124,6 +124,9 @@ def main() -> None:
             "--csv-name",
             args.csv_name,
             "--run-test-seeds",
+            "--auto-resume",
+            "--resume-every-env-steps",
+            "50000",
         ]
         print(f"\n{'='*88}\n[5-Seed Runner] ({idx}/{len(args.seeds)}) Launching {exp_id} (seed={s}, base={base})\n{'='*88}", flush=True)
         res = subprocess.run(cmd, cwd=str(REPO_ROOT))

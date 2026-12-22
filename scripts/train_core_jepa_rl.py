@@ -242,6 +242,8 @@ def main() -> None:
     parser.add_argument("--total-env-steps", type=int, default=None)
     parser.add_argument("--no-compile", action="store_true")
     parser.add_argument("--run-test-seeds", action="store_true")
+    parser.add_argument("--auto-resume", action="store_true")
+    parser.add_argument("--resume-every-env-steps", type=int, default=50000)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -348,6 +350,28 @@ def main() -> None:
     all_train_lengths: list[int] = []
     best_dev_score = -1.0
     best_ckpt_path = ckpt_dir / f"{exp_id}_best.pt"
+    resume_ckpt_path = ckpt_dir / f"{exp_id}_resume.pt"
+    prior_wall_sec = 0.0
+    resumed_from_checkpoint = False
+
+    if args.auto_resume and resume_ckpt_path.exists():
+        res_payload = torch.load(resume_ckpt_path, map_location=device, weights_only=False)
+        agent.load_state_dict(res_payload["agent_state_dict"], strict=True)
+        wm_opt.load_state_dict(res_payload["wm_opt_state_dict"])
+        ac_opt.load_state_dict(res_payload["ac_opt_state_dict"])
+        env_steps_offset = int(res_payload["env_steps"])
+        best_dev_score = float(res_payload.get("best_dev_score", -1.0))
+        eval_history = list(res_payload.get("eval_history", []))
+        all_train_achievements = list(res_payload.get("all_train_achievements", []))
+        all_train_returns = list(res_payload.get("all_train_returns", []))
+        all_train_lengths = list(res_payload.get("all_train_lengths", []))
+        prior_wall_sec = float(res_payload.get("elapsed_wall_sec", 0.0))
+        resumed_from_checkpoint = True
+        print(
+            f"[{exp_id}] AUTO-RESUMED from {resume_ckpt_path} @ env={env_steps_offset:,} "
+            f"(eps={len(all_train_achievements):,}, best_dev={best_dev_score:.4f}%, prior={prior_wall_sec/60.0:.1f}m)",
+            flush=True,
+        )
 
     def _one_grad_step(do_ac: bool, intr_w_now: float, ent_w_now: float | None = None) -> dict[str, torch.Tensor]:
         ent_use = entropy_weight if ent_w_now is None else ent_w_now
@@ -444,8 +468,29 @@ def main() -> None:
         return ev
 
     t_wall_start = time.perf_counter()
-    grad_steps = 0
+    grad_steps = int(res_payload["grad_steps"]) if resumed_from_checkpoint else 0
     env_steps = env_steps_offset
+
+    def _save_resume_ckpt(cur_env_steps: int, cur_grad_steps: int) -> None:
+        tmp_path = resume_ckpt_path.with_suffix(".pt.tmp")
+        torch.save(
+            {
+                "exp_id": exp_id,
+                "env_steps": cur_env_steps,
+                "grad_steps": cur_grad_steps,
+                "best_dev_score": best_dev_score,
+                "eval_history": eval_history,
+                "all_train_achievements": all_train_achievements,
+                "all_train_returns": all_train_returns,
+                "all_train_lengths": all_train_lengths,
+                "elapsed_wall_sec": prior_wall_sec + (time.perf_counter() - t_wall_start),
+                "agent_state_dict": agent.state_dict(),
+                "wm_opt_state_dict": wm_opt.state_dict(),
+                "ac_opt_state_dict": ac_opt.state_dict(),
+            },
+            tmp_path,
+        )
+        tmp_path.replace(resume_ckpt_path)
 
     if mode == "offline":
         max_minutes = float(args.max_minutes if args.max_minutes is not None else tr_cfg.get("max_minutes", 18.0))
@@ -503,8 +548,18 @@ def main() -> None:
         if seed_base >= 79000:
             seed_base = 20000 + (seed_base % 50000)
 
-        # Fresh episode JSONL log for exact third-party official Crafter cumulative score verification
-        episodes_fh = episodes_jsonl_path.open("w", encoding="utf-8")
+        # Episode JSONL log for exact third-party official Crafter cumulative score verification
+        if resumed_from_checkpoint:
+            # Rewrite JSONL strictly up to the resumed checkpoint's exact episode list to eliminate partial tail duplicates
+            with episodes_jsonl_path.open("w", encoding="utf-8") as fh_init:
+                for ach_i, ret_i, len_i in zip(all_train_achievements, all_train_returns, all_train_lengths):
+                    fh_init.write(
+                        json.dumps({"length": int(len_i), "return": round(float(ret_i), 4), "achievements": ach_i})
+                        + "\n"
+                    )
+            episodes_fh = episodes_jsonl_path.open("a", encoding="utf-8")
+        else:
+            episodes_fh = episodes_jsonl_path.open("w", encoding="utf-8")
 
         def _record_finished_episodes(fin_list: list[dict[str, Any]], cur_env_steps: int) -> None:
             for ep in fin_list:
@@ -546,7 +601,7 @@ def main() -> None:
                 print(f"[{exp_id}] Collecting {n_needed:,} initial online warm-up env steps across {num_envs} workers...", flush=True)
                 collected = 0
                 while collected < n_needed:
-                    if resume_rl_ckpt:
+                    if resume_rl_ckpt or resumed_from_checkpoint:
                         obs_t = (
                             torch.from_numpy(np.ascontiguousarray(obs_curr))
                             .to(device, non_blocking=True)
@@ -571,18 +626,21 @@ def main() -> None:
                     env_steps += num_envs
                     _record_finished_episodes(fin, env_steps)
 
-            # Optional initial WM pre-alignment steps when warm-started with offline buffer
-            if wm_warmup_steps > 0:
-                print(f"[{exp_id}] Running {wm_warmup_steps} WM/Memory warm-alignment steps (compile={use_compile})...", flush=True)
-                for _ in range(wm_warmup_steps):
+            # Optional initial WM pre-alignment steps (skip warmup if auto-resumed, still run 1 compile step)
+            warmup_now = 1 if resumed_from_checkpoint else wm_warmup_steps
+            if warmup_now > 0:
+                print(f"[{exp_id}] Running {warmup_now} WM/Memory warm-alignment steps (compile={use_compile})...", flush=True)
+                for wi in range(warmup_now):
                     grad_steps += 1
-                    _ = _one_grad_step(do_ac=(grad_steps == wm_warmup_steps), intr_w_now=intrinsic_weight)
+                    _ = _one_grad_step(do_ac=(wi == warmup_now - 1), intr_w_now=intrinsic_weight)
                 if device.type == "cuda":
                     torch.cuda.synchronize()
                 print(f"[{exp_id}] Warm-alignment & compile finished at {(time.perf_counter()-t_wall_start)/60.0:.2f}m.", flush=True)
 
-            next_eval_at = env_steps_offset + eval_every_env_steps
+            next_eval_at = ((env_steps // eval_every_env_steps) + 1) * eval_every_env_steps
             next_log_at = env_steps + log_every_env_steps
+            resume_every = max(10000, int(args.resume_every_env_steps))
+            next_resume_at = ((env_steps // resume_every) + 1) * resume_every
             grad_accum_env = 0
             last_metrics: dict[str, torch.Tensor] = {}
 
@@ -610,7 +668,8 @@ def main() -> None:
                 _record_finished_episodes(fin, env_steps)
 
                 # 2. Gradient updates matching target replay ratio
-                progress = min(1.0, max(0.0, (env_steps - env_steps_offset) / max(1, total_env_steps - env_steps_offset)))
+                orig_offset = int(tr_cfg.get("env_steps_offset", 0))
+                progress = min(1.0, max(0.0, (env_steps - orig_offset) / max(1, total_env_steps - orig_offset)))
                 # Smoothly anneal positive intrinsic curiosity down to 20% and entropy from start -> end
                 intr_w_now = intrinsic_weight * (1.0 - 0.8 * progress) if intrinsic_weight > 0.0 else intrinsic_weight
                 ent_w_now = entropy_weight + (entropy_weight_end - entropy_weight) * progress
@@ -647,6 +706,11 @@ def main() -> None:
                 if env_steps >= next_eval_at:
                     next_eval_at += eval_every_env_steps
                     _run_dev_eval(env_steps=env_steps, grad_steps=grad_steps, t_start=t_wall_start)
+
+                # 5. Periodic atomic auto-resume checkpoint (survives server/power restarts with <=12m loss)
+                if args.auto_resume and env_steps >= next_resume_at:
+                    next_resume_at += resume_every
+                    _save_resume_ckpt(env_steps, grad_steps)
         finally:
             vec_env.close()
             episodes_fh.close()
@@ -739,7 +803,9 @@ def main() -> None:
             flush=True,
         )
 
-    total_wall_min = (time.perf_counter() - t_wall_start) / 60.0
+    total_wall_min = (prior_wall_sec + (time.perf_counter() - t_wall_start)) / 60.0
+    if resume_ckpt_path.exists():
+        resume_ckpt_path.unlink(missing_ok=True)
     report = {
         "exp_id": exp_id,
         "mode": mode,
