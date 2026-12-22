@@ -64,6 +64,7 @@ class CoreJEPARLAgent(nn.Module):
         kl_dyn_weight: float = 0.5,
         kl_rep_weight: float = 0.1,
         latent_pred_weight: float = 10.0,
+        spatial_pred_weight: float = 0.0,
         reward_weight: float = 1.0,
         cont_weight: float = 1.0,
         core_reg_weight: float = 0.25,
@@ -83,6 +84,7 @@ class CoreJEPARLAgent(nn.Module):
         self.kl_dyn_weight = float(kl_dyn_weight)
         self.kl_rep_weight = float(kl_rep_weight)
         self.latent_pred_weight = float(latent_pred_weight)
+        self.spatial_pred_weight = float(spatial_pred_weight)
         self.reward_weight = float(reward_weight)
         self.cont_weight = float(cont_weight)
         self.core_reg_weight = float(core_reg_weight)
@@ -159,6 +161,20 @@ class CoreJEPARLAgent(nn.Module):
             nn.SiLU(),
             nn.Linear(hidden_dim, self.latent_dim),
         )
+        # Optional 4x4 Spatial Latent Grid Predictor (ZERO pixel decoder: predicts 2x2-pooled ViT target tokens!)
+        # Gives from-scratch ViT strong 2D spatial grounding for crafting tables, mobs, ores, and bottom HUD.
+        self.spatial_pred: Optional[nn.Module] = None
+        if self.spatial_pred_weight > 0.0:
+            self.spatial_pred = nn.Sequential(
+                nn.Linear(self.feat_dim, hidden_dim),
+                nn.LayerNorm(hidden_dim),
+                nn.SiLU(),
+                nn.Linear(hidden_dim, 16 * 128),
+            )
+            self.spatial_targ_proj = nn.Linear(320, 128, bias=False)
+            for p in self.spatial_targ_proj.parameters():
+                p.requires_grad_(False)
+            nn.init.orthogonal_(self.spatial_targ_proj.weight)
 
         # Post-action Reward (Symlog Two-Hot 255-bin) & Continuation (1 - done) Heads
         # Consume `[h_after, s_t, act_emb(a_t)]` so they see crisp current state + action + updated memory
@@ -236,6 +252,7 @@ class CoreJEPARLAgent(nn.Module):
             + _m(self.prior_net)
             + _m(self.post_net)
             + _m(self.latent_pred)
+            + (_m(self.spatial_pred) if self.spatial_pred is not None else 0.0)
             + _m(self.reward_head)
             + _m(self.cont_head)
             + _m(self.epistemic_ensemble)
@@ -417,6 +434,18 @@ class CoreJEPARLAgent(nn.Module):
         l_lat_cos_bt = 1.0 - F.cosine_similarity(z_pred_bt, tz_f, dim=-1)  # [B, T]
         loss_latent = self.latent_pred_weight * (0.5 * l_lat_mse_bt.mean() + 0.5 * l_lat_cos_bt.mean())
 
+        # Optional 4x4 Spatial Latent Grid Prediction (predicts 2x2-pooled target ViT tokens — ZERO pixel decoder!)
+        loss_spatial = obs.new_zeros((), dtype=torch.float32)
+        if self.spatial_pred is not None and self.spatial_pred_weight > 0.0:
+            # targ_tok_flat: [B*T, 64, 320] -> [B*T, 320, 8, 8] -> avg_pool2d(2) -> [B*T, 16, 320] -> [B, T, 16, 128]
+            t_grid = targ_tok_flat.reshape(b * t_len, 8, 8, 320).permute(0, 3, 1, 2)
+            t_4x4 = F.avg_pool2d(t_grid, kernel_size=2, stride=2).flatten(2).transpose(1, 2)  # [B*T, 16, 320]
+            t_4x4_p = self.spatial_targ_proj(t_4x4).detach().to(torch.float32).reshape(b, t_len, 16, 128)
+            sp_pred = self.spatial_pred(feat_bt).to(torch.float32).reshape(b, t_len, 16, 128)
+            l_sp_mse = F.smooth_l1_loss(sp_pred, t_4x4_p, beta=0.1)
+            l_sp_cos = (1.0 - F.cosine_similarity(sp_pred, t_4x4_p, dim=-1)).mean()
+            loss_spatial = self.spatial_pred_weight * (0.5 * l_sp_mse + 0.5 * l_sp_cos)
+
         # 4. KL Balancing with Free Bits (`t >= 1` where not episode reset!)
         valid_kl = (~is_first[:, 1:]).to(torch.float32)  # [B, T-1]
         kl_dyn_raw = self._cat_kl(q_probs_bt[:, 1:].detach(), p_probs_bt[:, 1:])  # [B, T-1]
@@ -447,13 +476,14 @@ class CoreJEPARLAgent(nn.Module):
         loss_cont = self.cont_weight * cont_bce_bt.mean()
 
         # Per-timestep self-supervised surprise signal for Curious Replay (ZERO info_gt!)
+        # Sharpened weighting highlights novel achievements/combat/biome transitions cleanly.
         kl_pad_bt = torch.zeros((b, t_len), device=obs.device, dtype=torch.float32)
         kl_pad_bt[:, 1:] = kl_dyn_raw.detach() * valid_kl
         per_step_surprise_bt = (
-            self.latent_pred_weight * (0.5 * l_lat_mse_bt.detach() + 0.5 * l_lat_cos_bt.detach())
-            + 0.25 * kl_pad_bt
-            + rew_ce_bt.detach()
-            + cont_bce_bt.detach()
+            5.0 * (0.5 * l_lat_mse_bt.detach() + 0.5 * l_lat_cos_bt.detach())
+            + 0.5 * kl_pad_bt
+            + 3.0 * rew_ce_bt.detach()
+            + 2.0 * cont_bce_bt.detach()
         )
 
         # 6. 4-Head Epistemic Ensemble on valid transitions `h_after[:, :-1] -> targ_z[:, 1:]`
@@ -465,29 +495,22 @@ class CoreJEPARLAgent(nn.Module):
         loss_ens = 0.5 * (ens_err * valid_next.reshape(-1)).sum() / valid_next.sum().clamp(min=1.0)
 
         # 7. Core-JEPA Representation Protection (`TC-VICReg` + `CoreUnifiedTangentQuasimetricPotential`)
-        # Apply on two spread 6-frame windows (start + late) when `t_len >= 12` for faster from-scratch visual grounding!
         loss_core_reg = obs.new_zeros((), dtype=torch.float32)
         loss_core_aux = obs.new_zeros((), dtype=torch.float32)
         if train_encoder and t_len >= 6:
-            windows = [0, t_len - 6] if t_len >= 12 else [0]
-            reg_acc = obs.new_zeros((), dtype=torch.float32)
-            aux_acc = obs.new_zeros((), dtype=torch.float32)
-            for w0 in windows:
-                clip_valid = (~done[:, w0 : w0 + 5]).all(dim=1)  # [B]
-                reg_l, _ = self.core_reg(z_bt[:, w0 : w0 + 2], spatial_tokens=tokens_bt[:, w0])
-                aux_l, _ = self.core_potential(
-                    z_online_seq=z_bt[:, w0 : w0 + 2],
-                    tokens_online_seq=tokens_bt[:, w0 : w0 + 2],
-                    action_seq=action[:, w0 : w0 + 2],
-                    z_target_fut=targ_z_bt[:, w0 + 1 : w0 + 6],
-                    fut_actions=action[:, w0 : w0 + 5],
-                )
-                valid_frac = clip_valid.to(torch.float32).mean().clamp(min=0.1)
-                reg_acc = reg_acc + reg_l * valid_frac
-                aux_acc = aux_acc + aux_l * valid_frac
-            inv_n = 1.0 / float(len(windows))
-            loss_core_reg = self.core_reg_weight * reg_acc * inv_n
-            loss_core_aux = self.core_aux_weight * aux_acc * inv_n
+            w0 = 0
+            clip_valid = (~done[:, w0 : w0 + 5]).all(dim=1)  # [B]
+            reg_l, _ = self.core_reg(z_bt[:, w0 : w0 + 2], spatial_tokens=tokens_bt[:, w0])
+            aux_l, _ = self.core_potential(
+                z_online_seq=z_bt[:, w0 : w0 + 2],
+                tokens_online_seq=tokens_bt[:, w0 : w0 + 2],
+                action_seq=action[:, w0 : w0 + 2],
+                z_target_fut=targ_z_bt[:, w0 + 1 : w0 + 6],
+                fut_actions=action[:, w0 : w0 + 5],
+            )
+            valid_frac = clip_valid.to(torch.float32).mean().clamp(min=0.1)
+            loss_core_reg = self.core_reg_weight * reg_l * valid_frac
+            loss_core_aux = self.core_aux_weight * aux_l * valid_frac
 
         # 8. Optional Offline Behavioral Prior (used only in pure offline Stage 6.1)
         loss_bc = obs.new_zeros((), dtype=torch.float32)
@@ -495,11 +518,11 @@ class CoreJEPARLAgent(nn.Module):
             bc_logits = self.bc_prior(feat_bt.detach().reshape(-1, self.feat_dim))
             loss_bc = F.cross_entropy(bc_logits, action.reshape(-1))
 
-        total_wm_loss = loss_latent + loss_kl + loss_rew + loss_cont + loss_ens + loss_core_reg + loss_core_aux + loss_bc
+        total_wm_loss = loss_latent + loss_spatial + loss_kl + loss_rew + loss_cont + loss_ens + loss_core_reg + loss_core_aux + loss_bc
 
         metrics: dict[str, torch.Tensor] = {
             "wm_total": total_wm_loss.detach(),
-            "wm_lat": loss_latent.detach(),
+            "wm_lat": (loss_latent + loss_spatial).detach(),
             "wm_kl": kl_dyn_raw.mean().detach(),
             "wm_rew": loss_rew.detach(),
             "wm_cont": loss_cont.detach(),

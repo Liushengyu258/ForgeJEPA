@@ -1,5 +1,5 @@
 exp_id: "forge_jepa_rl_1m_scratch"
-notes: "ForgeJEPA-RL Official 1M-Step Pure From-Scratch SOTA Benchmark (16.564M params, ZERO pixel decoder, ZERO offline data, GPU Curious Replay, identical locked hyperparameters across 5 seeds)"
+notes: "ForgeJEPA-RL v2 Official 1M-Step Pure From-Scratch SOTA Benchmark (18.4M params <=20M, ZERO pixel decoder, ZERO offline data, 4x4 Spatial Latent JEPA + GPU Curious Replay + TR=32 + Dreamer-CDP two-timescale LR, locked across 5 seeds)"
 seed: 42
 pretrained_core_jepa: null
 
@@ -15,6 +15,7 @@ model:
   kl_dyn_weight: 0.5
   kl_rep_weight: 0.1
   latent_pred_weight: 20.0
+  spatial_pred_weight: 10.0
   reward_weight: 1.0
   cont_weight: 1.0
   core_reg_weight: 0.25
@@ -35,19 +36,20 @@ train:
   ac_updates_per_wm: 1
   train_seed_base: 25000
   train_encoder: true
-  encoder_lr: 0.00008
+  encoder_lr: 0.00006
   wm_lr: 0.00032
-  ac_lr: 0.00009
+  ac_lr: 0.000045
   weight_decay: 0.0001
-  batch_size: 24
-  seq_len: 20
-  imag_burn_in: 4
+  batch_size: 32
+  seq_len: 16
+  imag_burn_in: 3
   imag_batch_size: 384
   imag_horizon: 15
   gamma: 0.997
   lambda: 0.95
-  entropy_weight: 0.0005
-  intrinsic_weight: 0.006
+  entropy_weight: 0.0012
+  entropy_weight_end: 0.0004
+  intrinsic_weight: 0.010
   bc_kl_weight: 0.0
   curious_replay: true
   curious_c: 10000.0

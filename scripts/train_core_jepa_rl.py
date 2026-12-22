@@ -169,6 +169,8 @@ def build_optimizers(agent: CoreJEPARLAgent, tr_cfg: dict[str, Any]) -> tuple[to
         agent.epistemic_ensemble,
         agent.bc_prior,
     ]
+    if agent.spatial_pred is not None:
+        wm_modules.append(agent.spatial_pred)
     wm_params = [p for m in wm_modules for p in m.parameters() if p.requires_grad]
     ac_params = [p for m in (agent.actor, agent.critic) for p in m.parameters() if p.requires_grad]
 
@@ -316,6 +318,7 @@ def main() -> None:
     gamma = float(tr_cfg.get("gamma", 0.997))
     lam = float(tr_cfg.get("lambda", 0.95))
     entropy_weight = float(tr_cfg.get("entropy_weight", 3e-4))
+    entropy_weight_end = float(tr_cfg.get("entropy_weight_end", entropy_weight))
     intrinsic_weight = float(tr_cfg.get("intrinsic_weight", 0.0))
     bc_kl_weight = float(tr_cfg.get("bc_kl_weight", 0.0))
     train_encoder = bool(tr_cfg.get("train_encoder", True))
@@ -346,7 +349,8 @@ def main() -> None:
     best_dev_score = -1.0
     best_ckpt_path = ckpt_dir / f"{exp_id}_best.pt"
 
-    def _one_grad_step(do_ac: bool, intr_w_now: float) -> dict[str, torch.Tensor]:
+    def _one_grad_step(do_ac: bool, intr_w_now: float, ent_w_now: float | None = None) -> dict[str, torch.Tensor]:
+        ent_use = entropy_weight if ent_w_now is None else ent_w_now
         agent.train()
         batch = replay.sample_sequences(batch_size=batch_size, seq_len=seq_len, dtype=torch.bfloat16, recent_bias=recent_bias)
         wm_opt.zero_grad(set_to_none=True)
@@ -387,7 +391,7 @@ def main() -> None:
                         horizon=imag_horizon,
                         gamma=gamma,
                         lam=lam,
-                        entropy_weight=entropy_weight,
+                        entropy_weight=ent_use,
                         intrinsic_weight=intr_w_now,
                         bc_kl_weight=bc_kl_weight,
                     )
@@ -607,13 +611,14 @@ def main() -> None:
 
                 # 2. Gradient updates matching target replay ratio
                 progress = min(1.0, max(0.0, (env_steps - env_steps_offset) / max(1, total_env_steps - env_steps_offset)))
-                # Smoothly anneal positive intrinsic curiosity down to 20% by end of training
+                # Smoothly anneal positive intrinsic curiosity down to 20% and entropy from start -> end
                 intr_w_now = intrinsic_weight * (1.0 - 0.8 * progress) if intrinsic_weight > 0.0 else intrinsic_weight
+                ent_w_now = entropy_weight + (entropy_weight_end - entropy_weight) * progress
 
                 while grad_accum_env >= env_steps_per_grad:
                     grad_accum_env -= env_steps_per_grad
                     grad_steps += 1
-                    last_metrics = _one_grad_step(do_ac=True, intr_w_now=intr_w_now)
+                    last_metrics = _one_grad_step(do_ac=True, intr_w_now=intr_w_now, ent_w_now=ent_w_now)
 
                 # 3. Periodic logging (with live EXACT Official Cumulative Crafter Score!)
                 if env_steps >= next_log_at and last_metrics:
