@@ -1,0 +1,140 @@
+{
+  "prefix": "forge_jepa_rl_v2_1m_scratch",
+  "completed_seeds": [
+    42,
+    137,
+    2026,
+    777,
+    999
+  ],
+  "params_M": 18.403,
+  "official_cumulative_1m_score": {
+    "n": 5,
+    "mean": 13.4272,
+    "std_ddof0": 0.9717,
+    "std_ddof1": 1.0864,
+    "min": 11.735,
+    "max": 14.4667,
+    "values": [
+      14.4667,
+      13.9449,
+      12.9948,
+      11.735,
+      13.9948
+    ]
+  },
+  "official_cumulative_1m_reward": {
+    "n": 5,
+    "mean": 7.1317,
+    "std_ddof0": 0.2457,
+    "std_ddof1": 0.2746,
+    "min": 6.6617,
+    "max": 7.3271,
+    "values": [
+      7.1375,
+      7.3271,
+      7.2095,
+      6.6617,
+      7.3229
+    ]
+  },
+  "last_100ep_score": {
+    "n": 5,
+    "mean": 21.1499,
+    "std_ddof0": 1.9741,
+    "std_ddof1": 2.2071,
+    "min": 17.9445,
+    "max": 23.2338,
+    "values": [
+      21.681,
+      23.2338,
+      19.9598,
+      17.9445,
+      22.9304
+    ]
+  },
+  "held_out_test50_final_score": {
+    "n": 5,
+    "mean": 20.0656,
+    "std_ddof0": 1.785,
+    "std_ddof1": 1.9957,
+    "min": 17.9804,
+    "max": 22.5684,
+    "values": [
+      21.7915,
+      19.1407,
+      18.8471,
+      17.9804,
+      22.5684
+    ]
+  },
+  "held_out_test50_best_dev_score": {
+    "n": 5,
+    "mean": 19.0649,
+    "std_ddof0": 1.691,
+    "std_ddof1": 1.8906,
+    "min": 16.5326,
+    "max": 21.3592,
+    "values": [
+      21.3592,
+      20.4123,
+      18.8188,
+      18.2017,
+      16.5326
+    ]
+  },
+  "dev20_peak_score": {
+    "n": 5,
+    "mean": 19.8674,
+    "std_ddof0": 1.5207,
+    "std_ddof1": 1.7002,
+    "min": 16.9144,
+    "max": 21.1237,
+    "values": [
+      20.8818,
+      20.2401,
+      21.1237,
+      16.9144,
+      20.1768
+    ]
+  },
+  "wall_min_per_seed": {
+    "n": 5,
+    "mean": 239.288,
+    "std_ddof0": 2.3063,
+    "std_ddof1": 2.5785,
+    "min": 236.85,
+    "max": 243.65,
+    "values": [
+      243.65,
+      238.23,
+      238.6,
+      236.85,
+      239.11
+    ]
+  },
+  "official_cumulative_1m_unlock_rates_mean_pct": {
+    "collect_coal": 19.31,
+    "collect_diamond": 0.0,
+    "collect_drink": 64.97,
+    "collect_iron": 0.6,
+    "collect_sapling": 95.11,
+    "collect_stone": 45.46,
+    "collect_wood": 91.0,
+    "defeat_skeleton": 3.1,
+    "defeat_zombie": 26.29,
+    "eat_cow": 10.48,
+    "eat_plant": 0.05,
+    "make_iron_pickaxe": 0.0,
+    "make_iron_sword": 0.0,
+    "make_stone_pickaxe": 4.93,
+    "make_stone_sword": 1.94,
+    "make_wood_pickaxe": 60.66,
+    "make_wood_sword": 49.95,
+    "place_furnace": 26.6,
+    "place_plant": 93.17,
+    "place_stone": 41.87,
+    "place_table": 82.63,
+    "wake_up": 85.49
+  }
+}
