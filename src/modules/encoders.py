@@ -300,3 +300,89 @@ class HUDMultiScaleViTEncoder(nn.Module):
         z = self.pool_tokens(tokens)
         return z, tokens
 
+
+class DepthwiseConvNeXtBlock(nn.Module):
+    """Lightweight 5x5 depthwise ConvNeXt block for wide neighbor-tile context on 8x8 Crafter grid."""
+
+    def __init__(self, dim: int, expand_ratio: int = 2) -> None:
+        super().__init__()
+        self.dwconv = nn.Conv2d(dim, dim, kernel_size=5, padding=2, groups=dim)
+        self.norm = nn.LayerNorm(dim)
+        hidden = dim * expand_ratio
+        self.pw1 = nn.Linear(dim, hidden)
+        self.pw2 = nn.Linear(hidden, dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.dwconv(x).permute(0, 2, 3, 1)  # [B, H, W, C]
+        h = self.pw2(F.gelu(self.pw1(self.norm(h)))).permute(0, 3, 1, 2)
+        return x + h
+
+
+@ENCODERS.register("resnet_spatial")
+class ResNetSpatialEncoder(nn.Module):
+    """Fast translation-equivariant ResNet+ConvNeXt spatial encoder for 64x64 Crafter (8x8 = 64 tokens).
+
+    Designed for rapid 0->300k from-scratch convergence while keeping exact drop-in compatibility
+    with `ConvStemViTEncoder` (`encode_tokens -> [B, 64, 320]`, `pool_tokens -> [B, 384]`).
+    """
+
+    def __init__(
+        self,
+        embed_dim: int = 320,
+        summary_dim: int = 384,
+        channels: tuple[int, int, int] = (64, 128, 256),
+        pool_bottleneck: int = 16,
+        pool_norm: str = "layernorm",
+    ) -> None:
+        super().__init__()
+        c1, c2, c3 = channels
+        self.embed_dim = embed_dim
+        self.summary_dim = summary_dim
+        self.num_tokens = 64
+
+        self.backbone = nn.Sequential(
+            # 64x64 -> 32x32
+            nn.Conv2d(3, c1, kernel_size=3, stride=2, padding=1, bias=False),
+            ResConvBlock(c1, groups=8),
+            # 32x32 -> 16x16
+            nn.GroupNorm(8, c1),
+            nn.GELU(),
+            nn.Conv2d(c1, c2, kernel_size=3, stride=2, padding=1, bias=False),
+            ResConvBlock(c2, groups=8),
+            ResConvBlock(c2, groups=8),
+            # 16x16 -> 8x8
+            nn.GroupNorm(8, c2),
+            nn.GELU(),
+            nn.Conv2d(c2, c3, kernel_size=3, stride=2, padding=1, bias=False),
+            ResConvBlock(c3, groups=8),
+            ResConvBlock(c3, groups=8),
+            # Channel projection + 5x5 wide tile-context ConvNeXt block
+            nn.GroupNorm(8, c3),
+            nn.GELU(),
+            nn.Conv2d(c3, embed_dim, kernel_size=1, bias=True),
+            DepthwiseConvNeXtBlock(embed_dim, expand_ratio=2),
+        )
+        self.token_out_norm = nn.LayerNorm(embed_dim, elementwise_affine=False)
+        self.pooler = SpatialPreservingPooler(
+            num_tokens=self.num_tokens,
+            token_dim=embed_dim,
+            summary_dim=summary_dim,
+            bottleneck_dim=pool_bottleneck,
+            norm_type=pool_norm,
+        )
+
+    def encode_tokens(self, obs: torch.Tensor) -> torch.Tensor:
+        x = obs * 2.0 - 1.0
+        feat8 = self.backbone(x)  # [B, embed_dim, 8, 8]
+        tokens = feat8.flatten(2).transpose(1, 2)  # [B, 64, embed_dim]
+        return self.token_out_norm(tokens)
+
+    def pool_tokens(self, tokens: torch.Tensor) -> torch.Tensor:
+        return self.pooler(tokens)
+
+    def forward(self, obs: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        tokens = self.encode_tokens(obs)
+        z = self.pool_tokens(tokens)
+        return z, tokens
+
+

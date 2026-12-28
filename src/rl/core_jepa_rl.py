@@ -25,7 +25,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from src.modules.auxiliaries import CoreUnifiedTangentQuasimetricPotential
-from src.modules.encoders import ConvStemViTEncoder
+from src.modules.encoders import ConvStemViTEncoder, ResNetSpatialEncoder
 from src.modules.regularizers import StatelessTemporalResidualVICReg
 from src.rl.distributions import RetNorm, TwoHotSymlogHead, compute_lambda_returns, unimix_probs
 
@@ -70,6 +70,7 @@ class CoreJEPARLAgent(nn.Module):
         core_reg_weight: float = 0.25,
         core_aux_weight: float = 0.35,
         ensemble_heads: int = 4,
+        encoder_type: str = "conv_vit",
     ) -> None:
         super().__init__()
         self.num_actions = int(num_actions)
@@ -91,17 +92,29 @@ class CoreJEPARLAgent(nn.Module):
         self.core_aux_weight = float(core_aux_weight)
         self.ensemble_heads = int(ensemble_heads)
 
-        # 1. Exact Core-JEPA 4L ConvStem-ViT Visual Encoder + EMA Target Encoder (5.745M)
-        self.encoder = ConvStemViTEncoder(
-            embed_dim=320,
-            summary_dim=self.latent_dim,
-            depth=4,
-            num_heads=5,
-            mlp_ratio=3.0,
-            stem_channels=(64, 160),
-            pool_bottleneck=16,
-            pool_norm="layernorm",
-        )
+        # 1. Visual Encoder + EMA Target Encoder (`conv_vit` 5.75M or fast `resnet_spatial` ~4.0M)
+        self.encoder_type = str(encoder_type)
+        if self.encoder_type == "resnet_spatial":
+            self.encoder: nn.Module = ResNetSpatialEncoder(
+                embed_dim=320,
+                summary_dim=self.latent_dim,
+                channels=(64, 128, 256),
+                pool_bottleneck=16,
+                pool_norm="layernorm",
+            )
+        elif self.encoder_type == "conv_vit":
+            self.encoder = ConvStemViTEncoder(
+                embed_dim=320,
+                summary_dim=self.latent_dim,
+                depth=4,
+                num_heads=5,
+                mlp_ratio=3.0,
+                stem_channels=(64, 160),
+                pool_bottleneck=16,
+                pool_norm="layernorm",
+            )
+        else:
+            raise ValueError(f"Unknown encoder_type='{self.encoder_type}'")
         self.target_encoder = copy.deepcopy(self.encoder)
         for p in self.target_encoder.parameters():
             p.requires_grad_(False)
