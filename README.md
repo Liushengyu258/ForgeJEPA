@@ -15,17 +15,19 @@
 
 ---
 
-### 核心视觉亮点（全部由原始 5-Seed `episodes.jsonl` 与实机盲测实时生成）
+### 核心视觉亮点（全部由原始 5-Seed `episodes.jsonl` 与实机盲测实时生成的顶会标准矢量图）
 
-![5-Seed Official 1M Learning Curves](demos/fig1_sota_curves.png)
+![System Architecture & Mathematical Unification](demos/fig1_architecture.png)
 
-![Parameter-Efficiency Pareto Frontier & 22-Achievement Breakdown](demos/fig2_pareto_and_achievements.png)
+![5-Seed Official 1M Learning Curves](demos/fig2_sota_curves.png)
 
-| `ForgeJEPA-RL v3` (`17.08M`，纯从零无像素解码器) 实机盲测遥测 HUD | 15 步纯潜空间开环想象余弦对齐 & 预测奖励 $\hat{r}$ 逐帧对齐 |
+![Parameter-Efficiency Pareto Frontier & Stage-I LOO Ablation](demos/fig3_pareto_and_loo.png)
+
+![All 22 Crafter Achievements 5-Seed Breakdown](demos/fig4_achievements_22.png)
+
+| `ForgeJEPA-RL v3` (`17.08M`，纯从零无像素解码器) 实机盲测遥测 HUD | 实机里程碑、15 步纯潜空间开环想象（`0.986→0.904`）与奖励尖峰对齐 |
 | :---: | :---: |
-| ![ForgeJEPA-RL v3 Live HUD](demos/forge_jepa_v3_s999_demo.gif) | ![Latent Imagination Probe v3](demos/fig4_latent_imagination_v3.png) |
-
-![ForgeJEPA-RL v3 Live Gameplay Milestones](demos/fig3_v3_storyboard.png)
+| ![ForgeJEPA-RL v3 Live HUD](demos/forge_jepa_v3_s999_demo.gif) | ![Qualitative & Latent Imagination Probe v3](demos/fig5_imagination_and_qualitative.png) |
 
 ---
 
@@ -131,7 +133,7 @@ scripts/
   run_mechanistic_diagnostics.py   奇异谱 / 层间 CKA / 梯度余弦冲突 / Deletion Tuning 电路剪枝审计
   train_core_jepa_rl.py            ForgeJEPA-RL 在线/离线闭环训练 + 官方累计记录 + 50k 原子断点续跑
   run_forge_jepa_5seed_sota.py     5 种子锁死超参官方 1M 步自动化连跑与统计汇总脚本
-  render_paper_figures.py          论文级高清图表（Fig 1~4）与 v3 实机遥测 GIF 一键生成脚本
+  render_paper_figures_pub.py      论文级矢量 PDF/PNG 图表（Fig 1~5）一键复现脚本
 paper/                             完整可编译 LaTeX 顶会论文预印本（main.tex + references.bib + figures/）
 demos/                             高清实机遥测 GIF 录像与展示图集
 papers/                            77 篇文献索引、7 轴综述、创新路线图与深度公式手册
@@ -152,8 +154,8 @@ wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/pytho
 # 3. 复现 ForgeJEPA-RL v3 5-Seed 官方 1M 纯从零无重构 SOTA（17.08M，0 像素解码器，0 离线帧，自动 50k 断点续跑）
 wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/run_forge_jepa_5seed_sota.py --config configs/forge_jepa_sota/forge_jepa_rl_v3_1m_scratch.yaml --prefix forge_jepa_rl_v3_resnet_1m_scratch"
 
-# 4. 重新生成全部论文图表（paper/figures/*.png）与实机遥测录像（demos/*.gif）
-wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/render_paper_figures.py"
+# 4. 重新生成全部顶会标准论文矢量图（paper/figures/*.pdf & *.png）
+wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/render_paper_figures_pub.py"
 ```
 
 ---

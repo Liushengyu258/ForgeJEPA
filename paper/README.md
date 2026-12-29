@@ -1,19 +1,20 @@
 # ForgeJEPA LaTeX Paper Preprint (`paper/`)
 
-This directory contains the complete, self-contained LaTeX preprint draft for **ForgeJEPA**:
+Complete, self-contained LaTeX preprint manuscript written in standard ICLR / NeurIPS format:
 > *ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter*
 
-## Files
-- `main.tex` — Complete paper manuscript (Abstract, Intro, Additive-to-Subtractive Mathematical Forging, `ForgeJEPA-RL` v3 architecture, Tables 1–2, 5-Seed Ablation, Figures 1–4, Limitations).
-- `references.bib` — Clean BibTeX bibliography.
-- `figures/` — High-resolution figures regenerated directly from raw 5-seed `episodes.jsonl` logs and checkpoints via `scripts/render_paper_figures.py`:
-  - `fig1_sota_curves.png` — Exact 5-seed Official Cumulative 1M & Last-100ep curves (`v3` vs `v2` vs literature).
-  - `fig2_pareto_and_achievements.png` — Parameter-Efficiency Pareto Frontier (17M vs 200M) & 22-achievement cumulative unlock breakdown.
-  - `fig3_v3_storyboard.png` — Live Held-out Test milestone filmstrip (`Seed 999` 29.12% & `Seed 137` 28.33%).
-  - `fig4_latent_imagination_v3.png` — 15-step open-loop latent imagination cosine alignment & predicted reward spike sync.
+## Contents
+- `main.tex` — Complete paper manuscript (Abstract, Introduction, Related Work with 32 verified citations, Stage I Additive-to-Subtractive Mathematical Forging with Proposition 1, Stage II `ForgeJEPA-RL v3` with Algorithm 1, Experiments with Tables 1–4 & exact Welch's $t$-tests, Limitations, and Appendices A–C with full hyperparameters & 22-achievement table).
+- `references.bib` — 32 verified BibTeX references with exact authors, venues, and arXiv IDs.
+- `figures/` — 5 true-vector PDF figures (plus 300-DPI PNG copies) generated deterministically from raw 5-seed `episodes.jsonl` logs via `scripts/render_paper_figures_pub.py`:
+  - `fig1_architecture.{pdf,png}` — Two-stage ForgeJEPA architecture & single-chart unification diagram.
+  - `fig2_sota_curves.{pdf,png}` — 5-seed Official Cumulative 1M & Sliding Last-100ep + Final Test 50 curves.
+  - `fig3_pareto_and_loo.{pdf,png}` — Parameter-efficiency Pareto frontier (17M vs 200M) & Stage-I LOO falsification.
+  - `fig4_achievements_22.{pdf,png}` — All 22 Crafter achievements official 1M unlock rates (5-seed mean $\pm$ std).
+  - `fig5_imagination_and_qualitative.{pdf,png}` — Held-out Seed 90023 qualitative rollout + 15-step open-loop latent alignment & Critic $V(s)$/Reward $\hat{r}$ traces.
 
-## Compile Locally or on Overleaf
-- **Overleaf**: Zip or upload the entire `paper/` directory and compile `main.tex` with `pdfLaTeX`.
+## Compile on Overleaf or Local TeX Live
+- **Overleaf**: Upload the entire `paper/` folder and compile `main.tex` with `pdfLaTeX` (all 5 figures are crisp vector `.pdf` files).
 - **Local TeX Live**:
   ```bash
   cd paper
