@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter}}
+
+\author{
+  Shengyu Liu\thanks{Code, raw 5-seed official episode logs, and visual demos are publicly available at \url{https://github.com/Liushengyu258/ForgeJEPA}.} \\
+  Independent Research \\
+  \texttt{https://github.com/Liushengyu258/ForgeJEPA}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Reconstruction-free world models based on Joint-Embedding Predictive Architectures (JEPAs) promise to eliminate pixel-level decoder waste, yet face two persistent obstacles in open-world visual control benchmarks such as Crafter: (i) unchecked architectural accretion of auxiliary losses often yields bloated, slow models with conflicting gradients; and (ii) existing reconstruction-free reinforcement learning agents either collapse on complex survival tech trees or rely on massive $\sim$200M-parameter backbones (e.g., Dreamer-CDP XL at $16.2 \pm 2.1\%$). We introduce \textbf{ForgeJEPA}, a two-stage research framework and compact world-model family designed strictly under single-consumer-GPU constraints (one RTX 4060 Ti 16GB, $\le$20M total trainable parameters, zero pixel decoder, zero ground-truth state leakage). First, through a controlled \emph{additive-to-subtractive} protocol backed by 77 literature modules, 16 single-axis screens, five-axis mechanistic diagnostics (singular spectrum, inter-layer CKA, gradient cosine matrices, rollout drift, and circuit pruning), and 7 leave-one-out ablations, we mathematically unify inverse dynamics, directed quasimetric geometry, and multi-step geodesic regularization onto a single shared local manifold chart (\textbf{ForgeJEPA-Core}, 9.64M trainable / 9.09M inference parameters), outperforming 11.74M and 18.93M stacked baselines by up to $2.83\times$ over the frozen baseline on SHA256-locked offline evaluation. Second, we couple this unified latent geometry with decoupled recurrent-stochastic dynamics, $4\times4$ spatial latent patch prediction, unbiased post-action Symlog Two-Hot heads, 15-step burn-in-safe latent imagination, GPU-native Curious Replay, and a translation-equivariant \texttt{ResNetSpatialEncoder} (\textbf{ForgeJEPA-RL v3}, \textbf{17.08M} total parameters---$1/12\times$ the size of 200M XL models). Evaluated strictly from scratch (zero offline frames, zero pixel reconstruction, 5 locked seeds) under the exact official Crafter 1M cumulative episode protocol, \textbf{ForgeJEPA-RL v3} achieves \textbf{18.27 $\pm$ 1.70\%} (single-seed peak \textbf{20.36\%}, 20/22 achievement types) and \textbf{26.55 $\pm$ 1.45\%} on unselected final-checkpoint Held-out Test 50 episodes (last-100 training episodes \textbf{27.12 $\pm$ 1.73\%}), surpassing pixel-reconstructing DreamerV3 XL ($14.5 \pm 1.6\%$) by $+3.77\%$ and prior reconstruction-free SOTA Dreamer-CDP XL ($16.2 \pm 2.1\%$) by $+2.07\%$ while using under 8 GiB VRAM.
+\end{abstract}
+
+\section{Introduction}
+Model-based reinforcement learning (MBRL) world models have demonstrated remarkable sample efficiency in visually rich, sparse-reward environments such as Crafter \citep{hafner2021crafter}. Dominant frameworks including DreamerV3 \citep{hafner2025dreamerv3}, IRIS \citep{micheli2023iris}, and STORM \citep{zhang2023storm} ground their latent representations via pixel-space autoencoding. However, pixel reconstruction forces representational capacity onto visually dense yet behaviorally irrelevant background textures and scales poorly with image resolution.
+
+Joint-Embedding Predictive Architectures (JEPAs) \citep{lecun2022path,assran2025vjepa2} instead predict future representations purely in latent space. Despite conceptual elegance, prior reconstruction-free MBRL agents struggled severely on Crafter: DreamerPro \citep{deng2022dreamerpro} scores $4.7\%$ and MuDreamer \citep{burchi2024mudreamer} scores $7.3\%$. Only recently did Dreamer-CDP \citep{hauri2026dreamercdp} close the gap ($16.2 \pm 2.1\%$) by combining continuous deterministic latent prediction with DreamerV3's discrete stochastic RSSM---at the cost of a $\sim$200M-parameter DreamerV3 XL backbone (including a $>$50M-parameter predictor MLP). Meanwhile, in self-supervised JEPA design, stacking orthogonal regularization and auxiliary modules frequently introduces hidden negative synergy, gradient interference, and throughput degradation.
+
+In this work, we ask two coupled scientific questions under a strict single-consumer-GPU budget (RTX 4060 Ti 16GB, $\le$20M total trainable parameters, zero pixel decoder, zero access to simulator ground-truth internals):
+\begin{enumerate}
+  \item \textbf{Can we systematically discover orthogonal JEPA mechanisms and then mathematically unify them into a smaller, faster core that outperforms the complex stacked model?}
+  \item \textbf{Can a compact ($\sim$17M) reconstruction-free JEPA world model surpass 200M-parameter DreamerV3 XL and Dreamer-CDP XL under the exact official 1M-step pure-from-scratch Crafter benchmark?}
+\end{enumerate}
+
+We answer both affirmatively through \textbf{ForgeJEPA}, contributing:
+\begin{itemize}
+  \item \textbf{Falsifiable Additive-to-Subtractive Mathematical Forging (\texttt{ForgeJEPA-Core}, 9.09M inference):} Starting from a SHA256-locked read-only three-tier referee and 77 surveyed papers, we screen 16 single-axis modules, promote 6 orthogonal winners, run five-axis mechanistic diagnostics and 7 leave-one-out ablations, and unify the 4 load-bearing pillars into a single shared local manifold chart potential (\texttt{CoreUnifiedTangentQuasimetricPotential}). On 3 seeds $\times$ Held-out Test 50, this 9.64M (9.09M inference) model beats both 11.74M and 18.93M stacked baselines ($4.36\%$ vs $4.12\%$ / $3.16\%$, $2.83\times$ over baseline) while cutting gradient conflict by $6.8\times$ and accelerating training by $+22.3\%$.
+  \item \textbf{Compact Reconstruction-Free SOTA (\texttt{ForgeJEPA-RL v3}, 17.08M total):} Integrating \texttt{ForgeJEPA-Core}'s unified latent geometry with decoupled $512$-d GRU + $32\times32$ categorical stochastic dynamics, pooled + $4\times4$ spatial latent patch prediction, unbiased post-action Symlog Two-Hot heads, burn-in-safe 15-step latent imagination, GPU-native Curious Replay \citep{kauvar2023curiousreplay}, and a lightweight translation-equivariant \texttt{ResNetSpatialEncoder}, our pure from-scratch 17.08M agent achieves \textbf{18.27 $\pm$ 1.70\%} official Crafter 1M cumulative score across 5 locked seeds (peak \textbf{20.36\%}), establishing a new reconstruction-free benchmark at $1/12\times$ the parameter count of Dreamer-CDP XL ($16.2\%$).
+  \item \textbf{Controlled 5-Seed Encoder & Protocol Transparency:} We release complete 5-seed ablation comparisons between ViT (\texttt{v2}, 18.40M: $13.43 \pm 1.09\%$) and ResNet (\texttt{v3}, 17.08M: $18.27 \pm 1.70\%$, $+4.84\%$) along with all $\sim$48,000 raw training episode logs (\texttt{episodes.jsonl}) for independent third-party score verification.
+\end{itemize}
+
+\section{Additive-to-Subtractive Mathematical Unification (\texttt{ForgeJEPA-Core})}
+
+\subsection{Anti-Cheating Evaluation Protocol and Offline Benchmark}
+To prevent representation collapse masquerading as low MSE, we lock a three-tier evaluation suite (\texttt{eval/}) and data splits via a SHA256 manifest verified automatically prior to every run. An offline dataset of 350,357 frames (1,454 Crafter episodes covering 17/17 actions and 22/22 achievements) is kept strictly separated into train, in-distribution validation, and OOD validation splits; simulator \texttt{info\_gt} fields (inventory, vitals, achievements) are strictly confined to \texttt{eval/} linear probes and never exposed to any model during training. Every model is judged jointly by: (L1) Effective Rank, HUD Vitals/Inventory $R^2$, 5/15-step open-loop imagination probes, and same-episode future retrieval \texttt{Recall@1}; (L2) lightweight offline IQL/MPPI policy adaptation; and (L3) live Crafter rollouts on Dev (20 seeds) and Held-out Test (50 seeds, \texttt{90000..90049}).
+
+\subsection{Controlled Additive Screening and Mechanistic Falsification}
+Across 16 five-minute single-axis screens ($\pm 10\%$ parameter parity around a 10.57M frozen baseline), we eliminated unstable or interfering modules (EMA-free SIGReg, stateful BatchNorm pooling, single-frame token-overwriting SSM/DeltaNet memories, and direct sparse-reward backprop into the predictor) and promoted 6 orthogonal winners to 25-minute full runs (6/6 improved over baseline). Combining all 6 winners (\texttt{exp020}, 11.74M) produced strong super-additive gains (Test 50 jumping from $1.54\%$ to $4.12 \pm 0.48\%$), whereas scaling the stacked model to 18.93M (\texttt{exp021}) degraded 25-minute wall-clock performance to $3.16\%$ due to throughput loss ($3.19$ vs $4.22$ step/s).
+
+Before simplifying, we executed five-axis mechanistic diagnostics and 7 controlled leave-one-out (LOO) ablations:
+\begin{enumerate}
+  \item \textbf{Two negative-synergy components falsified:} Removing the handcrafted bottom-HUD multi-scale ViT bypass (\texttt{loo1}) \emph{increased} Crafter Dev20 by $+2.11\%$ ($5.46\% \to 7.57\%$) and improved HUD Inventory $R^2$ by $+0.045$; removing the second-pass Drift-JEPA predictor call (\texttt{loo3}) boosted throughput by $+5.5\%$ while improving \texttt{Recall@1} by $+1.47$pp.
+  \item \textbf{Structural redundancy quantified:} Inter-layer linear CKA revealed $\mathrm{CKA}(\text{enc\_blk}_1, \text{enc\_blk}_2) = 0.9869$, directly motivating folding the 5-layer encoder to 4 layers ($-1.28$M params). Wanda-initialized Deletion Tuning pruned $14.57\%$ of predictor MLP up-projection weights while \emph{improving} 15-step OOD rollout $\Delta R^2$ by $+0.0143$, justifying reducing the predictor MLP ratio from $3.0\times$ to $2.5\times$.
+  \item \textbf{Four orthogonal load-bearing pillars isolated:} LOO removal of zero-delta Inverse Dynamics (\texttt{AVL-IDM}, $-3.01\%$), Interval Quasimetric Embeddings (\texttt{IQE}, $-1.59\%$), Stateless Temporal-Residual VICReg (\texttt{TC-VICReg}, $-1.58\%$), or hierarchical midpoint prediction (\texttt{Mid-HJEPA}, $-1.46\%$) each caused severe drops, while gradient cosine analysis confirmed near-orthogonality ($\cos \in [-0.063, +0.019]$) on the shared encoder.
+\end{enumerate}
+
+\subsection{Unified Single-Chart Tangent-Quasimetric-Geodesic Potential}
+Instead of maintaining 6 separate auxiliary MLPs (1.188M parameters), we unify causal action grounding, irreversible tech-tree geometry, and multi-step curvature onto a single shared local manifold chart $\psi_\omega: \mathbb{R}^{384} \to \mathbb{R}^{16 \times 16}$ (only 0.555M training-only parameters, \textbf{0 inference parameters}):
+\begin{equation}
+  \mathcal{L}_{\text{Core}} = \mathcal{L}_{\text{JEPA}} + \mathcal{L}_{\text{TC-VICReg}} + \lambda_{\text{act}} \mathcal{L}_{\text{act}}(\psi_t, \Delta\psi_1) + \lambda_{\text{cone}} \mathcal{L}_{\text{cone}}(\psi_t, \psi_{t+k}) + \lambda_{\text{geo}} \mathcal{L}_{\text{geo}}(\psi_t, \psi_{t+4}),
+\end{equation}
+where:
+\begin{itemize}
+  \item \textbf{Exact zero-delta tangent causal operator:} With $\Delta\psi_1 = \psi_\omega(z_{t+1}) - \psi_\omega(z_t)$, we define $r(\psi_t, \Delta\psi_1) = \phi(U\psi_t + V\Delta\psi_1) - \phi(U\psi_t)$, algebraically guaranteeing $\Delta\psi_1 = \mathbf{0} \implies r \equiv \mathbf{0}$ to eliminate static-frame action leakage.
+  \item \textbf{Shared-chart directed quasimetric cone:} Following IQE \citep{wang2023iqe}, we compute directed irreversible distance directly on the same chart coordinates $u = \psi_\omega(z)$ via $d_+(u \to v) = \|\mathrm{ReLU}(v - u)\|_{1,\alpha}$, satisfying reflexivity, triangle inequality, and asymmetry for Crafter's irreversible crafting progression.
+  \item \textbf{Chord-curvature geodesic rectification:} Midpoint chord coordinates $\bar{u}_{0,4} = \frac{1}{2}(\psi_t + \psi_{t+4}^{\text{EMA}})$ conditioned on macro-action chunks rectify 2-step and 4-step rollout curvature.
+\end{itemize}
+Post-fusion diagnostics confirm that encoder gradient conflict between prediction and regularization drops $6.8\times$ (from $-0.270/-0.309$ to $-0.045/-0.030$) and covariance condition number $\kappa_{90}$ drops $37\%$ ($216.6 \to 136.0$).
+
+\section{\texttt{ForgeJEPA-RL}: Compact Reconstruction-Free Imagination RL}
+
+While \texttt{ForgeJEPA-Core} produces high-rank spatial representations ($343.9/384$), offline single-frame policies plateau around $\sim$4.5\% on Crafter due to lack of episodic memory (tracking crafting tables, furnaces, and caves) and online exploration. We therefore build \texttt{ForgeJEPA-RL} strictly preserving zero pixel reconstruction and $\le$20M total trainable parameters:
+
+\paragraph{1. Decoupled Episodic Memory \& Dual-Scale Continuous JEPA Alignment.}
+A LayerNorm-GRU ($h_t \in \mathbb{R}^{512}$) with $-1.0$ update bias and $32\times32$ straight-through categorical stochastic latent ($s_t \in \{0,1\}^{1024}$, $1\%$ unimix, KL balancing $0.5/0.1$, Free Bits $1.0$ nat) evolves independently without overwriting single-frame visual embeddings $z_t$. Replacing DreamerV3's pixel decoder, we align $[h_t, s_t]$ against EMA target encoder representations at two spatial scales simultaneously:
+\begin{equation}
+  \mathcal{L}_{\text{lat}} = \beta_{\text{pool}}\,\ell_{\text{hyb}}\!\big(\hat{z}_t, z_t^{\text{EMA}}\big) + \beta_{\text{sp}}\,\ell_{\text{hyb}}\!\big(\hat{T}^{(4\times4)}_t, \mathrm{Proj}(\mathrm{AvgPool}_{2\times2}(T^{\text{EMA}}_t))\big),
+\end{equation}
+where $\ell_{\text{hyb}}(a,b) = \frac{1}{2}\mathrm{SmoothL1}(a,b) + \frac{1}{2}(1 - \cos(a,b))$ and $\mathrm{Proj}$ is a frozen orthogonal projection ($320 \to 128$). Predicting the $4\times4$ pooled spatial token grid provides crisp 2D grounding for crafting stations, enemies, ores, and HUD icons without reconstructing a single pixel. Throughout online RL, \texttt{TC-VICReg} and \texttt{CoreUnifiedTangentQuasimetricPotential} continuously protect the encoder from latent collapse.
+
+\paragraph{2. Unbiased Post-Action Heads \& Burn-In-Safe 15-Step Imagination.}
+A subtle failure mode in sparse-reward two-hot categorical regression is up-weighting non-zero rewards, which biases $\mathbb{E}[\hat{r}]$ upward and inflates return normalization scales ($S > 10$). We keep both the 255-bin Symlog Two-Hot reward head and continuation head strictly unweighted (\texttt{weight=None}) and condition them on post-action unreset features $[h_{\text{after},t}, s_t, e(a_t)]$, preventing episode-reset frame contamination on death steps. For policy optimization, we discard the first $b_{\text{in}} = 3$ cold-start clip steps and unroll $H=15$ parallel imagined trajectories with DreamerV3 $\lambda$-returns ($\gamma=0.997, \lambda=0.95$), EMA slow critic ($\tau=0.98$), \texttt{RetNorm} 5th--95th percentile scaling, annealed entropy ($1.2\times10^{-3} \to 3.5\times10^{-4}$), and a 4-head latent epistemic disagreement bonus.
+
+\paragraph{3. GPU-Native Curious Replay \& Translation-Equivariant \texttt{ResNetSpatialEncoder}.}
+Uniform sampling in Crafter spends $>95\%$ of gradient updates on early wood-chopping frames. We implement GPU-native Curious Replay \citep{kauvar2023curiousreplay} directly inside our 6 GiB VRAM multi-lane ring buffer, assigning priority $p_i = c\beta^{v_i} + (\max(\mathcal{L}_i, 0) + \epsilon)^\alpha$ ($c=10^4, \beta=0.7, \alpha=0.7, \epsilon=0.01$) driven purely by self-supervised world-model surprise $\mathcal{L}_i = 5\mathcal{L}_{\text{lat},i} + 0.5\mathrm{KL}_i + 3\mathcal{L}_{\text{rew},i} + 2\mathcal{L}_{\text{cont},i}$ (zero \texttt{info\_gt}). Finally, to resolve the 0--300k-step cold-start slowdown of pure-from-scratch ViTs on $64\times64$ tile grids, \texttt{ForgeJEPA-RL v3} replaces the 5.75M ViT with a 4.42M \texttt{ResNetSpatialEncoder} (3 residual GroupNorm-Conv stages + a $5\times5$ depthwise ConvNeXt context block + \texttt{SpatialPreservingPooler}), reducing total parameters to \textbf{17.08M} while enabling Train Ratio $\mathrm{TR}=51.2$ ($B=32, T=16$, 10 env steps/grad) in 7.53 GiB VRAM.
+
+\section{Experiments}
+
+\subsection{Offline Representation Forging: \texttt{ForgeJEPA-Core} vs.\ Stacked Models}
+Table~\ref{tab:offline} reports 3-seed results under the SHA256-locked 25-minute offline protocol. \texttt{ForgeJEPA-Core} achieves the highest Held-out Test 50 score ($4.36\%$, $2.83\times$ baseline), highest 15-step imagination probe ($0.5978$), and highest Effective Rank ($343.9$) with $17.9\%$ fewer trainable parameters than \texttt{exp020} and $49.1\%$ fewer than \texttt{exp021} ($9.09$M at inference---smaller than the original baseline).
+
+\begin{table}[t]
+\centering
+\caption{Offline 25-minute pretraining showdown on SHA256-locked referee (Held-out Test 50, 3 seeds $42/137/2026$).}
+\label{tab:offline}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Model & Train / Infer Params & Step/s & EffRank & HUD Inv $R^2$ & Imag $k{=}15$ & \textbf{Test 50 (\%)} \\
+\midrule
+Frozen Baseline (\texttt{exp000}) & 10.57M / 10.57M & 5.77 & 372.5 & 0.5744 & 0.5551 & 1.54 \\
+Stacked Wide (\texttt{exp021}) & 18.93M / 17.75M & 3.19 & 313.3 & 0.7517 & 0.5737 & 3.16 \\
+6-Module Stack (\texttt{exp020}, 3s) & 11.74M / 10.55M & 4.22 & 337.0 & 0.7603 & 0.5956 & 4.12 $\pm$ 0.48 \\
+\textbf{\texttt{ForgeJEPA-Core} (3s)} & \textbf{9.64M / 9.09M} & \textbf{5.16} & \textbf{343.9} & \textbf{0.7615} & \textbf{0.5978} & \textbf{4.36 $\pm$ 0.67} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Strict Official Crafter 1M Pure From-Scratch Benchmark}
+Following Hafner \citep{hafner2021crafter}, we evaluate \textbf{ForgeJEPA-RL} purely from scratch (0 offline frames, 0 pretraining, 0 pixel decoder, strictly 1,000,000 online env steps) across 5 locked seeds (\texttt{42, 137, 2026, 777, 999}) with identical hyperparameters. Every training episode from step 0 to 1,000,000 (including initial random warmup episodes) is recorded to \texttt{episodes.jsonl} to compute the exact official geometric mean score $S = \exp(\frac{1}{22}\sum_{i=1}^{22}\ln(1+s_i)) - 1$. We additionally report the last-100 training episodes score (\texttt{Last-100ep}) and unselected exact-1M-checkpoint evaluation on 50 unseen Held-out Test seeds (\texttt{Test50 Final}, 250 test episodes across 5 seeds).
+
+\begin{table}[t]
+\centering
+\caption{Main Crafter 1M pure-from-scratch benchmark (exact official cumulative protocol over all training episodes 0--1M; $n{=}5$ locked seeds for ForgeJEPA-RL, sample std \texttt{ddof=1}).}
+\label{tab:main_1m}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & Params & Pixel Dec. & TR & \textbf{Official Cum 1M (\%)} & Last-100ep & Test50 (Final) \\
+\midrule
+PPO \citep{hafner2021crafter} & -- & No & -- & 4.6 $\pm$ 0.3 & -- & -- \\
+DreamerPro \citep{deng2022dreamerpro} & $\sim$20M & No & -- & 4.7 $\pm$ 0.5 & -- & -- \\
+MuDreamer \citep{burchi2024mudreamer} & $\sim$200M & No & -- & 7.3 $\pm$ 2.6 & -- & -- \\
+DreamerV2 \citep{hafner2020dreamerv2} & $\sim$20M & Yes & -- & 10.0 $\pm$ 1.2 & -- & -- \\
+IRIS \citep{micheli2023iris} & $\sim$30M & Yes & -- & 10.2 $\pm$ 1.8 & -- & -- \\
+STORM \citep{zhang2023storm} & $\sim$25M & Yes & -- & 12.6 $\pm$ 0.4 & -- & -- \\
+\midrule
+\texttt{ForgeJEPA-RL v2} (ViT, 5s) & 18.40M & \textbf{No} & 32 & 13.43 $\pm$ 1.09 & 21.15 $\pm$ 2.21 & 20.07 $\pm$ 2.00 \\
+DreamerV3 XL \citep{hafner2025dreamerv3} & $\sim$200M & Yes & 512 & 14.5 $\pm$ 1.6 & -- & -- \\
+Dreamer-CDP XL \citep{hauri2026dreamercdp} & $\sim$200M & \textbf{No} & 32 & 16.2 $\pm$ 2.1 & -- & -- \\
+\textbf{\texttt{ForgeJEPA-RL v3} (ResNet, 5s)} & \textbf{17.08M} & \textbf{No} & \textbf{51.2} & \textbf{18.27 $\pm$ 1.70} & \textbf{27.12 $\pm$ 1.73} & \textbf{26.55 $\pm$ 1.45} \\
+Curious Replay + DreamerV3 XL \citep{kauvar2023curiousreplay} & $\sim$200M & Yes & 512 & 19.4 $\pm$ 1.6 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sota_curves.png}
+  \caption{\textbf{5-Seed Official Crafter 1M Learning Curves} computed directly from all 10 raw \texttt{episodes.jsonl} logs ($\sim$48,000 episodes; shaded bands show $\pm 1$ std). \texttt{ForgeJEPA-RL v3} (17.08M, zero pixel decoder) surpasses both DreamerV3 XL (14.5\%) and Dreamer-CDP XL (16.2\%) while converging to $27.12\%$ (peak $29.90\%$) over the last 100 episodes.}
+  \label{fig:curves}
+\end{figure}
+
+As summarized in Table~\ref{tab:main_1m} and Figure~\ref{fig:curves}, \textbf{ForgeJEPA-RL v3} achieves \textbf{18.27 $\pm$ 1.70\%} official cumulative 1M score across seeds $\{42, 137, 2026, 777, 999\}$ (individual scores: $15.63\%, 18.40\%, 18.28\%, 18.67\%, 20.36\%$; mean episodic return $8.61 \pm 0.35$; 19--20/22 achievement types unlocked), beating 200M pixel-reconstructing DreamerV3 XL by $+3.77\%$ and prior reconstruction-free SOTA Dreamer-CDP XL by $+2.07\%$ with \textbf{$1/12\times$ the parameters} and $7.53$ GiB peak VRAM ($\sim$4.7h per seed on one RTX 4060 Ti). Its converged 1M policy achieves \textbf{26.55 $\pm$ 1.45\%} on unselected Held-out Test 50 episodes (peak $28.33\%$ on Seed 137 final and $29.12\%$ on Seed 999 best, with up to $70\%$ stone pickaxe, $54\%$ stone sword, $86\%$ furnace, and $20\%$ iron ore collection).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_pareto_and_achievements.png}
+  \caption{\textbf{(a) Parameter-Efficiency Pareto Frontier} showing \texttt{ForgeJEPA-RL v3} dominating the compact $\le$20M single-GPU regime at $1/12\times$ the size of 200M XL models. \textbf{(b) Official 1M Cumulative Unlock Rates} across all 22 Crafter achievements comparing 5-seed ViT (\texttt{v2}) vs.\ ResNet (\texttt{v3}).}
+  \label{fig:pareto}
+\end{figure}
+
+\subsection{5-Seed Architectural Ablation and Qualitative Verification}
+Comparing \texttt{ForgeJEPA-RL v2} (18.40M ViT, $\mathrm{TR}=32$: $13.43 \pm 1.09\%$) against \texttt{v3} (17.08M ResNet, $\mathrm{TR}=51.2$: $18.27 \pm 1.70\%$) isolates a critical insight for visual JEPAs in RL: while ViTs excel when pretrained offline, pure-from-scratch ViTs suffer a 0--350k-step spatial cold start (only $4.00\%$ cumulative at 200k vs.\ $7.19\%$ for ResNet) that heavily penalizes cumulative 1M metrics. Replacing global patch attention with translation-equivariant residual convolutions plus $5\times5$ depthwise ConvNeXt context raises official cumulative score by \textbf{$+4.84\%$}, final Test 50 by \textbf{$+6.48\%$}, stone pickaxe cumulative rate by $2.4\times$ ($4.93\% \to 11.67\%$), and stone sword rate by $7.4\times$ ($1.94\% \to 14.42\%$) (Figure~\ref{fig:pareto}b). Moreover, in separate Stage-6 ablations at fixed 16.56M ViT capacity and uniform replay, 25 minutes of offline \texttt{ForgeJEPA-Core} self-supervised pretraining lifted 1M Test 50 performance from $14.52\%$ (scratch) to $21.03\%$--$21.76\%$ ($+6.5\%$--$+7.2\%$).
+
+Figures~\ref{fig:story} and~\ref{fig:imag} verify qualitative behavior on unseen Held-out Test seeds: without a pixel decoder, 15-step open-loop latent imagination maintains high cosine alignment against target EMA features across all 15 steps, and predicted single-step rewards $\hat{r}(h_{\text{after}}, s_t, a_t)$ spike cleanly on exact achievement-unlock frames.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_v3_storyboard.png}
+  \caption{Live Held-out Test seed gameplay milestones of \texttt{ForgeJEPA-RL v3} (17.08M, zero pixel decoder, pure from-scratch), demonstrating wood/stone tool crafting, furnace placement, monster combat, and cave iron mining.}
+  \label{fig:story}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_latent_imagination_v3.png}
+  \caption{15-step open-loop latent imagination cosine alignment against target EMA features (left) and full-episode Symlog Critic $V(s)$, predicted reward $\hat{r}$, and ground-truth achievement unlock alignment (right) on \texttt{ForgeJEPA-RL v3}.}
+  \label{fig:imag}
+\end{figure}
+
+\section{Limitations and Conclusion}
+While \texttt{ForgeJEPA-RL v3} advances the reconstruction-free Crafter 1M frontier to $18.27 \pm 1.70\%$ at 17.08M parameters, it still trails 200M pixel-reconstructing Curious Replay + DreamerV3 XL ($19.4 \pm 1.6\%$, $\mathrm{TR}=512$) by $1.13\%$ and does not yet consistently synthesize iron tools or collect diamonds within 1M steps (unlike 10M-step scaling such as EMERALD \citep{emerald2025}). Extending \texttt{ForgeJEPA}'s quasimetric chart directly into hierarchical subgoal conditioning for iron/diamond exploration and validating across DMC/Atari-100k are promising next steps. Overall, \textbf{ForgeJEPA} demonstrates that principled additive-to-subtractive mathematical unification paired with spatial latent JEPA prediction and Curious Replay enables single-GPU $\sim$17M reconstruction-free world models to rival and outperform 200M-parameter pixel-reconstructing systems.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

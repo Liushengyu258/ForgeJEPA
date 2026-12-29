@@ -1,18 +1,31 @@
-# ForgeJEPA — Additive-to-Subtractive Mathematical Unification for Reconstruction-Free JEPA World Models
+# ForgeJEPA — Additive-to-Subtractive Mathematical Unification & Compact Reconstruction-Free World Models on Crafter
 
-> **锻造精简无像素重构世界模型（`ForgeJEPA-Core 9.09M` + `ForgeJEPA-RL 16.56M`）**：在单张消费级 **NVIDIA GeForce RTX 4060 Ti 16GB** 上，严格遵守 **5M–20M 参数预算 + SHA256 只读三层裁判 + 零 `info_gt` 泄露 + 零像素解码器** 约束，先从 77 篇前沿文献**可控做加法**拉升 Crafter 全维度世界模型表现，再通过五维机制审计（CKA / 梯度正交 / 奇异谱 / `Deletion Tuning`）与留一消融**可证伪做减法**，最终锻造出单共享局部坐标图数学统一核心 **`ForgeJEPA-Core`（`9.642M` 可训练 / `9.088M` 推理参数）** 与无像素重构在线强化学习智能体 **`ForgeJEPA-RL`（`16.564M` 参数）**。
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Params](https://img.shields.io/badge/Params-17.08M_(1%2F12_XL)-blue.svg)](#23-阶段七八严格官方-1m-累计口径-5-seed-纯从零对照总表0-离线帧0-像素解码器5-种子锁死超参)
+[![Crafter 1M SOTA](https://img.shields.io/badge/Crafter_1M_Official-18.27%25_±_1.70%25_(Recon--Free_SOTA)-brightgreen.svg)](#23-阶段七八严格官方-1m-累计口径-5-seed-纯从零对照总表0-离线帧0-像素解码器5-种子锁死超参)
+[![Single GPU](https://img.shields.io/badge/Hardware-1×_RTX_4060_Ti_(7.53_GiB)-orange.svg)](#四一键复现命令windows-powershell---wsl2)
 
-![ForgeJEPA-RL Held-out Test Live Gameplay Milestones](demos/gameplay_storyboard.png)
+> **单张消费级 RTX 4060 Ti 16GB（峰值显存仅 `7.53 GiB`）、`17.08M` 参数（仅为 200M DreamerV3 XL / Dreamer-CDP XL 的 `1/12`）、零像素解码器、零离线帧、零 `info_gt` 泄露、5 种子完全锁死超参**——
+> - **严格官方 Crafter 1M 累计口径（~22,749 训练局全计入 `[0..1M]`）**：**`18.27% ± 1.70%`**（单种子峰值 **`20.36%`**，解锁 `20/22` 成就）— 正面击败 200M 像素重构 `DreamerV3 XL (14.5% ± 1.6%)` **`+3.77%`**、击败 200M 无重构前任全局 SOTA `Dreamer-CDP XL (16.2% ± 2.1%)` **`+2.07%`**，在 1-sigma 误差棒内逼平 200M 像素重构总榜王者 `Curious Replay + DreamerV3 XL (19.4% ± 1.6%)`！
+> - **无挑权重 1M 最终版 `Held-out Test 50`（250 局盲测）**：**`26.55% ± 1.45%`**（峰值 **`28.33%`**，Best-Dev **`29.12%`**），**末期 `Last-100ep` = `27.12% ± 1.73%`**（峰值 **`29.90%`**）！
+> - **离线表征先加后减数学大统一（`ForgeJEPA-Core`，推理仅 `9.09M`）**：经 77 篇文献可控加法、五维机理审计与留一消融，将 6 模块堆料版数学收敛为单共享局部坐标图势能，在 SHA256 只读盲测上以更小参数、更快步速反超 `11.74M` 与 `18.93M` 拼装模型（基线 `2.83×`）。
 
-> 完整工程方案见 [crafter_jepa.md](crafter_jepa.md)，科研防作弊铁律见 [AGENTS.md](AGENTS.md)，深度公式与避坑手册见 [papers/DEEP_FORMULAS_AND_MODULES.md](papers/DEEP_FORMULAS_AND_MODULES.md)，完整自动实验账本见 [logs/LAB_NOTEBOOK.md](logs/LAB_NOTEBOOK.md)。
+📄 **论文预印本（LaTeX 源码 + 全部高清论文图）**：[paper/main.tex](paper/main.tex) | [paper/README.md](paper/README.md)  
+📘 **工程方案与防作弊铁律**：[crafter_jepa.md](crafter_jepa.md) | [AGENTS.md](AGENTS.md) | [papers/DEEP_FORMULAS_AND_MODULES.md](papers/DEEP_FORMULAS_AND_MODULES.md) | [logs/LAB_NOTEBOOK.md](logs/LAB_NOTEBOOK.md)
 
-### 实机盲测录像与潜空间想象诊断（零像素解码器）
+---
 
-| 实机盲测遥测 HUD（Held-out Seed 90013：`15/22` 成就，石剑+石镐+熔炉+下洞采铁） | 15 步纯潜空间开环想象余弦对齐 & 预测奖励 $\hat{r}$ 逐帧对齐 |
+### 核心视觉亮点（全部由原始 5-Seed `episodes.jsonl` 与实机盲测实时生成）
+
+![5-Seed Official 1M Learning Curves](demos/fig1_sota_curves.png)
+
+![Parameter-Efficiency Pareto Frontier & 22-Achievement Breakdown](demos/fig2_pareto_and_achievements.png)
+
+| `ForgeJEPA-RL v3` (`17.08M`，纯从零无像素解码器) 实机盲测遥测 HUD | 15 步纯潜空间开环想象余弦对齐 & 预测奖励 $\hat{r}$ 逐帧对齐 |
 | :---: | :---: |
-| ![Live Gameplay HUD](demos/core_jepa_rl_s42_demo.gif) | ![Latent Imagination Probe](demos/latent_imagination_probe.png) |
+| ![ForgeJEPA-RL v3 Live HUD](demos/forge_jepa_v3_s999_demo.gif) | ![Latent Imagination Probe v3](demos/fig4_latent_imagination_v3.png) |
 
-![Stage-6 Learning Curves & 22-Achievement Breakdown](demos/stage6_dashboard.png)
+![ForgeJEPA-RL v3 Live Gameplay Milestones](demos/fig3_v3_storyboard.png)
 
 ---
 
@@ -58,7 +71,7 @@
 | `s62b_online_1m_warmstart_s42`（Seed 42，两阶段均衡） | Core-JEPA-RL 热启 / **无** | `1,000k` | **`24.4051%`** | **`21.7627%`** | **`18 / 11.10`** |
 | **`Core-JEPA-RL 1M`（3 Seeds `42/137/2026` 均值）** | **Core-JEPA-RL 热启 / 无** | **`1,000k`** | **`20.44% ± 3.14%`** | **`19.31% ± 2.96%` 🏆（均衡双种子 `21.40%`）** | **`16~18 / 10.83`** |
 
-### 2.3 阶段七：严格官方 1M 累计口径 5-Seed 纯从零对照总表（**0 离线帧、0 像素解码器、5 种子锁死超参**）
+### 2.3 阶段七 & 八：严格官方 1M 累计口径 5-Seed 纯从零对照总表（**0 离线帧、0 像素解码器、5 种子锁死超参**）
 
 全部原始逐局日志存档于 [logs/forge_jepa_sota/](logs/forge_jepa_sota/)（`*_episodes.jsonl` 可由第三方直接按 Hafner 2021 官方公式独立复算），汇总见 [forge_jepa_rl_v2_1m_scratch_5seed_summary.json](logs/forge_jepa_sota/forge_jepa_rl_v2_1m_scratch_5seed_summary.json) 与 [forge_jepa_sota_experiments.csv](logs/forge_jepa_sota_experiments.csv)：
 
@@ -103,22 +116,26 @@ configs/
   wave1/ wave2/ stacking/          两轮单轴模块与复杂拼装配置
   ablation/                        Leave-One-Out 留一消融配置（loo1~loo6）
   fusion/exp030_core_jepa_9m.yaml  9.642M（推理 9.088M）精简统一核心模型 Core-JEPA
-  stage6_rl/                       阶段六 Core-JEPA-RL（离线 / 250k / 1M 从零 / 1M 3-Seed）配置
+  stage6_rl/                       阶段六 Core-JEPA-RL（离线 / 250k / 1M 热启）配置
+  forge_jepa_sota/                 阶段七 & 八 5-Seed 官方 1M 纯从零 SOTA 锁死配置（v2 ViT / v3 ResNet）
   queues/                          自动化批量实验队列定义
 eval/                              只读三层裁判系统（L1 表征/想象探针、L2 价值/策略适配、L3 真机滚动）+ sha256_manifest.json
 src/
   data/                            GPU 显存常驻无跨局污染数据加载器 + 多技能 Crafter 采集器
-  modules/                         6 槽位解耦模块注册表（encoders / predictors / regularizers / memory / stochastic / auxiliaries）
+  modules/                         6 槽位解耦模块注册表（含 ConvStemViT & ResNetSpatialEncoder）
   models/jepa_world_model.py       统一世界模型契约实现
-  rl/                              阶段六 Core-JEPA-RL（解耦记忆、32×32 随机动力学、无偏 TwoHotSymlog、15 步想象 AC）
+  rl/                              ForgeJEPA-RL 引擎（解耦记忆、4×4 空间潜预测、GPU Curious Replay、15 步想象 AC）
 scripts/
   lock_eval.py                     裁判系统 SHA256 完整性校验
   run_experiment_queue.py          自动化实验队列与 LAB_NOTEBOOK 生成器
   run_mechanistic_diagnostics.py   奇异谱 / 层间 CKA / 梯度余弦冲突 / Deletion Tuning 电路剪枝审计
-  eval_checkpoint_test50.py        已存权重 Held-out Test 50 盲测复核脚本
-  train_core_jepa_rl.py            阶段六在线/离线闭环强化学习训练与盲测入口
-papers/                            77 篇本地 PDF 文献库、7 轴笔记、创新路线图与深度公式手册
-logs/                              实验 CSV、裁判 JSON 报告、阶段六 RL 日志（logs/stage6_rl/）与 LAB_NOTEBOOK.md
+  train_core_jepa_rl.py            ForgeJEPA-RL 在线/离线闭环训练 + 官方累计记录 + 50k 原子断点续跑
+  run_forge_jepa_5seed_sota.py     5 种子锁死超参官方 1M 步自动化连跑与统计汇总脚本
+  render_paper_figures.py          论文级高清图表（Fig 1~4）与 v3 实机遥测 GIF 一键生成脚本
+paper/                             完整可编译 LaTeX 顶会论文预印本（main.tex + references.bib + figures/）
+demos/                             高清实机遥测 GIF 录像与展示图集
+papers/                            77 篇文献索引、7 轴综述、创新路线图与深度公式手册
+logs/                              全量实验 CSV、裁判 JSON、5-Seed 官方原始 episodes.jsonl 与 LAB_NOTEBOOK.md
 ```
 
 ---
@@ -129,12 +146,27 @@ logs/                              实验 CSV、裁判 JSON 报告、阶段六 R
 # 1. 校验只读裁判与数据集 SHA256 锁（8 个核心锁定文件）
 wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/lock_eval.py --verify-only"
 
-# 2. 训练并评测阶段五精简核心模型 Core-JEPA（9.642M 可训练 / 9.088M 推理，25 分钟 + Dev20 + Test50）
+# 2. 复现阶段五精简核心模型 ForgeJEPA-Core（9.64M 训练 / 9.09M 推理，25 分钟 + Dev20 + Test50）
 wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python train.py --config configs/fusion/exp030_core_jepa_9m.yaml --exp-id repro_core_jepa_9m --max-minutes 25 --run-test-seeds"
 
-# 3. 运行五维机制诊断与 Deletion Tuning 电路审计
-wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/run_mechanistic_diagnostics.py --checkpoint checkpoints/exp030_core_jepa_9m_s42.pt"
+# 3. 复现 ForgeJEPA-RL v3 5-Seed 官方 1M 纯从零无重构 SOTA（17.08M，0 像素解码器，0 离线帧，自动 50k 断点续跑）
+wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/run_forge_jepa_5seed_sota.py --config configs/forge_jepa_sota/forge_jepa_rl_v3_1m_scratch.yaml --prefix forge_jepa_rl_v3_resnet_1m_scratch"
 
-# 4. 复现阶段六 Core-JEPA-RL（16.564M，零像素解码器，1M 步在线闭环 + Held-out Test 50）
-wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/train_core_jepa_rl.py --config configs/stage6_rl/s63_core_jepa_rl_1m_s2026.yaml"
+# 4. 重新生成全部论文图表（paper/figures/*.png）与实机遥测录像（demos/*.gif）
+wsl -d Ubuntu -- bash -c "cd /mnt/d/Code/JEPA && /home/lsy/.venvs/jepa/bin/python scripts/render_paper_figures.py"
+```
+
+---
+
+## 五、引用（Citation）
+
+如果你觉得 `ForgeJEPA` 的方法、源码或 5-Seed 原始评测数据对你的研究有帮助，欢迎引用（详见 [CITATION.bib](CITATION.bib)）：
+
+```bibtex
+@article{liu2026forgejepa,
+  title   = {ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter},
+  author  = {Liu, Shengyu},
+  year    = {2026},
+  url     = {https://github.com/Liushengyu258/ForgeJEPA}
+}
 ```
