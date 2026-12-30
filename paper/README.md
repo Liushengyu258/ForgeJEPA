@@ -1,7 +1,7 @@
 # ForgeJEPA LaTeX Preprint (`paper/`)
 
 Complete, self-contained 19-page LaTeX preprint manuscript and compiled camera-ready PDF:
-> *ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter*
+> *ForgeJEPA: Compact Reconstruction-Free World Models via Shared Latent Geometry*
 
 ## Contents
 - `main.pdf` — Compiled 19-page PDF preprint (visually verified across all pages, zero table overflow, zero undefined citations).

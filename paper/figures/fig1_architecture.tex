@@ -84,9 +84,9 @@
 };
 
 \node[box=emerald, fill=emeraldfill, minimum height=1.20cm, below=0.65cm of enc] (reg) {%
-  \textbf{Stage-I Core-JEPA Reg.}\\[2pt]
-  \texttt{TC-VICReg} + Chart $\psi_\omega$ (0.55M)\\
-  \textit{(Train-only anti-collapse)}
+  \textbf{Stage-I Latent Geometry}\\[2pt]
+  \texttt{TC-VICReg} + Shared $\psi_\omega$ (0.55M)\\
+  \textit{(Train-only regularization)}
 };
 
 % Column 3: Decoupled Spatial RSSM (generous 0.80cm right of enc)
@@ -100,7 +100,7 @@
 
 % Column 4: Three Parallel Heads (generous 0.95cm right of rssm)
 \node[box=amberedge, fill=amberfill, minimum width=5.20cm, minimum height=1.35cm, right=0.95cm of rssm] (heads) {%
-  \textbf{Unbiased Post-Action Heads}\\[2pt]
+  \textbf{Unweighted Post-Action Heads}\\[2pt]
   $[h_{\text{after},t},\, s_t,\, e(a_t)]$ (no reset leak)\\
   Symlog Two-Hot $\hat{r}_t$, Cont.\ $\hat{c}_t$, 4-Head Ens.
 };
@@ -162,7 +162,7 @@
   coordinate (a_left) at (\x1, \y2 + 2.35cm);
 
 \node[box=slateedge, fill=slatefill, minimum width=3.90cm, minimum height=2.35cm, anchor=west] (a1) at (a_left) {%
-  \textbf{1.\ Additive Discovery}\\[4pt]
+  \textbf{1.\ Additive Screening}\\[4pt]
   77 surveyed papers\\
   16 single-axis screens\\
   6 promoted candidates\\
@@ -170,18 +170,18 @@
 };
 
 \node[box=amberedge, fill=amberfill, minimum width=4.45cm, minimum height=2.35cm, right=0.58cm of a1] (a2) {%
-  \textbf{2.\ Mechanistic Audit \& LOO}\\[4pt]
-  Falsify HUD-ViT ($+2.11\%$ Dev20)\\
+  \textbf{2.\ Diagnostic Pruning \& LOO}\\[4pt]
+  Drop HUD-ViT ($+2.11$\,pp Dev20)\\
   Drop 2nd-pass Drift ($+5.5\%$ speed)\\
   CKA ($0.987$): 5L $\to$ 4L encoder\\
   Deletion Tuning: MLP $3.0{\times}{\to}2.5{\times}$
 };
 
 \node[box=emerald, fill=emeraldfill, minimum width=4.65cm, minimum height=2.35cm, right=0.58cm of a2] (a3) {%
-  \textbf{3.\ Single-Chart Unification}\\[4pt]
+  \textbf{3.\ Shared Latent Geometry}\\[4pt]
   Shared $\psi_\omega{:}\,\mathbb{R}^{384}\!\to\!\mathbb{R}^{16\times 16}$ (0.55M)\\
-  Zero-Delta IDM + Asymmetric IQE\\
-  + Midpoint Geodesic Rectification\\
+  Zero-Delta IDM + Directed $d_+$\\
+  + Midpoint Shortcut Supervision\\
   + Stateless \texttt{TC-VICReg}
 };
 
@@ -199,7 +199,7 @@
 
 \path let \p1=(obs.west), \p2=(a1.north) in
   node[anchor=south west, font=\fontsize{8.8}{10.2}\selectfont\bfseries, text=ink] (hdra)
-  at (\x1, \y2 + 0.25cm) {(a) Stage I: Additive-to-Subtractive Mathematical Forging (\texttt{ForgeJEPA-Core}, 9.09M inference)};
+  at (\x1, \y2 + 0.25cm) {(a) Stage I: Additive-to-Subtractive Pruning and Shared Latent Geometry (\texttt{ForgeJEPA-Core}, 9.09M inference)};
 
 % ==============================================================================
 % BACKGROUND CONTAINERS (AUTO-FIT WITH PERFECT UNIFORM PADDING)

@@ -1,4 +1,4 @@
-# ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter
+# ForgeJEPA: Compact Reconstruction-Free World Models via Shared Latent Geometry
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF_(19_pages)-b31b1b.svg)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -14,15 +14,15 @@ Official implementation, compiled LaTeX preprint ([paper/main.pdf](paper/main.pd
 
 Developed strictly under single-consumer-GPU constraints (**one NVIDIA RTX 4060 Ti 16GB**, **$\le 20$M total trainable parameters**, **zero pixel decoder**, **zero simulator `info_gt` leakage**):
 
-- **Stage I — Falsifiable Additive-to-Subtractive Forging (`ForgeJEPA-Core`, 9.64M train / 9.09M inference):**
-  - Screened 16 single-axis modules across 6 functional axes from 77 surveyed papers under a SHA256-locked read-only three-tier referee.
-  - Five-axis mechanistic auditing (singular spectrum, inter-layer CKA, gradient cosine matrices, rollout drift, Wanda-initialized Deletion Tuning) and 7 leave-one-out (LOO) ablations exposed **strong negative synergy in a handcrafted HUD pixel-bypass encoder (`HUD-MultiScale-ViT`)** whose removal raised 15-step imagined inventory $R^2$ by `+0.110` (`0.3676 → 0.4776`) and Crafter Dev20 by `+2.11%` (`5.46% → 7.57%`).
-  - Unifying zero-delta inverse dynamics, asymmetric IQE quasimetrics, and midpoint geodesic rectification onto a single shared local manifold chart $\psi_\omega: \mathbb{R}^{384} \to \mathbb{R}^{16\times 16}$ (0.55M train-only, **0 inference params**) yields **`ForgeJEPA-Core`**, matching or slightly exceeding the larger 11.74M 6-module stack on 3-seed Held-out Test 50 (`4.36 ± 0.67%` vs. `4.12 ± 0.48%`, `2.83×` over baseline) while cutting encoder gradient conflict by **`6.8×`** and speeding up training by **`+22.3%`**.
+- **Stage I — Additive-to-Subtractive Pruning & Shared Latent Geometry (`ForgeJEPA-Core`, 9.64M train / 9.09M inference):**
+  - Screened 16 single-axis modules across 6 functional axes from 77 surveyed papers under a SHA256-verified read-only three-tier referee.
+  - Five-axis representation diagnostics (singular spectrum, inter-layer CKA, gradient cosine matrices, rollout drift, Wanda-initialized Deletion Tuning) and six leave-one-out (LOO) removal ablations against the full-stack reference exposed **strong negative synergy in a handcrafted HUD pixel-bypass encoder (`HUD-MultiScale-ViT`)** whose removal raised 15-step imagined inventory $R^2$ by `+0.110` (`0.3676 → 0.4776`) and Crafter Dev20 by `+2.11 pp` (`5.46% → 7.57%`).
+  - Coupling zero-delta inverse dynamics, an IQE-inspired directed quasipseudometric, and midpoint shortcut supervision onto a single shared latent projection $\psi_\omega: \mathbb{R}^{384} \to \mathbb{R}^{16\times 16}$ (0.55M train-only, **0 inference params**) yields **`ForgeJEPA-Core`**, matching or slightly exceeding the larger 11.74M 6-module stack on 3-seed Held-out Test 50 (`4.36 ± 0.67%` vs. `4.12 ± 0.48%`, `2.83×` over baseline) while cutting encoder gradient conflict by **`6.8×`** and speeding up training by **`+22.3%`**.
 - **Stage II — Compact Reconstruction-Free Online World Model (`ForgeJEPA-RL v3`, 17.08M total, 7.53 GiB VRAM):**
   - Evaluated strictly **from scratch** (0 offline data, 0 pixel decoder, 5 locked seeds `42/137/2026/777/999`) under the exact official Crafter 1M cumulative episode protocol (`~22,749` training episodes across 5 seeds):
     - **Official Crafter 1M Cumulative Score:** **`18.27% ± 1.70%`** (single-seed peak **`20.36%`**, 20/22 achievements).
     - **Unselected Exact-1M Final Checkpoint Held-out Test 50 (250 blind episodes):** **`26.55% ± 1.45%`** (peak `28.33%`; sliding `Last-100ep = 27.12% ± 1.73%`).
-    - Statistically outperforms pixel-reconstructing **STORM** (`12.6%`, Welch's $p=0.0013$) and 200M **DreamerV3 XL** (`14.5%`, $p=0.0036$), achieves a `+2.07%` higher mean than 200M reconstruction-free **Dreamer-CDP XL** (`16.2 ± 2.1%`, marginally significant at $p=0.090$) at **`1/12×`** parameter scale, and trails 200M pixel-reconstructing **Curious Replay + DreamerV3 XL** (`19.4 ± 1.6%`, `TR=512`) by `1.13%` (within overlapping $1\sigma$ intervals).
+    - Statistically outperforms pixel-reconstructing **STORM** (`12.6%`, `+5.67 pp`, Welch's $p=0.0013$) and 200M **DreamerV3 XL** (`14.5%`, `+3.77 pp`, $p=0.0036$), achieves competitive, numerically higher mean performance than 200M reconstruction-free **Dreamer-CDP XL** (`16.2 ± 2.1%`, `+2.07 pp`, marginally significant at $p=0.090$) at **`1/12×`** parameter scale, and trails 200M pixel-reconstructing **Curious Replay + DreamerV3 XL** (`19.4 ± 1.6%`, `TR=512`) by `1.13 pp` (within overlapping $1\sigma$ intervals).
 
 ---
 
@@ -71,7 +71,7 @@ All raw per-episode logs (`*_episodes.jsonl`, ~48,000 episodes across both 5-see
 | Seed 999 (4,662) | **`20.36%`** | **`8.90`** | **`20 / 22`** | **`29.90%`** | `27.06%` | **`29.12%`** | `280.8m` |
 | **Mean ± Std (`ddof=1`)** | **`18.27 ± 1.70%`** | **`8.61 ± 0.35`** | **`19–20`** | **`27.12 ± 1.73%`** | **`26.55 ± 1.45%`** | **`25.34 ± 2.20%`** | **`282.9 ± 4.9m`** |
 
-> **Scope & Limitations Transparency:** Comparing `v2` (`ViT, TR=32`) vs. `v3` (`ResNet, TR=51.2`) measures the *joint* system upgrade enabled by switching to a faster translation-equivariant encoder under a fixed single-GPU budget (`+4.84%`, $p=0.0011$). Full online Stage-II component ablations and cross-benchmark evaluation (Atari-100k, DMC) are documented as open limitations in Section 6 of [paper/main.pdf](paper/main.pdf).
+> **Scope & Limitations Transparency:** Comparing `v2` (`ViT, TR=32`) vs. `v3` (`ResNet, TR=51.2`) measures the *joint* system upgrade enabled by switching to a faster translation-equivariant encoder under a fixed single-GPU budget (`+4.84 pp`, $p=0.0011$). Controlled online ablations (`ResNet@TR=32` and `v3 w/o Core-JEPA`) and cross-benchmark evaluation are documented in Section 6 of [paper/main.pdf](paper/main.pdf).
 
 ---
 
@@ -153,7 +153,7 @@ If you find ForgeJEPA, its mechanistic falsification analysis, or the 5-seed raw
 
 ```bibtex
 @article{liu2026forgejepa,
-  title   = {ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter},
+  title   = {ForgeJEPA: Compact Reconstruction-Free World Models via Shared Latent Geometry},
   author  = {Liu, Shengyu},
   year    = {2026},
   url     = {https://github.com/Liushengyu258/ForgeJEPA}

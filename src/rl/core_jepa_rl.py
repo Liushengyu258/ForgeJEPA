@@ -510,20 +510,22 @@ class CoreJEPARLAgent(nn.Module):
         # 7. Core-JEPA Representation Protection (`TC-VICReg` + `CoreUnifiedTangentQuasimetricPotential`)
         loss_core_reg = obs.new_zeros((), dtype=torch.float32)
         loss_core_aux = obs.new_zeros((), dtype=torch.float32)
-        if train_encoder and t_len >= 6:
+        if train_encoder and t_len >= 6 and (self.core_reg_weight > 0.0 or self.core_aux_weight > 0.0):
             w0 = 0
             clip_valid = (~done[:, w0 : w0 + 5]).all(dim=1)  # [B]
-            reg_l, _ = self.core_reg(z_bt[:, w0 : w0 + 2], spatial_tokens=tokens_bt[:, w0])
-            aux_l, _ = self.core_potential(
-                z_online_seq=z_bt[:, w0 : w0 + 2],
-                tokens_online_seq=tokens_bt[:, w0 : w0 + 2],
-                action_seq=action[:, w0 : w0 + 2],
-                z_target_fut=targ_z_bt[:, w0 + 1 : w0 + 6],
-                fut_actions=action[:, w0 : w0 + 5],
-            )
             valid_frac = clip_valid.to(torch.float32).mean().clamp(min=0.1)
-            loss_core_reg = self.core_reg_weight * reg_l * valid_frac
-            loss_core_aux = self.core_aux_weight * aux_l * valid_frac
+            if self.core_reg_weight > 0.0:
+                reg_l, _ = self.core_reg(z_bt[:, w0 : w0 + 2], spatial_tokens=tokens_bt[:, w0])
+                loss_core_reg = self.core_reg_weight * reg_l * valid_frac
+            if self.core_aux_weight > 0.0:
+                aux_l, _ = self.core_potential(
+                    z_online_seq=z_bt[:, w0 : w0 + 2],
+                    tokens_online_seq=tokens_bt[:, w0 : w0 + 2],
+                    action_seq=action[:, w0 : w0 + 2],
+                    z_target_fut=targ_z_bt[:, w0 + 1 : w0 + 6],
+                    fut_actions=action[:, w0 : w0 + 5],
+                )
+                loss_core_aux = self.core_aux_weight * aux_l * valid_frac
 
         # 8. Optional Offline Behavioral Prior (used only in pure offline Stage 6.1)
         loss_bc = obs.new_zeros((), dtype=torch.float32)
