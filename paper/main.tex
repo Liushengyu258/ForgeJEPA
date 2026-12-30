@@ -14,7 +14,11 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage[section]{placeins}
 \usepackage{hyperref}
+
+\emergencystretch=2.5em
+\setlength{\tabcolsep}{4.5pt}
 
 \hypersetup{
   colorlinks=true,
@@ -26,7 +30,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{remark}{Remark}
 
-\title{\textbf{ForgeJEPA: Additive-to-Subtractive Mathematical Unification and\\Compact Reconstruction-Free World Models on Crafter}}
+\title{\textbf{ForgeJEPA: Additive-to-Subtractive\\Mathematical Unification and Compact\\Reconstruction-Free World Models on Crafter}}
 
 \author{
   Shengyu Liu \\
@@ -80,7 +84,7 @@ Recent JEPA analyses show that pure forward prediction suffers from causal dynam
 \end{figure}
 
 % ==============================================================================
-\section{Stage I: Additive-to-Subtractive Mathematical Forging (\texttt{ForgeJEPA-Core})}
+\section{Stage I: Additive-to-Subtractive Forging (\texttt{ForgeJEPA-Core})}
 \label{sec:stage1}
 % ==============================================================================
 
@@ -102,6 +106,7 @@ Rather than pruning heuristically, we ran five-axis mechanistic diagnostics \cit
 \caption{\textbf{Stage~I Leave-One-Out (LOO) Ablation Audit} (controlled 8-minute wall-clock runs around the 6-module stack \texttt{loo0}). Removing \texttt{HUD-MultiScale-ViT} reveals strong negative synergy ($+2.11\%$ Dev20), while four pillars prove strictly load-bearing.}
 \label{tab:loo}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Experiment & Step/s & EffRank & HUD Inv $R^2$ & Imag $k{=}15$ & \texttt{Recall@1} & Dev20 ($\Delta$) \\
@@ -115,11 +120,12 @@ Experiment & Step/s & EffRank & HUD Inv $R^2$ & Imag $k{=}15$ & \texttt{Recall@1
 \texttt{loo5}: $-$ \texttt{Quasimetric-IQE} & 4.23 & 326.8 & 0.6455 & 0.5345 & 36.13\% & 3.87\% ($-$1.59) \\
 \texttt{loo4}: $-$ \texttt{AVL-IDM} Zero-Delta & 4.23 & 329.7 & 0.7080 & 0.4834 & 27.25\% & \textbf{2.45\% ($-$3.01)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-\subsection{Single-Chart Mathematical Unification (\texttt{CoreUnifiedTangentQuasimetricPotential})}
-In the stacked model, causal IDM, asymmetric IQE, and hierarchical midpoint supervision required 6 disjoint MLPs ($1.188$M parameters). We observe that all three losses constrain differential and directed geometric structure on the same latent state manifold. We therefore project summary embeddings $z_t \in \mathbb{R}^{384}$ through a \emph{single} shared local manifold chart $\psi_\omega: \mathbb{R}^{384} \to \mathbb{R}^{G \times D_c}$ ($G{=}16, D_c{=}16$, total training-only cost $0.555$M parameters; \textbf{0 parameters at inference}) and define three coupled geometric potentials:
+\subsection{Single-Chart Mathematical Unification}
+In the stacked model, causal IDM, asymmetric IQE, and hierarchical midpoint supervision required 6 disjoint MLPs ($1.188$M parameters). We observe that all three losses constrain differential and directed geometric structure on the same latent state manifold. We therefore project summary embeddings $z_t \in \mathbb{R}^{384}$ through a \emph{single} shared local manifold chart $\psi_\omega: \mathbb{R}^{384} \to \mathbb{R}^{G \times D_c}$ (\texttt{CoreUnifiedTangentQuasimetricPotential}; $G{=}16, D_c{=}16$, total training-only cost $0.555$M parameters; \textbf{0 parameters at inference}) and define three coupled geometric potentials:
 \begin{equation}
   \mathcal{L}_{\text{Core}} = \mathcal{L}_{\text{JEPA}}(s_{t+1:t+H}) + \mathcal{L}_{\text{TC-VICReg}}(z_{t:t+1}, T_t) + \lambda_{\text{act}}\mathcal{L}_{\text{act}} + \lambda_{\text{cone}}\mathcal{L}_{\text{cone}} + \lambda_{\text{geo}}\mathcal{L}_{\text{geo}}.
   \label{eq:core_total}
@@ -178,7 +184,7 @@ Furthermore, to prevent episode-reset frame contamination on death steps, both t
 
 For Actor-Critic optimization, we discard the first $b_{\text{in}}{=}3$ cold-start clip steps (eliminating $h_0{=}\mathbf{0}$ GRU initialization bias) and unroll $H{=}15$ parallel imagined trajectories ($B_{\text{img}}{=}384$) purely in latent space. Following DreamerV3 \citep{hafner2025dreamerv3}, we compute $\lambda$-returns ($\gamma{=}0.997, \lambda{=}0.95$) using an EMA slow critic ($\tau_c{=}0.98$), normalize advantages via 5th--95th percentile \texttt{RetNorm}, anneal policy entropy ($\eta: 1.2\times 10^{-3} \to 3.5\times 10^{-4}$), and add a normalized 4-head latent epistemic disagreement bonus \citep{sekar2020plan2explore} annealed to $20\%$ over training.
 
-\subsection{GPU-Native Curious Replay and Translation-Equivariant \texttt{ResNetSpatialEncoder}}
+\subsection{GPU-Native Curious Replay and Translation-Equivariant ResNet Encoder}
 Under uniform sampling, $>95\%$ of Crafter replay frames belong to early wood-chopping loops, starving rare stone/iron/furnace transitions. We implement GPU-native Curious Replay \citep{kauvar2023curiousreplay} directly inside our 6.01~GiB VRAM multi-lane ring buffer ($16 \times 32{,}768 = 524{,}288$ \texttt{uint8} frames), sampling clips with priority:
 \begin{equation}
   p_i = c \cdot \beta^{v_i} + \big(\max(\mathcal{L}_i, 0) + \epsilon\big)^\alpha, \qquad
@@ -222,6 +228,7 @@ Table~\ref{tab:offline} evaluates \texttt{ForgeJEPA-Core} against the frozen bas
 \caption{\textbf{Stage~I Offline Showdown} (25.0-min pretraining, SHA256-locked referee, Held-out Test~50 across 3 training seeds $42/137/2026$). \texttt{ForgeJEPA-Core} outperforms both larger stacked baselines at smaller inference size and higher throughput.}
 \label{tab:offline}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Model & Train / Infer & Step/s & VRAM & EffRank & HUD Inv $R^2$ & Imag $k{=}15$ & \textbf{Test 50 (\%)} \\
@@ -231,7 +238,8 @@ Wide Stack (\texttt{exp021}) & 18.93M / 17.75M & 3.19 & 9.47 GiB & 313.3 & 0.751
 6-Module Stack (\texttt{exp020}, 3s) & 11.74M / 10.55M & 4.22 & 8.37 GiB & 337.0 & 0.7603 & 0.5956 & 4.12 $\pm$ 0.48 \\
 \textbf{\texttt{ForgeJEPA-Core} (3s)} & \textbf{9.64M / 9.09M} & \textbf{5.16} & \textbf{7.53 GiB} & \textbf{343.9} & \textbf{0.7615} & \textbf{0.5978} & \textbf{4.36 $\pm$ 0.67} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Stage II: Main Official Crafter 1M Pure From-Scratch Benchmark}
@@ -246,6 +254,7 @@ where $s_i \in [0, 100]$ is the percentage of all training episodes unlocking ac
 \caption{\textbf{Main Official Crafter 1M Pure From-Scratch Leaderboard} (exact cumulative score across all episodes 0--1M; mean $\pm$ sample std \texttt{ddof=1} over $n{=}5$ locked seeds for ForgeJEPA-RL). Published baselines are taken from \citet{hafner2021crafter,hafner2025dreamerv3,kauvar2023curiousreplay,hauri2026dreamercdp,micheli2023iris,zhang2023storm}.}
 \label{tab:main_1m}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Method & Params & Pixel Dec. & TR & \textbf{Official Cum 1M (\%)} & Last-100ep & Test50 (Final) \\
@@ -263,7 +272,8 @@ Dreamer-CDP XL \citep{hauri2026dreamercdp} & $\sim$200M & \textbf{No} & 32 & 16.
 \textbf{\texttt{ForgeJEPA-RL v3} (ResNet, 5s)} & \textbf{17.08M} & \textbf{No} & \textbf{51.2} & \textbf{18.27 $\pm$ 1.70} & \textbf{27.12 $\pm$ 1.73} & \textbf{26.55 $\pm$ 1.45} \\
 Curious Replay + DV3 XL \citep{kauvar2023curiousreplay} & $\sim$200M & Yes & 512 & 19.4 $\pm$ 1.6 & -- & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]
@@ -285,6 +295,7 @@ Table~\ref{tab:main_1m}, Table~\ref{tab:per_seed}, and Figure~\ref{fig:curves} s
 \caption{\textbf{Full Per-Seed Transparency for \texttt{ForgeJEPA-RL v3}} ($17.08$M, 0 offline frames, 0 pixel decoder, locked config across all 5 seeds on 1$\times$ RTX~4060~Ti).}
 \label{tab:per_seed}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Seed (Episodes) & Official Cum 1M & Cum Reward & Types & Last-100ep & Test50 (Final) & Test50 (Best Dev) & Wall Time \\
@@ -297,7 +308,8 @@ Seed 999 (4,662) & \textbf{20.36\%} & \textbf{8.90} & \textbf{20 / 22} & \textbf
 \midrule
 \textbf{Mean $\pm$ Std} & \textbf{18.27 $\pm$ 1.70\%} & \textbf{8.61 $\pm$ 0.35} & \textbf{19--20} & \textbf{27.12 $\pm$ 1.73\%} & \textbf{26.55 $\pm$ 1.45\%} & \textbf{25.34 $\pm$ 2.20\%} & \textbf{282.9 $\pm$ 4.9m} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[t]
@@ -315,7 +327,7 @@ Comparing our two 5-seed cohorts directly (\texttt{v2}: 18.40M ViT, $\mathrm{TR}
 In our Stage-6 controlled ablation at fixed 16.56M ViT capacity with uniform replay (no Curious Replay), 25 minutes of offline \texttt{ForgeJEPA-Core} self-supervised pretraining lifted 1M-step Held-out Test~50 performance from $14.52\%$ (pure from-scratch) to $21.03\%$--$21.76\%$ ($+6.5\%$--$+7.2\%$) and achieved $13.71\%$ in just 250k online steps ($1/4$ budget).
 
 \paragraph{Open-Loop Latent Imagination and Reward Alignment.}
-Figure~\ref{fig:qual} inspects \texttt{ForgeJEPA-RL v3} live on unseen Held-out Seed~90023 (14--16 achievements unlocked in $\sim$210 steps, including crafting stone pickaxe/sword, building a furnace, mining coal/iron, and defeating zombies/skeletons). Without a pixel decoder, 15-step open-loop latent rollouts preserve high cosine similarity against EMA target features ($0.986$ at $k{=}1 \to 0.904$ at $k{=}15$, cleanly separated above the $0.831$ same-episode mismatched baseline), while unbiased post-action predicted rewards $\hat{r}_t$ spike cleanly to $\approx 1.0$ on exact ground-truth achievement-unlock steps as Symlog Critic $\hat{V}(s_t)$ steps monotonically down from $12.8$ toward $0$.
+Figure~\ref{fig:qual} inspects \texttt{ForgeJEPA-RL v3} live on unseen Held-out Seed~90023 (13 achievements unlocked in 189 steps, including crafting stone pickaxe/sword, mining coal/iron, and defeating zombies). Without a pixel decoder, 15-step open-loop latent rollouts preserve high cosine similarity against EMA target features ($0.985$ at $k{=}1 \to 0.901$ at $k{=}15$, cleanly separated above the $0.846$ same-episode mismatched baseline), while unbiased post-action predicted rewards $\hat{r}_t$ spike cleanly to $\approx 1.0$ on exact ground-truth achievement-unlock steps as Symlog Critic $\hat{V}(s_t)$ steps monotonically down from $12.8$ toward $0$.
 
 \begin{figure}[t]
   \centering
@@ -327,7 +339,7 @@ Figure~\ref{fig:qual} inspects \texttt{ForgeJEPA-RL v3} live on unseen Held-out 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig5_imagination_and_qualitative.pdf}
-  \caption{\textbf{Qualitative Rollout and Open-Loop Imagination Verification on Unseen Held-Out Seed~90023} (\texttt{ForgeJEPA-RL v3}, $17.08$M, zero pixel decoder). \textbf{(a)} Key crafting, mining, and night-combat milestones. \textbf{(b)} 15-step open-loop predicted latent cosine similarity stays at $0.986 \to 0.904$ vs.\ $0.831$ mismatched baseline. \textbf{(c)} Unbiased predicted reward spikes $\hat{r}_t$ align frame-for-frame with true achievement unlocks as Critic $\hat{V}(s_t)$ smoothly tracks remaining returns.}
+  \caption{\textbf{Qualitative Rollout and Open-Loop Imagination Verification on Unseen Held-Out Seed~90023} (\texttt{ForgeJEPA-RL v3}, $17.08$M, zero pixel decoder). \textbf{(a)} Key crafting, mining, and night-combat milestones. \textbf{(b)} 15-step open-loop predicted latent cosine similarity stays at $0.985 \to 0.901$ vs.\ $0.846$ mismatched baseline. \textbf{(c)} Unbiased predicted reward spikes $\hat{r}_t$ align frame-for-frame with all 13 true achievement unlocks as Critic $\hat{V}(s_t)$ smoothly tracks remaining returns.}
   \label{fig:qual}
 \end{figure}
 
@@ -343,6 +355,7 @@ By demonstrating that a $17.08$M reconstruction-free world model trained in $<8$
 \paragraph{Conclusion.}
 \textbf{ForgeJEPA} shows that disciplined additive-to-subtractive mathematical unification---grounded in mechanistic diagnostics and leave-one-out falsification---yields both a leaner, stronger self-supervised JEPA core (\texttt{ForgeJEPA-Core}, $9.09$M inference) and a compact reconstruction-free online RL agent (\texttt{ForgeJEPA-RL v3}, $17.08$M) that achieves $18.27 \pm 1.70\%$ official Crafter 1M score and $26.55 \pm 1.45\%$ unselected Held-out Test~50 generalization without reconstructing a single pixel.
 
+\FloatBarrier
 \bibliographystyle{plainnat}
 \bibliography{references}
 
@@ -351,13 +364,14 @@ By demonstrating that a $17.08$M reconstruction-free world model trained in $<8$
 \appendix
 \section{Hyperparameters and Parameter Breakdown}
 % ==============================================================================
-Table~\ref{tab:hparams} documents the exact locked configuration used identically across all 5 seeds of \texttt{ForgeJEPA-RL v3} (\texttt{configs/forge\_jepa\_sota/forge\_jepa\_rl\_v3\_1m\_scratch.yaml}).
+Table~\ref{tab:hparams} documents the exact locked configuration used identically across all 5 seeds of \texttt{ForgeJEPA-RL v3} (\texttt{forge\_jepa\_rl\_v3\_1m\_scratch.yaml}).
 
 \begin{table}[h]
 \centering
 \caption{\textbf{Complete Locked Hyperparameters and Parameter Breakdown of \texttt{ForgeJEPA-RL v3}.}}
 \label{tab:hparams}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{ll|ll}
 \toprule
 \textbf{Component / Parameter} & \textbf{Value} & \textbf{Training Hyperparameter} & \textbf{Value} \\
@@ -371,7 +385,8 @@ Core-JEPA Chart $\psi_\omega$ (train-only) & 0.555M ($16{\times}16$ chart) & Opt
 KL Balancing / Free Bits & $\beta_{\text{dyn}}{=}0.5, \beta_{\text{rep}}{=}0.1$ / $1.0$ nat & Discount $\gamma$ / $\lambda$ / EMA $\tau_{\text{enc}},\tau_c$ & $0.997$ / $0.95$ / $0.995, 0.98$ \\
 Curious Replay ($c, \beta, \alpha, \epsilon$) & $10^4, 0.7, 0.7, 0.01$ & Entropy / Epistemic anneal & $1.2\text{e-}3{\to}3.5\text{e-}4$ / $0.01{\to}0.002$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 % ==============================================================================
@@ -406,6 +421,6 @@ Achievement & \texttt{v2} (ViT) & \texttt{v3} (ResNet) & Achievement & \texttt{v
 % ==============================================================================
 \section{Reproducibility and Anti-Cheating Verification}
 % ==============================================================================
-All Stage~I referee files (\texttt{eval/*.py}, \texttt{configs/data\_and\_eval.yaml}) are verified against \texttt{eval/sha256\_manifest.json} via \texttt{python scripts/lock\_eval.py --verify-only}. Every Stage~II 5-seed experiment writes raw episode-level achievements to \texttt{logs/forge\_jepa\_sota/*\_episodes.jsonl}, allowing independent recomputation of every number in Tables~\ref{tab:main_1m}--\ref{tab:ach22_full} and Figures~\ref{fig:curves}--\ref{fig:ach22}. All figures in this paper are generated deterministically from committed logs via \texttt{python scripts/render\_paper\_figures\_pub.py}.
+All Stage~I referee files (\texttt{eval/*.py}, \texttt{data\_and\_eval.yaml}) are verified against \texttt{sha256\_manifest.json} via \texttt{python scripts/lock\_eval.py --verify-only}. Every Stage~II 5-seed experiment writes raw episode-level achievements to \texttt{logs/forge\_jepa\_sota/*\_episodes.jsonl}, allowing independent recomputation of every number in Tables~\ref{tab:main_1m}--\ref{tab:ach22_full} and Figures~\ref{fig:curves}--\ref{fig:ach22}. All figures in this paper are generated deterministically from committed logs via \texttt{python scripts/render\_paper\_figures\_pub.py}.
 
 \end{document}
