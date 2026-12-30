@@ -1,0 +1,215 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% Clean NeurIPS/ICLR colorblind-friendly palette
+\definecolor{panelbg}{HTML}{F8FAFC}
+\definecolor{panelborder}{HTML}{CBD5E1}
+\definecolor{slatefill}{HTML}{F1F5F9}
+\definecolor{slateedge}{HTML}{475569}
+\definecolor{bluefill}{HTML}{EFF6FF}
+\definecolor{blueedge}{HTML}{2563EB}
+\definecolor{emerald}{HTML}{059669}
+\definecolor{emeraldfill}{HTML}{ECFDF5}
+\definecolor{emeraldstrong}{HTML}{D1FAE5}
+\definecolor{amberfill}{HTML}{FFFBEB}
+\definecolor{amberedge}{HTML}{D97706}
+\definecolor{violetfill}{HTML}{F5F3FF}
+\definecolor{violetedge}{HTML}{7C3AED}
+\definecolor{tealfill}{HTML}{F0FDFA}
+\definecolor{tealedge}{HTML}{0D9488}
+\definecolor{rosefill}{HTML}{FFF1F2}
+\definecolor{roseedge}{HTML}{E11D48}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{475569}
+
+\tikzset{
+  box/.style={
+    rectangle,
+    rounded corners=4.5pt,
+    draw=#1,
+    line width=0.85pt,
+    align=center,
+    inner sep=5.5pt,
+    text=ink,
+    font=\fontsize{7.4}{9.4}\selectfont
+  },
+  arr/.style={
+    -{Stealth[length=5pt,width=4pt]},
+    line width=0.95pt,
+    draw=slateedge
+  },
+  darr/.style={
+    -{Stealth[length=5pt,width=4pt]},
+    line width=0.9pt,
+    dashed,
+    draw=slateedge
+  },
+  lbl/.style={
+    font=\fontsize{6.8}{8.0}\selectfont,
+    text=muted,
+    inner sep=2pt
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ==============================================================================
+% PANEL (b) FIRST SO PANEL (a) CAN MATCH ITS EXACT WIDTH AUTOMATICALLY
+% ==============================================================================
+% Column 1: Input Obs
+\node[box=slateedge, fill=slatefill, minimum width=2.45cm, minimum height=1.50cm] (obs) at (0, 0) {%
+  \textbf{Crafter Frame}\\[3pt]
+  $o_t \in [0,1]^{64\times 64\times 3}$\\
+  $a_t,\; r_t,\; d_t$\\
+  \textit{(Zero \texttt{info\_gt})}
+};
+
+% Column 2: Online Encoder (right of obs), EMA (above), Core-JEPA Reg (below)
+\node[box=blueedge, fill=bluefill, minimum height=1.50cm, right=0.65cm of obs] (enc) {%
+  \textbf{\texttt{ResNetSpatialEncoder}}\\[2.5pt]
+  4.42M, $8{\times}8$ grid + $5{\times}5$ ConvNeXt\\
+  Latents $z_t \in \mathbb{R}^{384},\; T_t \in \mathbb{R}^{64\times 320}$
+};
+
+\node[box=slateedge, fill=slatefill, dashed, minimum height=1.05cm, above=0.65cm of enc] (ema) {%
+  \textbf{EMA Target Encoder}\\[2pt]
+  Stop-grad ($\tau{=}0.995$) $\to z_t^{\text{EMA}},\, T_t^{\text{EMA}}$
+};
+
+\node[box=emerald, fill=emeraldfill, minimum height=1.20cm, below=0.65cm of enc] (reg) {%
+  \textbf{Stage-I Core-JEPA Reg.}\\[2pt]
+  \texttt{TC-VICReg} + Chart $\psi_\omega$ (0.55M)\\
+  \textit{(Train-only anti-collapse)}
+};
+
+% Column 3: Decoupled Spatial RSSM (generous 0.80cm right of enc)
+\node[box=violetedge, fill=violetfill, minimum height=2.15cm, right=0.80cm of enc] (rssm) {%
+  \textbf{Decoupled RSSM}\\[3pt]
+  Det.\ $h_t$: 512-d LN-GRU\\
+  Stoch.\ $s_t$: $32{\times}32$ categorical\\
+  Free-Bits KL ($\beta_{\text{dyn}}{=}0.5,\, \beta_{\text{rep}}{=}0.1$)\\
+  \textbf{Zero Pixel Decoder}
+};
+
+% Column 4: Three Parallel Heads (generous 0.95cm right of rssm)
+\node[box=amberedge, fill=amberfill, minimum width=5.20cm, minimum height=1.35cm, right=0.95cm of rssm] (heads) {%
+  \textbf{Unbiased Post-Action Heads}\\[2pt]
+  $[h_{\text{after},t},\, s_t,\, e(a_t)]$ (no reset leak)\\
+  Symlog Two-Hot $\hat{r}_t$, Cont.\ $\hat{c}_t$, 4-Head Ens.
+};
+
+\node[box=tealedge, fill=tealfill, minimum width=5.20cm, minimum height=1.35cm, above=0.45cm of heads] (jepa) {%
+  \textbf{Dual-Scale Latent JEPA Predictor}\\[2pt]
+  Pooled $\hat{z}_t \leftrightarrow z_t^{\text{EMA}}$ ($\beta_{\text{pool}}{=}20$)\\
+  $4{\times}4$ Grid $\hat{T}_t \leftrightarrow P_{\text{orth}}(\bar{T}_t^{\text{EMA}})$ ($\beta_{\text{sp}}{=}12$)
+};
+
+\node[box=roseedge, fill=rosefill, minimum width=5.20cm, minimum height=1.35cm, below=0.45cm of heads] (ac) {%
+  \textbf{15-Step Latent Imagination AC}\\[2pt]
+  Burn-in safe ($b_{\text{in}}{=}3$), $H{=}15$, $B_{\text{img}}{=}384$\\
+  RetNorm Critic $\hat{V}$ + Annealed Actor $\pi_\theta$
+};
+
+% Bottom Bar: GPU-Native Curious Replay Buffer spanning exact width from obs.west to heads.east
+\path let \p1=(obs.west), \p2=(heads.east), \p3=(ac.south) in
+  node[box=slateedge, fill=slatefill, minimum width=\x2-\x1, minimum height=0.95cm, anchor=north west] (buf)
+  at (\x1, \y3 - 0.55cm) {%
+    \textbf{GPU-Native Curious Replay Buffer} \;(6.01\,GiB VRAM,\; 524k \texttt{uint8} frames,\; $\text{TR}{=}51.2$,\; zero \texttt{info\_gt})\\[2pt]
+    Priority:\; $p_i = c\cdot\beta^{v_i} + (\max(\mathcal{L}_i, 0) + \epsilon)^\alpha$ \qquad
+    ($c{=}10^4,\; \beta{=}0.7,\; \alpha{=}0.7,\; \epsilon{=}0.01$)
+  };
+
+% Panel (b) header above ema/jepa
+\path let \p1=(obs.west), \p2=(jepa.north) in
+  node[anchor=south west, font=\fontsize{8.8}{10.2}\selectfont\bfseries, text=ink] (hdrb)
+  at (\x1, \y2 + 0.28cm) {(b) Stage II: Compact Reconstruction-Free Online World Model (\texttt{ForgeJEPA-RL v3}, 17.08M, Zero Pixel Decoder)};
+
+% ==============================================================================
+% CLEAN NON-OVERLAPPING ARROWS IN PANEL (b)
+% ==============================================================================
+\draw[arr] (obs.east) -- (enc.west);
+\draw[darr] (enc.north) -- node[lbl, right=3pt] {EMA ($\tau{=}0.995$)} (ema.south);
+\draw[arr] (enc.south) -- node[lbl, right=3pt] {$z_t,\; T_t$} (reg.north);
+\draw[arr] (enc.east) -- node[lbl, above=3pt] {$z_t$} (rssm.west);
+
+% EMA -> Dual-Scale JEPA (clean top corridor strictly above RSSM)
+\draw[darr, draw=tealedge] (ema.east) -- node[lbl, above=3pt, text=tealedge] {stop-grad targets $z_t^{\text{EMA}},\, T_t^{\text{EMA}}$} (ema.east -| jepa.west);
+
+% RSSM -> 3 heads via orthogonal bus centered strictly midway between rssm.east and heads.west
+\coordinate (bus) at ($ (rssm.east)!0.5!(heads.west) $);
+\draw[line width=0.95pt, draw=slateedge] (rssm.east) -- (bus);
+\draw[arr] (bus) |- ([yshift=-8pt]jepa.west);
+\draw[arr] (bus) -- (heads.west);
+\draw[arr] (bus) |- (ac.west);
+
+% Replay Buffer -> Obs (left lane)
+\draw[arr] (obs.south |- buf.north) -- node[lbl, right=3pt, align=left] {prioritized\\clips} (obs.south);
+
+% RSSM/WM Loss -> Replay Buffer priority update (wide-open center lane)
+\draw[darr, draw=amberedge] (rssm.south) -- node[lbl, right=4pt, text=amberedge, align=left] {priority\\update $\mathcal{L}_i$} (rssm.south |- buf.north);
+
+% ==============================================================================
+% PANEL (a): STAGE I — MATCHED EXACT WIDTH ABOVE PANEL (b)
+% ==============================================================================
+\path let \p1=(obs.west), \p2=(hdrb.north) in
+  coordinate (a_left) at (\x1, \y2 + 2.35cm);
+
+\node[box=slateedge, fill=slatefill, minimum width=3.90cm, minimum height=2.35cm, anchor=west] (a1) at (a_left) {%
+  \textbf{1.\ Additive Discovery}\\[4pt]
+  77 surveyed papers\\
+  16 single-axis screens\\
+  6 promoted candidates\\
+  $\rightarrow$ 11.74M stack (\texttt{exp020})
+};
+
+\node[box=amberedge, fill=amberfill, minimum width=4.45cm, minimum height=2.35cm, right=0.58cm of a1] (a2) {%
+  \textbf{2.\ Mechanistic Audit \& LOO}\\[4pt]
+  Falsify HUD-ViT ($+2.11\%$ Dev20)\\
+  Drop 2nd-pass Drift ($+5.5\%$ speed)\\
+  CKA ($0.987$): 5L $\to$ 4L encoder\\
+  Deletion Tuning: MLP $3.0{\times}{\to}2.5{\times}$
+};
+
+\node[box=emerald, fill=emeraldfill, minimum width=4.65cm, minimum height=2.35cm, right=0.58cm of a2] (a3) {%
+  \textbf{3.\ Single-Chart Unification}\\[4pt]
+  Shared $\psi_\omega{:}\,\mathbb{R}^{384}\!\to\!\mathbb{R}^{16\times 16}$ (0.55M)\\
+  Zero-Delta IDM + Asymmetric IQE\\
+  + Midpoint Geodesic Rectification\\
+  + Stateless \texttt{TC-VICReg}
+};
+
+\node[box=emerald, fill=emeraldstrong, line width=1.1pt, minimum width=3.65cm, minimum height=2.35cm, right=0.58cm of a3] (a4) {%
+  \textbf{4.\ \texttt{ForgeJEPA-Core}}\\[4pt]
+  9.64M train / \textbf{9.09M infer}\\
+  Grad conflict $\mathbf{6.8\times}$ lower\\
+  Throughput $\mathbf{+22.3\%}$\\
+  Test\,50: \textbf{4.36\%} ($2.83{\times}$)
+};
+
+\draw[arr] (a1.east) -- (a2.west);
+\draw[arr] (a2.east) -- (a3.west);
+\draw[arr] (a3.east) -- (a4.west);
+
+\path let \p1=(obs.west), \p2=(a1.north) in
+  node[anchor=south west, font=\fontsize{8.8}{10.2}\selectfont\bfseries, text=ink] (hdra)
+  at (\x1, \y2 + 0.25cm) {(a) Stage I: Additive-to-Subtractive Mathematical Forging (\texttt{ForgeJEPA-Core}, 9.09M inference)};
+
+% ==============================================================================
+% BACKGROUND CONTAINERS (AUTO-FIT WITH PERFECT UNIFORM PADDING)
+% ==============================================================================
+\begin{pgfonlayer}{background}
+  \node[fill=panelbg, draw=panelborder, line width=0.75pt, rounded corners=6pt, inner sep=9pt,
+        fit=(hdra) (a1) (a2) (a3) (a4) (heads.east |- a4.north)] {};
+  \node[fill=white, draw=panelborder, line width=0.75pt, rounded corners=6pt, inner sep=9pt,
+        fit=(hdrb) (obs) (ema) (reg) (rssm) (jepa) (heads) (ac) (buf)] {};
+\end{pgfonlayer}
+
+\end{tikzpicture}
+\end{document}

@@ -547,8 +547,11 @@ def render_fig5_imagination_and_qualitative(out_stem: Path) -> None:
 def main() -> None:
     fig_dir = REPO_ROOT / "paper" / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
-    print("[PubFigs] Rendering Fig 1 (Architecture)...", flush=True)
-    render_fig1_architecture(fig_dir / "fig1_architecture")
+    if (fig_dir / "fig1_architecture.tex").exists():
+        print("[PubFigs] Skipping matplotlib Fig 1 (compiled via TikZ from paper/figures/fig1_architecture.tex).", flush=True)
+    else:
+        print("[PubFigs] Rendering Fig 1 (Architecture)...", flush=True)
+        render_fig1_architecture(fig_dir / "fig1_architecture")
     print("[PubFigs] Rendering Fig 2 (5-Seed Official 1M Curves)...", flush=True)
     render_fig2_sota_curves(fig_dir / "fig2_sota_curves")
     print("[PubFigs] Rendering Fig 3 (Pareto + LOO Ablation)...", flush=True)

@@ -1,21 +1,27 @@
-# ForgeJEPA LaTeX Paper Preprint (`paper/`)
+# ForgeJEPA LaTeX Preprint (`paper/`)
 
-Complete, self-contained LaTeX preprint manuscript written in standard ICLR / NeurIPS format:
+Complete, self-contained 19-page LaTeX preprint manuscript and compiled camera-ready PDF:
 > *ForgeJEPA: Additive-to-Subtractive Mathematical Unification and Compact Reconstruction-Free World Models on Crafter*
 
 ## Contents
-- `main.tex` — Complete paper manuscript (Abstract, Introduction, Related Work with 32 verified citations, Stage I Additive-to-Subtractive Mathematical Forging with Proposition 1, Stage II `ForgeJEPA-RL v3` with Algorithm 1, Experiments with Tables 1–4 & exact Welch's $t$-tests, Limitations, and Appendices A–C with full hyperparameters & 22-achievement table).
-- `references.bib` — 32 verified BibTeX references with exact authors, venues, and arXiv IDs.
-- `figures/` — 5 true-vector PDF figures (plus 300-DPI PNG copies) generated deterministically from raw 5-seed `episodes.jsonl` logs via `scripts/render_paper_figures_pub.py`:
-  - `fig1_architecture.{pdf,png}` — Two-stage ForgeJEPA architecture & single-chart unification diagram.
-  - `fig2_sota_curves.{pdf,png}` — 5-seed Official Cumulative 1M & Sliding Last-100ep + Final Test 50 curves.
+- `main.pdf` — Compiled 19-page PDF preprint (visually verified across all pages, zero table overflow, zero undefined citations).
+- `main.tex` — Complete manuscript covering Stage~I Additive-to-Subtractive Mathematical Forging (including the Section 3.3 `HUD-MultiScale-ViT` negative-synergy case study and Proposition 1), Stage~II `ForgeJEPA-RL v3` (Algorithm 1), Experiments (Tables 1–4 with exact Welch's $t$-tests and calibrated scope statements), 5-point Limitations, and Appendices A–C.
+- `references.bib` — 59 verified BibTeX references covering classical MBRL/RL/SSL foundations and 2024–2026 JEPA world-model literature.
+- `figures/` — 5 publication-grade vector PDF figures (+ 300-DPI PNG copies):
+  - `fig1_architecture.{tex,pdf,png}` — Native TikZ two-stage architecture & single-chart unification diagram.
+  - `fig2_sota_curves.{pdf,png}` — 5-seed Official Cumulative 1M & Sliding Last-100ep + Final Test 50 curves from all 10 raw `episodes.jsonl` logs.
   - `fig3_pareto_and_loo.{pdf,png}` — Parameter-efficiency Pareto frontier (17M vs 200M) & Stage-I LOO falsification.
   - `fig4_achievements_22.{pdf,png}` — All 22 Crafter achievements official 1M unlock rates (5-seed mean $\pm$ std).
-  - `fig5_imagination_and_qualitative.{pdf,png}` — Held-out Seed 90023 qualitative rollout + 15-step open-loop latent alignment & Critic $V(s)$/Reward $\hat{r}$ traces.
+  - `fig5_imagination_and_qualitative.{pdf,png}` — Held-out Seed 90023 qualitative rollout + 15-step open-loop latent alignment (`0.985 → 0.901`) & Critic $\hat{V}(s)$ / Reward $\hat{r}$ traces.
 
-## Compile on Overleaf or Local TeX Live
-- **Overleaf**: Upload the entire `paper/` folder and compile `main.tex` with `pdfLaTeX` (all 5 figures are crisp vector `.pdf` files).
-- **Local TeX Live**:
+## Compile Locally or on Overleaf
+- **Overleaf**: Upload the `paper/` folder and compile `main.tex` with `pdfLaTeX`.
+- **Tectonic**:
+  ```bash
+  cd paper/figures && tectonic fig1_architecture.tex
+  cd .. && tectonic main.tex
+  ```
+- **TeX Live**:
   ```bash
   cd paper
   pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
