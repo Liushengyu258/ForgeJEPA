@@ -1,0 +1,68 @@
+exp_id: "ablation_b1_resnet_tr32"
+notes: "Controlled 2x2 Ablation B1: Exact ForgeJEPA-RL v3 ResNetSpatialEncoder (17.08M, 0 offline data, 0 pixel decoder) at TR=32 (env_steps_per_grad=16) to decouple ResNet inductive bias from Replay Ratio TR=51.2"
+seed: 42
+pretrained_core_jepa: null
+
+model:
+  encoder_type: "resnet_spatial"
+  num_actions: 17
+  latent_dim: 384
+  deter_dim: 512
+  stoch_groups: 32
+  stoch_classes: 32
+  hidden_dim: 512
+  unimix: 0.01
+  free_bits: 1.0
+  kl_dyn_weight: 0.5
+  kl_rep_weight: 0.1
+  latent_pred_weight: 20.0
+  spatial_pred_weight: 12.0
+  reward_weight: 1.0
+  cont_weight: 1.0
+  core_reg_weight: 0.25
+  core_aux_weight: 0.35
+  ensemble_heads: 4
+
+train:
+  mode: "online"
+  log_subdir: "forge_jepa_sota"
+  csv_name: "forge_jepa_sota_experiments.csv"
+  num_envs: 16
+  lane_capacity: 32768
+  prefill_offline_dataset: null
+  prefill_random_steps: 1024
+  env_steps_offset: 0
+  total_env_steps: 1000000
+  env_steps_per_grad: 16
+  ac_updates_per_wm: 1
+  train_seed_base: 25000
+  train_encoder: true
+  encoder_lr: 0.00010
+  wm_lr: 0.00035
+  ac_lr: 0.000045
+  weight_decay: 0.0001
+  batch_size: 32
+  seq_len: 16
+  imag_burn_in: 3
+  imag_batch_size: 384
+  imag_horizon: 15
+  gamma: 0.997
+  lambda: 0.95
+  entropy_weight: 0.0012
+  entropy_weight_end: 0.00035
+  intrinsic_weight: 0.010
+  bc_kl_weight: 0.0
+  curious_replay: true
+  curious_c: 10000.0
+  curious_beta: 0.7
+  curious_alpha: 0.7
+  curious_eps: 0.01
+  recent_bias: 0.0
+  wm_warmup_steps: 200
+  grad_clip: 100.0
+  encoder_ema: 0.995
+  critic_ema: 0.98
+  compile: true
+  log_every_env_steps: 25000
+  eval_every_env_steps: 100000
+  run_test_seeds: true
