@@ -1,0 +1,124 @@
+{
+  "prefix": "ablation_b1_resnet_tr32",
+  "completed_seeds": [
+    42,
+    137,
+    2026
+  ],
+  "params_M": 17.08,
+  "official_cumulative_1m_score": {
+    "n": 3,
+    "mean": 16.8328,
+    "std_ddof0": 0.671,
+    "std_ddof1": 0.8218,
+    "min": 15.9581,
+    "max": 17.5887,
+    "values": [
+      15.9581,
+      16.9517,
+      17.5887
+    ]
+  },
+  "official_cumulative_1m_reward": {
+    "n": 3,
+    "mean": 7.8007,
+    "std_ddof0": 0.1075,
+    "std_ddof1": 0.1317,
+    "min": 7.6712,
+    "max": 7.9344,
+    "values": [
+      7.6712,
+      7.7964,
+      7.9344
+    ]
+  },
+  "last_100ep_score": {
+    "n": 3,
+    "mean": 25.1064,
+    "std_ddof0": 0.8502,
+    "std_ddof1": 1.0413,
+    "min": 24.0199,
+    "max": 26.0956,
+    "values": [
+      24.0199,
+      25.2036,
+      26.0956
+    ]
+  },
+  "held_out_test50_final_score": {
+    "n": 3,
+    "mean": 24.1999,
+    "std_ddof0": 1.915,
+    "std_ddof1": 2.3454,
+    "min": 21.6431,
+    "max": 26.2515,
+    "values": [
+      21.6431,
+      26.2515,
+      24.7052
+    ]
+  },
+  "held_out_test50_best_dev_score": {
+    "n": 3,
+    "mean": 23.8768,
+    "std_ddof0": 1.9013,
+    "std_ddof1": 2.3286,
+    "min": 21.3282,
+    "max": 25.8933,
+    "values": [
+      21.3282,
+      25.8933,
+      24.409
+    ]
+  },
+  "dev20_peak_score": {
+    "n": 3,
+    "mean": 27.3398,
+    "std_ddof0": 0.8062,
+    "std_ddof1": 0.9874,
+    "min": 26.2942,
+    "max": 28.2564,
+    "values": [
+      26.2942,
+      27.4689,
+      28.2564
+    ]
+  },
+  "wall_min_per_seed": {
+    "n": 3,
+    "mean": 199.64,
+    "std_ddof0": 4.6727,
+    "std_ddof1": 5.7229,
+    "min": 195.67,
+    "max": 206.2,
+    "values": [
+      206.2,
+      195.67,
+      197.05
+    ]
+  },
+  "official_cumulative_1m_unlock_rates_mean_pct": {
+    "collect_coal": 24.42,
+    "collect_diamond": 0.0,
+    "collect_drink": 64.38,
+    "collect_iron": 1.28,
+    "collect_sapling": 94.87,
+    "collect_stone": 52.17,
+    "collect_wood": 93.06,
+    "defeat_skeleton": 4.39,
+    "defeat_zombie": 47.7,
+    "eat_cow": 18.65,
+    "eat_plant": 0.03,
+    "make_iron_pickaxe": 0.01,
+    "make_iron_sword": 0.0,
+    "make_stone_pickaxe": 10.72,
+    "make_stone_sword": 7.61,
+    "make_wood_pickaxe": 66.55,
+    "make_wood_sword": 58.7,
+    "place_furnace": 35.33,
+    "place_plant": 93.51,
+    "place_stone": 48.86,
+    "place_table": 85.77,
+    "wake_up": 62.29
+  }
+}

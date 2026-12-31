@@ -1,12 +1,12 @@
 # ForgeJEPA: Compact Reconstruction-Free World Models via Shared Latent Geometry
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF_(19_pages)-b31b1b.svg)](paper/main.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF_(20_pages)-b31b1b.svg)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Params](https://img.shields.io/badge/Params-17.08M_(1%2F12_XL)-blue.svg)](#main-crafter-1m-pure-from-scratch-results)
 [![Crafter 1M](https://img.shields.io/badge/Crafter_1M_Official-18.27%25_±_1.70%25_(Zero_Pixel_Decoder)-brightgreen.svg)](#main-crafter-1m-pure-from-scratch-results)
 [![Single GPU](https://img.shields.io/badge/Hardware-1×_RTX_4060_Ti_(7.53_GiB)-orange.svg)](#reproduction)
 
-Official implementation, compiled LaTeX preprint ([paper/main.pdf](paper/main.pdf)), SHA256-locked evaluation referee, and full 5-seed raw episode logs (~48,000 episodes) for **ForgeJEPA**.
+Official implementation, compiled 20-page LaTeX preprint ([paper/main.pdf](paper/main.pdf)), SHA256-verified evaluation referee, and full raw episode logs (~75,000 episodes across 16 completed 1M-step runs) for **ForgeJEPA**.
 
 ---
 
@@ -71,7 +71,16 @@ All raw per-episode logs (`*_episodes.jsonl`, ~48,000 episodes across both 5-see
 | Seed 999 (4,662) | **`20.36%`** | **`8.90`** | **`20 / 22`** | **`29.90%`** | `27.06%` | **`29.12%`** | `280.8m` |
 | **Mean ± Std (`ddof=1`)** | **`18.27 ± 1.70%`** | **`8.61 ± 0.35`** | **`19–20`** | **`27.12 ± 1.73%`** | **`26.55 ± 1.45%`** | **`25.34 ± 2.20%`** | **`282.9 ± 4.9m`** |
 
-> **Scope & Limitations Transparency:** Comparing `v2` (`ViT, TR=32`) vs. `v3` (`ResNet, TR=51.2`) measures the *joint* system upgrade enabled by switching to a faster translation-equivariant encoder under a fixed single-GPU budget (`+4.84 pp`, $p=0.0011$). Controlled online ablations (`ResNet@TR=32` and `v3 w/o Core-JEPA`) and cross-benchmark evaluation are documented in Section 6 of [paper/main.pdf](paper/main.pdf).
+### Controlled Stage-II Online Ablations (3 Matched Seeds `42/137/2026`, Zero Pixel Decoder, Zero Offline Data)
+
+| Variant | Encoder / TR | Shared Geom. | Official Cum 1M (%) | Last-100ep (%) | Test50 Final (%) | Wall / Seed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `v2` (5s / matched 3s) | ViT / `32` | Yes | `13.43 ± 1.09` (`13.80 ± 0.75`) | `21.15 ± 2.21` | `20.07 ± 2.00` | `240.2m` |
+| **`B1`: `ResNet@TR=32` (3s)** | **ResNet / `32`** | Yes | **`16.83 ± 0.82`** (`+3.40 pp`, $p=0.0032$) | `25.11 ± 1.04` | `24.20 ± 2.35` | **`199.6m`** |
+| **`B2`: `v3` w/o Shared Geom. (3s)** | ResNet / `51.2` | **No** | **`15.59 ± 2.07`** (`−2.68 pp` vs `v3`) | `23.50 ± 1.89` (`−3.62 pp`, $p=0.054$) | `24.96 ± 2.03` | `284.7m` |
+| **`v3` Full** (5s / matched 3s) | **ResNet / `51.2`** | **Yes** | **`18.27 ± 1.70`** (`17.44 ± 1.56`) | **`27.12 ± 1.73`** | **`26.55 ± 1.45`** | `282.9m` |
+
+> **Key Ablation Findings:** (1) At identical `TR=32`, replacing ViT with `ResNetSpatialEncoder` (`B1`) delivers `+3.40 pp` ($p=0.0032$; matched 3s $p=0.0093$), accounting for ~70% of the total `v2 → v3` gain and exceeding 200M DreamerV3 XL (`14.5%`) and Dreamer-CDP XL (`16.2%`) in only 3.3h/seed; (2) disabling Stage-I shared latent geometry inside `v3` (`B2`) drops official 1M score by `−2.68 pp` (back below 200M Dreamer-CDP XL), drops `Last-100ep` by `−3.62 pp` ($p=0.054$), and cuts `make_stone_sword` by `3.4×` (`14.42% → 4.21%`) at zero wall-time savings. Expanding `B2` to 5 seeds and finishing `ViT@TR=51.2` are documented in Section 6 of [paper/main.pdf](paper/main.pdf).
 
 ---
 
