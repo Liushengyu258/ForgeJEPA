@@ -6,7 +6,7 @@
 [![Crafter 1M](https://img.shields.io/badge/Crafter_1M_Official-18.27%25_±_1.70%25_(Zero_Pixel_Decoder)-brightgreen.svg)](#main-crafter-1m-pure-from-scratch-results)
 [![Single GPU](https://img.shields.io/badge/Hardware-1×_RTX_4060_Ti_(7.53_GiB)-orange.svg)](#reproduction)
 
-Official implementation, compiled 20-page LaTeX preprint ([paper/main.pdf](paper/main.pdf)), SHA256-verified evaluation referee, and full raw episode logs (~75,000 episodes across 16 completed 1M-step runs) for **ForgeJEPA**.
+Official implementation, compiled 20-page LaTeX preprint ([paper/main.pdf](paper/main.pdf)), SHA256-verified evaluation referee, and full raw episode logs (~105,000 episodes across 23 completed 1M-step runs) for **ForgeJEPA**.
 
 ---
 
@@ -71,16 +71,21 @@ All raw per-episode logs (`*_episodes.jsonl`, ~48,000 episodes across both 5-see
 | Seed 999 (4,662) | **`20.36%`** | **`8.90`** | **`20 / 22`** | **`29.90%`** | `27.06%` | **`29.12%`** | `280.8m` |
 | **Mean ± Std (`ddof=1`)** | **`18.27 ± 1.70%`** | **`8.61 ± 0.35`** | **`19–20`** | **`27.12 ± 1.73%`** | **`26.55 ± 1.45%`** | **`25.34 ± 2.20%`** | **`282.9 ± 4.9m`** |
 
-### Controlled Stage-II Online Ablations (3 Matched Seeds `42/137/2026`, Zero Pixel Decoder, Zero Offline Data)
+### Controlled Stage-II Online Ablations: Complete 2×2 Factorial & 5-Seed Shared-Geometry Ablation
 
-| Variant | Encoder / TR | Shared Geom. | Official Cum 1M (%) | Last-100ep (%) | Test50 Final (%) | Wall / Seed |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `v2` (5s / matched 3s) | ViT / `32` | Yes | `13.43 ± 1.09` (`13.80 ± 0.75`) | `21.15 ± 2.21` | `20.07 ± 2.00` | `240.2m` |
-| **`B1`: `ResNet@TR=32` (3s)** | **ResNet / `32`** | Yes | **`16.83 ± 0.82`** (`+3.40 pp`, $p=0.0032$) | `25.11 ± 1.04` | `24.20 ± 2.35` | **`199.6m`** |
-| **`B2`: `v3` w/o Shared Geom. (3s)** | ResNet / `51.2` | **No** | **`15.59 ± 2.07`** (`−2.68 pp` vs `v3`) | `23.50 ± 1.89` (`−3.62 pp`, $p=0.054$) | `24.96 ± 2.03` | `284.7m` |
-| **`v3` Full** (5s / matched 3s) | **ResNet / `51.2`** | **Yes** | **`18.27 ± 1.70`** (`17.44 ± 1.56`) | **`27.12 ± 1.73`** | **`26.55 ± 1.45`** | `282.9m` |
+All 23 completed 1M-step pure-from-scratch runs (zero pixel decoder, zero offline data, locked seeds `{42, 137, 2026, 777, 999}` for all 5-seed rows and `{42, 137, 2026}` for `B3`) are archived under [logs/forge_jepa_sota/](logs/forge_jepa_sota/):
 
-> **Key Ablation Findings:** (1) At identical `TR=32`, replacing ViT with `ResNetSpatialEncoder` (`B1`) delivers `+3.40 pp` ($p=0.0032$; matched 3s $p=0.0093$), accounting for ~70% of the total `v2 → v3` gain and exceeding 200M DreamerV3 XL (`14.5%`) and Dreamer-CDP XL (`16.2%`) in only 3.3h/seed; (2) disabling Stage-I shared latent geometry inside `v3` (`B2`) drops official 1M score by `−2.68 pp` (back below 200M Dreamer-CDP XL), drops `Last-100ep` by `−3.62 pp` ($p=0.054$), and cuts `make_stone_sword` by `3.4×` (`14.42% → 4.21%`) at zero wall-time savings. Expanding `B2` to 5 seeds and finishing `ViT@TR=51.2` are documented in Section 6 of [paper/main.pdf](paper/main.pdf).
+| Variant (Seeds) | Encoder / TR | Shared Geom. | Official Cum 1M (%) | Cum Rew | Last-100ep (%) | Test50 Final (%) | Wall / Seed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `v2` (5s) | ViT / `32` | Yes | `13.43 ± 1.09` | `7.12 ± 0.27` | `21.15 ± 2.21` | `20.07 ± 2.00` | `240.2m` |
+| `B1`: `ResNet@TR=32` (5s) | ResNet / `32` | Yes | `15.06 ± 2.54` | `7.60 ± 0.41` | `21.63 ± 4.82` | `21.37 ± 4.27` | **`199.8m`** |
+| `B3`: `ViT@TR=51.2` (3s) | ViT / `51.2` | Yes | `16.18 ± 0.56` | `7.97 ± 0.25` | `25.58 ± 1.51` | `25.39 ± 2.48` | `338.5m` |
+| `B2`: `v3` w/o Shared Geom. (5s) | ResNet / `51.2` | **No** | `15.68 ± 1.47` | `7.71 ± 0.32` | `25.18 ± 2.66` | `25.38 ± 1.56` | `282.9m` |
+| **`v3` Full (5s)** | **ResNet / `51.2`** | **Yes** | **`18.27 ± 1.70`** | **`8.61 ± 0.35`** | **`27.12 ± 1.73`** | **`26.55 ± 1.45`** | `282.9m` |
+
+> **Key Controlled Ablation Findings:**
+> 1. **5-Seed Stage I → Stage II Causal Proof (`v3` vs. `B2`):** Disabling Stage-I shared latent geometry (`TC-VICReg` + shared projection $\psi_\omega$) across all 5 locked seeds causes a statistically significant drop of **`−2.59 pp`** (`18.27% → 15.68%`, two-sided Welch's **$p = 0.033$**; cumulative reward **`−0.90`**, **$p = 0.0029$**), falling back below 200M Dreamer-CDP XL (`16.2%`), at **zero wall-clock savings** (`282.9m` vs. `282.9m`).
+> 2. **Complete 2×2 Encoder × Replay-Ratio Decomposition (`v2` / `B1` / `B3` / `v3`):** Both factors contribute additively and monotonically: `ResNetSpatialEncoder` averages **`+1.86 pp`** (`+1.63 pp` at `TR=32`, `+2.09 pp` at `TR=51.2`, $p=0.050$) while cutting wall time by `16%–17%`; raising `TR: 32 → 51.2` averages **`+2.98 pp`** (`+2.75 pp` on ViT, $p=0.0033$; `+3.21 pp` on ResNet, $p=0.051$). See Section 5.3 & Section 6 of [paper/main.pdf](paper/main.pdf) for full details and remaining scope boundaries.
 
 ---
 

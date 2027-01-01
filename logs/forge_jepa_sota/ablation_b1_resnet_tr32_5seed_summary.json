@@ -3,122 +3,138 @@
   "completed_seeds": [
     42,
     137,
-    2026
+    2026,
+    777,
+    999
   ],
   "params_M": 17.08,
   "official_cumulative_1m_score": {
-    "n": 3,
-    "mean": 16.8328,
-    "std_ddof0": 0.671,
-    "std_ddof1": 0.8218,
-    "min": 15.9581,
+    "n": 5,
+    "mean": 15.0584,
+    "std_ddof0": 2.2758,
+    "std_ddof1": 2.5444,
+    "min": 11.7148,
     "max": 17.5887,
     "values": [
       15.9581,
       16.9517,
-      17.5887
+      17.5887,
+      11.7148,
+      13.0787
     ]
   },
   "official_cumulative_1m_reward": {
-    "n": 3,
-    "mean": 7.8007,
-    "std_ddof0": 0.1075,
-    "std_ddof1": 0.1317,
-    "min": 7.6712,
+    "n": 5,
+    "mean": 7.5962,
+    "std_ddof0": 0.3623,
+    "std_ddof1": 0.4051,
+    "min": 6.897,
     "max": 7.9344,
     "values": [
       7.6712,
       7.7964,
-      7.9344
+      7.9344,
+      6.897,
+      7.6818
     ]
   },
   "last_100ep_score": {
-    "n": 3,
-    "mean": 25.1064,
-    "std_ddof0": 0.8502,
-    "std_ddof1": 1.0413,
-    "min": 24.0199,
+    "n": 5,
+    "mean": 21.6304,
+    "std_ddof0": 4.308,
+    "std_ddof1": 4.8165,
+    "min": 16.3465,
     "max": 26.0956,
     "values": [
       24.0199,
       25.2036,
-      26.0956
+      26.0956,
+      16.4864,
+      16.3465
     ]
   },
   "held_out_test50_final_score": {
-    "n": 3,
-    "mean": 24.1999,
-    "std_ddof0": 1.915,
-    "std_ddof1": 2.3454,
-    "min": 21.6431,
+    "n": 5,
+    "mean": 21.3724,
+    "std_ddof0": 3.8223,
+    "std_ddof1": 4.2734,
+    "min": 16.1101,
     "max": 26.2515,
     "values": [
       21.6431,
       26.2515,
-      24.7052
+      24.7052,
+      18.1521,
+      16.1101
     ]
   },
   "held_out_test50_best_dev_score": {
-    "n": 3,
-    "mean": 23.8768,
-    "std_ddof0": 1.9013,
-    "std_ddof1": 2.3286,
-    "min": 21.3282,
+    "n": 5,
+    "mean": 21.1008,
+    "std_ddof0": 3.9433,
+    "std_ddof1": 4.4088,
+    "min": 14.8028,
     "max": 25.8933,
     "values": [
       21.3282,
       25.8933,
-      24.409
+      24.409,
+      14.8028,
+      19.0709
     ]
   },
   "dev20_peak_score": {
-    "n": 3,
-    "mean": 27.3398,
-    "std_ddof0": 0.8062,
-    "std_ddof1": 0.9874,
-    "min": 26.2942,
+    "n": 5,
+    "mean": 23.6554,
+    "std_ddof0": 4.8726,
+    "std_ddof1": 5.4478,
+    "min": 15.3946,
     "max": 28.2564,
     "values": [
       26.2942,
       27.4689,
-      28.2564
+      28.2564,
+      15.3946,
+      20.863
     ]
   },
   "wall_min_per_seed": {
-    "n": 3,
-    "mean": 199.64,
-    "std_ddof0": 4.6727,
-    "std_ddof1": 5.7229,
+    "n": 5,
+    "mean": 199.818,
+    "std_ddof0": 4.1917,
+    "std_ddof1": 4.6865,
     "min": 195.67,
     "max": 206.2,
     "values": [
       206.2,
       195.67,
-      197.05
+      197.05,
+      203.41,
+      196.76
     ]
   },
   "official_cumulative_1m_unlock_rates_mean_pct": {
-    "collect_coal": 24.42,
+    "collect_coal": 22.73,
     "collect_diamond": 0.0,
-    "collect_drink": 64.38,
-    "collect_iron": 1.28,
-    "collect_sapling": 94.87,
-    "collect_stone": 52.17,
-    "collect_wood": 93.06,
-    "defeat_skeleton": 4.39,
-    "defeat_zombie": 47.7,
-    "eat_cow": 18.65,
-    "eat_plant": 0.03,
-    "make_iron_pickaxe": 0.01,
+    "collect_drink": 64.56,
+    "collect_iron": 0.77,
+    "collect_sapling": 94.77,
+    "collect_stone": 51.09,
+    "collect_wood": 93.02,
+    "defeat_skeleton": 3.66,
+    "defeat_zombie": 42.81,
+    "eat_cow": 16.52,
+    "eat_plant": 0.04,
+    "make_iron_pickaxe": 0.0,
     "make_iron_sword": 0.0,
-    "make_stone_pickaxe": 10.72,
-    "make_stone_sword": 7.61,
-    "make_wood_pickaxe": 66.55,
-    "make_wood_sword": 58.7,
-    "place_furnace": 35.33,
-    "place_plant": 93.51,
-    "place_stone": 48.86,
-    "place_table": 85.77,
-    "wake_up": 62.29
+    "make_stone_pickaxe": 6.54,
+    "make_stone_sword": 4.7,
+    "make_wood_pickaxe": 66.35,
+    "make_wood_sword": 58.25,
+    "place_furnace": 32.91,
+    "place_plant": 93.5,
+    "place_stone": 47.95,
+    "place_table": 85.95,
+    "wake_up": 63.72
   }
 }
