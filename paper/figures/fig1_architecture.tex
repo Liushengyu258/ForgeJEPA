@@ -75,7 +75,7 @@
 \node[box=blueedge, fill=bluefill, minimum height=1.50cm, right=0.65cm of obs] (enc) {%
   \textbf{\texttt{ResNetSpatialEncoder}}\\[2.5pt]
   4.42M, $8{\times}8$ grid + $5{\times}5$ ConvNeXt\\
-  Latents $z_t \in \mathbb{R}^{384},\; T_t \in \mathbb{R}^{64\times 320}$
+  Latents $z_t \in \mathbb{R}^{384},\; T_t \in \mathbb{R}^{8\times 8\times 320}$
 };
 
 \node[box=slateedge, fill=slatefill, dashed, minimum height=1.05cm, above=0.65cm of enc] (ema) {%
@@ -188,7 +188,7 @@
 \node[box=emerald, fill=emeraldstrong, line width=1.1pt, minimum width=3.65cm, minimum height=2.35cm, right=0.58cm of a3] (a4) {%
   \textbf{4.\ \texttt{ForgeJEPA-Core}}\\[4pt]
   9.64M train / \textbf{9.09M infer}\\
-  Grad conflict $\mathbf{6.8\times}$ lower\\
+  Grad conflict $\mathbf{7.7\times}$ lower\\
   Throughput $\mathbf{+22.3\%}$\\
   Test\,50: \textbf{4.36\%} ($2.83{\times}$)
 };

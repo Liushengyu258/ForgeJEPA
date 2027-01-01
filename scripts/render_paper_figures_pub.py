@@ -263,12 +263,12 @@ def render_fig2_sota_curves(out_stem: Path) -> None:
     ax1.plot(x, mu3, color=C_V3, lw=2.3, marker="o", ms=4.2, label="ForgeJEPA-RL v3 (ResNet, 17.1M): 18.27 ± 1.70%")
     ax1.plot(x, mu2, color=C_V2, lw=2.1, marker="s", ms=3.8, label="ForgeJEPA-RL v2 (ViT, 18.4M): 13.43 ± 1.09%")
 
-    # Reference baselines
+    # Reference baselines (all primary-source verified on Crafter 1M)
     for val, col, txt, va, dy in [
         (19.4, C_CR, "Curious Replay + DreamerV3 XL (~200M, Recon): 19.4%", "bottom", 0.25),
         (16.2, C_CDP, "Dreamer-CDP XL (~200M, Recon-Free): 16.2%", "bottom", 0.25),
         (14.5, C_DV3, "DreamerV3 XL (~200M, Recon): 14.5%", "top", -0.25),
-        (12.6, C_REC, "STORM (Recon): 12.6%", "top", -0.25),
+        (10.0, C_REC, "DreamerV2 (~20M, Recon): 10.0%", "top", -0.25),
     ]:
         ax1.axhline(val, color=col, ls="--", lw=1.25, alpha=0.88)
         ax1.text(25, val + dy, txt, color=col, fontsize=7.6, va=va, fontweight="bold")
@@ -318,10 +318,10 @@ def render_fig3_pareto_and_loo(out_stem: Path) -> None:
 
     pts = [
         ("DreamerPro (4.7%)", 20.0, 4.7, 0.5, True, "#64748B", (6, -2), "left"),
+        ("IRIS-64 (6.7%)", 48.0, 6.66, 0.0, False, C_REC, (7, -2), "left"),
         ("MuDreamer (7.3%)", 200.0, 7.3, 2.6, True, "#64748B", (-8, -2), "right"),
-        ("DreamerV2 (10.0%)", 20.0, 10.0, 1.2, False, C_REC, (-8, -2), "right"),
-        ("IRIS (10.2%)", 30.0, 10.2, 1.8, False, C_REC, (7, -2), "left"),
-        ("STORM (12.6%)", 25.0, 12.6, 0.4, False, C_REC, (7, -2), "left"),
+        ("Δ-IRIS (9.3%)", 25.0, 9.30, 0.0, False, C_REC, (7, -2), "left"),
+        ("DreamerV2 (10.0%)", 20.0, 10.0, 1.2, False, C_REC, (-8, 2), "right"),
         ("DreamerV3 XL (14.5%)", 200.0, 14.5, 1.6, False, C_DV3, (-8, -4), "right"),
         ("Dreamer-CDP XL (16.2%)", 200.0, 16.2, 2.1, True, C_CDP, (-8, -2), "right"),
         ("Curious Replay + DV3 XL (19.4%)", 200.0, 19.4, 1.6, False, C_CR, (-8, 2), "right"),
@@ -359,14 +359,14 @@ def render_fig3_pareto_and_loo(out_stem: Path) -> None:
     h_px = plt.Line2D([0], [0], marker="s", color="w", markerfacecolor=C_CR, markersize=7, label="Pixel Reconstruction")
     ax1.legend(handles=[h_rf, h_px], loc="lower center", ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
-    # Panel (b): Stage-I Leave-One-Out Ablation Deltas relative to loo0 (5.46% Dev20)
+    # Panel (b): Stage-I Leave-One-Out Ablation Deltas relative to Full Stack (5.46% Dev20)
     labels = [
-        "− HUD-MultiScale-ViT\n(Falsified, Removed)",
+        "− HUD-MultiScale-ViT\n(Neg. Synergy, Removed)",
         "− Drift-JEPA 2nd Pass\n(+5.5% Speed, Removed)",
-        "− Mid-HJEPA Bridge\n(Kept in Chart)",
+        "− Mid-HJEPA Bridge\n(Kept in Proj.)",
         "− Stateless TC-VICReg\n(Kept)",
-        "− Quasimetric IQE\n(Kept in Chart)",
-        "− AVL Zero-Delta IDM\n(Kept in Chart)",
+        "− Directed Quasipseudom.\n(Kept in Proj.)",
+        "− AVL Zero-Delta IDM\n(Kept in Proj.)",
     ]
     deltas = [+2.11, -0.25, -1.46, -1.58, -1.59, -3.01]
     colors = [C_POS if d > 0 else ("#94A3B8" if d > -0.5 else C_NEG) for d in deltas]
@@ -376,12 +376,12 @@ def render_fig3_pareto_and_loo(out_stem: Path) -> None:
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(labels, fontsize=7.6)
     ax2.invert_yaxis()
-    ax2.set_xlim(-4.2, 3.3)
+    ax2.set_xlim(-4.5, 3.5)
     ax2.set_xlabel("Δ Crafter Dev20 vs. Full 6-Module Stack (pp)")
-    ax2.set_title("(b) Stage-I Leave-One-Out Falsification (8m Controlled)")
+    ax2.set_title("(b) Stage-I Leave-One-Out Pruning (8m Controlled)")
     for b, d in zip(bars, deltas):
         off = 0.10 if d >= 0 else -0.10
-        ax2.text(d + off, b.get_y() + b.get_height() / 2.0, f"{d:+.2f}%", va="center", ha="left" if d >= 0 else "right", fontsize=7.6, fontweight="bold", color="#1E293B")
+        ax2.text(d + off, b.get_y() + b.get_height() / 2.0, f"{d:+.2f} pp", va="center", ha="left" if d >= 0 else "right", fontsize=7.5, fontweight="bold", color="#1E293B")
 
     fig.tight_layout(w_pad=1.6)
     save_both(fig, out_stem)
