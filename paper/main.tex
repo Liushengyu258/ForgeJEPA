@@ -35,7 +35,7 @@
 \author{
   Shengyu Liu \\
   Independent Researcher \\
-  \texttt{https://github.com/Liushengyu258/ForgeJEPA}
+  \url{https://github.com/Liushengyu258/ForgeJEPA}
 }
 
 \date{}
@@ -105,7 +105,7 @@ Rather than accepting the 6-module stack blindly, we ran five-axis representatio
 \begin{enumerate}
   \item \textbf{Pruning negative-synergy and redundant modules:} Removing \texttt{HUD-MultiScale-ViT} \emph{increased} Crafter Dev20 by $+2.11$~pp ($5.46\% \to 7.57\%$) and raised HUD Inventory $R^2$ by $+0.045$ (analyzed in Section~\ref{sec:neg_synergy}). Removing the second-pass \texttt{Drift-JEPA} call raised throughput by $+5.5\%$ while improving HUD $R^2$ and \texttt{Recall@1} ($+1.47$~pp) with minimal Dev20 change ($-0.25$~pp).
   \item \textbf{Quantitative backbone compression:} Inter-layer CKA \citep{kornblith2019cka} on the 5-layer encoder measured $\mathrm{CKA}(\text{blk}_1, \text{blk}_2) = 0.9869$, motivating collapsing the encoder to 4 layers ($-1.28$M params). Wanda-initialized Deletion Tuning \citep{sun2024wanda,gallagher2026deletion} pruned $14.57\%$ of predictor MLP up-projection weights while \emph{improving} 15-step OOD rollout $\Delta R^2$ by $+0.0143$ ($0.4909 \to 0.5062$), directly motivating shrinking the predictor MLP ratio from $3.0\times$ to $2.5\times$.
-  \item \textbf{Isolating four empirically beneficial offline pillars:} Removing \texttt{AVL-IDM} ($-3.01$~pp), \texttt{Quasimetric-IQE} ($-1.59$~pp), \texttt{Stateless TC-VICReg} ($-1.58$~pp), or \texttt{Mid-HJEPA} ($-1.46$~pp) caused steep drops on Dev20; gradient cosine audits confirmed near-orthogonality ($\cos \in [-0.063, +0.019]$) among these four objectives on the shared encoder.
+  \item \textbf{Isolating four empirically beneficial offline pillars:} Removing \texttt{AVL-IDM} ($-3.01$~pp), the directed quasipseudometric ($-1.59$~pp), \texttt{Stateless TC-VICReg} ($-1.58$~pp), or \texttt{Mid-HJEPA} ($-1.46$~pp) caused steep drops on Dev20; gradient cosine audits confirmed near-orthogonality ($\cos \in [-0.063, +0.019]$) among these four objectives on the shared encoder.
 \end{enumerate}
 
 \begin{table}[t]
@@ -187,7 +187,7 @@ Because $w_g > 0$ and $\mathrm{ReLU}(a+b) \le \mathrm{ReLU}(a) + \mathrm{ReLU}(b
 On the same shared projection $\psi_\omega$, we supervise a macro-stride prediction ($t \to t{+}4$) and an intermediate midpoint prediction ($t{+}2$) anchored around the linear chord midpoint $\bar{u}_{0,4} = \frac{1}{2}(\psi_t + \psi_{t+4}^{\text{EMA}})$ conditioned on the pooled macro-action embedding $\bar{e}_{a_{t:t+3}}$.
 
 \paragraph{4. Stateless Temporal-Residual VICReg ($\mathcal{L}_{\text{TC-VICReg}}$).}
-To protect rank without BatchNorm state drift, we regularize static variance/covariance on $z_t$ \citep{bardes2022vicreg}, dynamic velocity variance on $\Delta z = z_{t+1} - z_t$ \citep{liu2026tcsigreg} (preventing frozen slow features), and spatial patch decorrelation across the $8\times 8$ token grid $T_t$ \citep{bardes2022vicregl}. Post-coupling diagnostics verify that mean encoder gradient conflict between prediction and regularization drops \textbf{$7.7\times$} ($6.0\times$ on token prediction: $-0.270 \to -0.045$; $10.2\times$ on summary prediction: $-0.309 \to -0.030$) while covariance condition number $\kappa_{90}$ decreases $37\%$ ($216.6 \to 136.0$).
+To protect rank without BatchNorm state drift, we regularize static variance/covariance on $z_t$ \citep{bardes2022vicreg}, dynamic velocity variance on $\Delta z = z_{t+1} - z_t$ \citep{liu2026tcsigreg} (preventing frozen slow features), and spatial patch decorrelation across the $8\times 8$ token grid $T_t$ \citep{bardes2022vicregl}. Post-coupling diagnostics verify that mean encoder gradient conflict between prediction and regularization drops \textbf{$7.7\times$} ($6.0\times$ on token prediction: $-0.2696 \to -0.0446$; $10.2\times$ on summary prediction: $-0.3085 \to -0.0302$) while covariance condition number $\kappa_{90}$ decreases $37\%$ ($216.6 \to 136.0$).
 
 % ==============================================================================
 \section{Stage II: Compact Reconstruction-Free RL (\texttt{ForgeJEPA-RL})}
@@ -500,6 +500,6 @@ Achievement & \texttt{v2} (ViT) & \texttt{v3} (ResNet) & Achievement & \texttt{v
 % ==============================================================================
 \section{Reproducibility and Evaluation Integrity Verification}
 % ==============================================================================
-All Stage~I referee files (\texttt{eval/*.py}, \texttt{data\_and\_eval.yaml}) are verified against \texttt{sha256\_manifest.json} via \texttt{python scripts/lock\_eval.py --verify-only}. Every Stage~II 5-seed experiment writes raw episode-level achievements to \texttt{logs/forge\_jepa\_sota/*\_episodes.jsonl}, allowing independent recomputation of every number in Tables~\ref{tab:main_1m}--\ref{tab:ach22_full} and Figures~\ref{fig:curves}--\ref{fig:ach22}. Figure~\ref{fig:arch} is compiled directly from \texttt{paper/figures/fig1\_architecture.tex}; Figures~\ref{fig:curves}--\ref{fig:qual} are generated deterministically from committed logs via \texttt{python scripts/render\_paper\_figures\_pub.py}.
+All Stage~I referee files (\texttt{eval/*.py}, \texttt{data\_and\_eval.yaml}) are verified against \texttt{sha256\_manifest.json} via \texttt{python scripts/lock\_eval.py {-}{-}verify-only}. Every Stage~II 5-seed experiment writes raw episode-level achievements to \texttt{logs/forge\_jepa\_sota/*\_episodes.jsonl}, allowing independent recomputation of every number in Tables~\ref{tab:main_1m}--\ref{tab:ach22_full} and Figures~\ref{fig:curves}--\ref{fig:ach22}. Figure~\ref{fig:arch} is compiled directly from \texttt{paper/figures/fig1\_architecture.tex}; Figures~\ref{fig:curves}--\ref{fig:qual} are generated deterministically from committed logs via \texttt{python scripts/render\_paper\_figures\_pub.py}.
 
 \end{document}
